@@ -147,6 +147,7 @@ interface VideoKnowledge {
 
 interface LabAsset {
   _id: string;
+  projectId: string;
   kind: 'image' | 'video';
   url: string;
   filename: string;
@@ -182,6 +183,7 @@ interface LabAsset {
     previewThumb?: string;
     fixes?: string[];
     orientationOverride?: Orientation;
+    method?: 'ai';
     error?: string;
     ms?: number;
   };
@@ -660,6 +662,7 @@ export const AdminCreativeLabPage = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent>
+                <CleanAllPanel key={project._id} projectId={project._id} assets={assets} onOpen={setSelectedAssetId} />
                 {!assets.length ? (
                   <p className="text-xs text-neutral-500">No files yet.</p>
                 ) : (
@@ -769,6 +772,8 @@ const cleanStatusLabel = {
 } as const;
 
 function CleanPanel({ asset }: { asset: LabAsset }) {
+  const estimate = useCleanEstimate(asset.projectId, [asset]).data;
+  const paidAi = !!estimate?.ai && asset.kind === 'image';
   const queryClient = useQueryClient();
   const { toast } = useToast();
   const c = asset.cleaned;
@@ -788,7 +793,7 @@ function CleanPanel({ asset }: { asset: LabAsset }) {
   const clean = (replan = false) =>
     call(
       () => api.post(`/admin/creative-lab/assets/${asset._id}/clean`, { replan, ...(orientation ? { orientation } : {}) }),
-      'Clean-up started. Videos take about a minute.'
+      paidAi ? 'AI cleaning started.' : 'Clean-up started. Videos take about a minute.'
     );
   const setStatus = (status: 'APPROVED' | 'REJECTED' | 'READY') =>
     call(() => api.post(`/admin/creative-lab/assets/${asset._id}/cleaned/status`, { status }));
@@ -823,6 +828,7 @@ function CleanPanel({ asset }: { asset: LabAsset }) {
         <p className="flex items-center gap-1.5 text-sm font-semibold">
           <Wand2 className="w-4 h-4" /> Clean-up (step 1)
           {c && <Pill className={pillClass}>{cleanStatusLabel[c.status]}</Pill>}
+          {c?.method === 'ai' && <Pill className="bg-violet-600 text-white">AI-ENHANCED</Pill>}
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <select
@@ -840,6 +846,7 @@ function CleanPanel({ asset }: { asset: LabAsset }) {
           </select>
           <Button size="sm" leftIcon={<Wand2 className="w-3.5 h-3.5" />} isLoading={working} disabled={working} onClick={() => clean(false)}>
             {c ? 'Clean again' : 'Clean up'}
+            {paidAi ? ' (AI, about $0.10)' : ''}
           </Button>
           {c && asset.fixPlan && (
             <Button size="sm" variant="ghost" disabled={working} onClick={() => clean(true)} title="Ask the AI to check the file again (1 request)">
@@ -848,7 +855,13 @@ function CleanPanel({ asset }: { asset: LabAsset }) {
           )}
         </div>
       </div>
-      {!c && (
+      {!c && paidAi && (
+        <p className="mt-1.5 text-xs text-neutral-600">
+          Paid AI cleaning: removes clutter and wires and improves light, colour and sky. The photo is sent to Google. The original is kept and
+          the result needs your approval.
+        </p>
+      )}
+      {!c && !paidAi && (
         <p className="mt-1.5 text-xs text-neutral-600">
           Safe fixes only: turn upright, straighten, stabilise, reduce grain, light and colour, sharpen, upscale to HD, cut accidental parts.
           Nothing about the property is changed. Uses 1 AI request to check the file.
@@ -859,7 +872,7 @@ function CleanPanel({ asset }: { asset: LabAsset }) {
         <div className="mt-3 space-y-3">
           <div className="grid gap-3 md:grid-cols-2">
             {media(asset.url, `Before · ${asset.width ?? '?'}×${asset.height ?? '?'}`)}
-            {media(c.url, `After · ${c.width ?? '?'}×${c.height ?? '?'}${c.durationSeconds ? ` · ${fmtTime(c.durationSeconds)}` : ''}`)}
+            {media(c.url, `After · ${c.width ?? '?'}×${c.height ?? '?'}${asset.kind === 'video' && c.durationSeconds ? ` · ${fmtTime(c.durationSeconds)}` : ''}`)}
           </div>
           <div className="grid gap-3 text-xs md:grid-cols-2">
             <div>
@@ -901,6 +914,163 @@ function CleanPanel({ asset }: { asset: LabAsset }) {
             )}
           </div>
         </div>
+      )}
+    </div>
+  );
+}
+
+interface CleanEstimate {
+  ai: boolean;
+  files: number;
+  photos: number;
+  videos: number;
+  aiChecks: number;
+  skippedForBudget: number;
+  estimatedUsd: number;
+  spentUsd: number;
+  capUsd: number;
+}
+
+/** What "Clean all files" would do, and whether paid AI cleaning is switched on */
+function useCleanEstimate(projectId: string, assets: LabAsset[]) {
+  const signature = assets.map((a) => `${a._id}:${a.status}:${a.cleaned?.status || ''}`).join('|');
+  return useQuery({
+    queryKey: ['creative-lab-clean-estimate', projectId, signature],
+    queryFn: async () => (await api.get(`/admin/creative-lab/projects/${projectId}/clean-all/estimate`)).data.data as CleanEstimate,
+    placeholderData: (previous) => previous,
+  });
+}
+
+/** One button for the whole project, then every file's before and after side by side for approval */
+function CleanAllPanel({ projectId, assets, onOpen }: { projectId: string; assets: LabAsset[]; onOpen: (id: string) => void }) {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+  const [confirming, setConfirming] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  const analysed = assets.filter((a) => a.status === 'DONE');
+  const state = (...s: string[]) => analysed.filter((a) => a.cleaned && s.includes(a.cleaned.status));
+  const estimate = useCleanEstimate(projectId, assets).data;
+  const fileCount = estimate?.files ?? 0;
+  const aiChecks = estimate?.aiChecks ?? 0;
+  const videos = estimate?.videos ?? 0;
+  const working = state('QUEUED', 'WORKING').length;
+  const reviewable = analysed.filter((a) => a.cleaned);
+  const counts = [
+    [working, 'cleaning or waiting'],
+    [state('READY').length, 'ready to approve'],
+    [state('APPROVED').length, 'approved'],
+    [state('REJECTED').length, 'rejected'],
+    [state('FAILED').length, 'failed'],
+    [assets.length - analysed.length, 'not analyzed yet'],
+  ].filter(([n]) => n);
+
+  const run = async (fn: () => Promise<void>) => {
+    setSending(true);
+    try {
+      await fn();
+      await queryClient.invalidateQueries({ queryKey: ['creative-lab-project'] });
+    } catch (err) {
+      toast({ title: 'Could not do that', message: errMsg(err, 'Please try again'), type: 'error' });
+    } finally {
+      setSending(false);
+    }
+  };
+  const cleanAll = () =>
+    run(async () => {
+      const res = await api.post(`/admin/creative-lab/projects/${projectId}/clean-all`);
+      setConfirming(false);
+      toast({ message: `${res.data.data.queued} files queued. They are cleaned one at a time.`, type: 'success' });
+    });
+  const setStatus = (id: string, status: 'APPROVED' | 'REJECTED') =>
+    run(async () => {
+      await api.post(`/admin/creative-lab/assets/${id}/cleaned/status`, { status });
+    });
+
+  if (!assets.length) return null;
+  return (
+    <div className="mb-4 space-y-3 rounded-xl border border-violet-200 bg-violet-50/40 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-neutral-700">
+          <span className="font-semibold">Clean-up: </span>
+          {counts.length ? counts.map(([n, label]) => `${n} ${label}`).join(' · ') : 'no file cleaned yet'}
+        </p>
+        <Button size="sm" leftIcon={<Wand2 className="w-3.5 h-3.5" />} disabled={!fileCount || confirming} onClick={() => setConfirming(true)}>
+          {fileCount ? `Clean all files (${fileCount})` : 'Clean all files'}
+        </Button>
+      </div>
+
+      {!!estimate?.skippedForBudget && (
+        <p className="text-xs text-amber-800">
+          {estimate.skippedForBudget} photos do not fit under the AI spending limit (${estimate.spentUsd.toFixed(2)} of ${estimate.capUsd} used).
+        </p>
+      )}
+
+      {confirming && estimate && fileCount > 0 && (
+        <div role="alertdialog" aria-label="Confirm clean all" className="space-y-2 rounded-lg border border-violet-200 bg-white p-3 text-xs text-neutral-700">
+          <p>
+            {fileCount} files will be cleaned one at a time.
+            {estimate.ai
+              ? ` ${estimate.photos} photos are cleaned by paid AI: about $${estimate.estimatedUsd.toFixed(2)} ($${estimate.spentUsd.toFixed(2)} of the $${estimate.capUsd} limit used so far). The photos are sent to Google as they are, including any people or number plates. Unapproved basic results are redone.`
+              : ` This uses up to ${aiChecks} Gemini requests (the free tier allows about 20 a day).${aiChecks > 20 ? ' When the limit is reached, the remaining files get the basic fixes only.' : ''}`}
+            {videos > 0 ? ` ${videos} of the files are videos: they get the basic clean-up and can take several minutes each.` : ''} Originals are kept.
+          </p>
+          <div className="flex gap-2">
+            <Button size="sm" isLoading={sending} onClick={cleanAll}>
+              Start cleaning
+            </Button>
+            <Button size="sm" variant="ghost" disabled={sending} onClick={() => setConfirming(false)}>
+              Cancel
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {reviewable.length > 0 && (
+        <details>
+          <summary className="cursor-pointer text-xs font-semibold text-neutral-700">Before and after ({reviewable.length} files)</summary>
+          <ul className="mt-2 grid gap-2 xl:grid-cols-2">
+            {reviewable.map((a) => {
+              const c = a.cleaned!;
+              const name = a.knowledge?.title || a.filename;
+              return (
+                <li key={a._id} className="space-y-2 rounded-lg border border-neutral-200 bg-white p-2">
+                  <button type="button" onClick={() => onOpen(a._id)} className="grid w-full grid-cols-2 gap-2 text-left" title="Open this file to compare at full size">
+                    {[
+                      ['Before', a.previewThumb],
+                      ['After', c.previewThumb],
+                    ].map(([label, thumb]) => (
+                      <span key={label} className="block">
+                        <span className="block text-[11px] text-neutral-500">{label}</span>
+                        <span className="flex aspect-video items-center justify-center overflow-hidden rounded-md bg-neutral-900 text-[11px] text-neutral-400">
+                          {thumb ? <img src={thumb} alt={`${label}: ${name}`} className="h-full w-full object-contain" /> : label === 'After' ? cleanStatusLabel[c.status] : 'No preview'}
+                        </span>
+                      </span>
+                    ))}
+                  </button>
+                  <p className="flex items-center gap-1.5 text-xs font-semibold">
+                    <span className="truncate">{name}</span>
+                    {c.method === 'ai' && <Pill className="shrink-0 bg-violet-600 text-white">AI-ENHANCED</Pill>}
+                  </p>
+                  {c.method === 'ai' && c.status === 'READY' && <p className="text-[11px] text-neutral-600">{(c.fixes || []).join(' ')}</p>}
+                  <p className={`text-[11px] ${c.status === 'FAILED' ? 'text-red-700' : 'text-neutral-500'}`}>
+                    {c.status === 'FAILED' ? c.error || 'Failed' : cleanStatusLabel[c.status]}
+                  </p>
+                  {c.status === 'READY' && (
+                    <div className="flex flex-wrap gap-2">
+                      <Button size="sm" leftIcon={<Check className="w-3.5 h-3.5" />} disabled={sending} onClick={() => setStatus(a._id, 'APPROVED')}>
+                        Approve
+                      </Button>
+                      <Button size="sm" variant="ghost" disabled={sending} onClick={() => setStatus(a._id, 'REJECTED')}>
+                        Reject
+                      </Button>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </details>
       )}
     </div>
   );
