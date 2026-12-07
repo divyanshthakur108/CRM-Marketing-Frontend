@@ -1,0 +1,91 @@
+import type { TourDefinition } from '../types';
+
+export const leadsTour: TourDefinition = {
+  id: 'leads',
+  group: 'Sales',
+  version: 1,
+  title: 'Leads and pipeline',
+  description: 'Track buyers from first contact to site visit.',
+  startRoute: '/leads',
+  steps: [
+    {
+      id: 'header',
+      route: '/leads',
+      selector: '#main-content h1',
+      title: 'Leads and pipeline',
+      description: 'Every enquiry from your campaigns and channels, in one place.',
+      side: 'bottom',
+      align: 'start',
+    },
+    {
+      id: 'views',
+      route: '/leads',
+      selector: 'button::text(Kanban)',
+      title: 'Table or board',
+      description: 'Switch between a detailed table and a Kanban board where you can see each stage.',
+      side: 'bottom',
+    },
+    {
+      id: 'add',
+      route: '/leads',
+      selector: 'button::text(Add Lead)',
+      permission: 'edit:lead',
+      title: 'Add a lead',
+      description: 'Enter a buyer you met offline. The tour never adds a lead for you.',
+      side: 'left',
+    },
+    {
+      id: 'table',
+      route: '/leads',
+      selector: '#main-content table',
+      title: 'Lead list',
+      description: 'Open a lead to see its full history, notes and next steps.',
+      side: 'top',
+    },
+  ],
+};
+
+export const analyticsTour: TourDefinition = {
+  id: 'analytics',
+  group: 'Sales',
+  version: 1,
+  title: 'Analytics',
+  description: 'Understand what is working across campaigns and channels.',
+  permission: 'view:analytics',
+  startRoute: '/dashboard/analytics',
+  steps: [
+    {
+      id: 'header',
+      route: '/dashboard/analytics',
+      selector: '#main-content h1',
+      title: 'Analytics and business intelligence',
+      description: 'See how your marketing turns into leads and site visits.',
+      side: 'bottom',
+      align: 'start',
+    },
+    {
+      id: 'range',
+      route: '/dashboard/analytics',
+      selector: 'button::text(30D)',
+      title: 'Choose a period',
+      description: 'Compare the last 7, 30 or 90 days.',
+      side: 'bottom',
+    },
+    {
+      id: 'tabs',
+      route: '/dashboard/analytics',
+      selector: '[role="tablist"]',
+      title: 'Four views',
+      description: 'Performance overview, campaign breakdown, creative format returns, and lead attribution and funnel.',
+      side: 'bottom',
+    },
+    {
+      id: 'sync',
+      route: '/dashboard/analytics',
+      selector: 'button::text(Sync Insights)',
+      title: 'Sync insights',
+      description: 'Fetch the latest numbers from your connected channels.',
+      side: 'left',
+    },
+  ],
+};

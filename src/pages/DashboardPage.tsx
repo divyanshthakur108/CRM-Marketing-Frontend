@@ -167,7 +167,7 @@ export function DashboardPage() {
       <WelcomeBanner user={user} />
 
       {/* SECTION 2: Four Premium KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div data-tour="dashboard-kpis" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1: Total Inbound Leads */}
         <MinimalStatCard
           label="Total Inbound Leads"
@@ -230,7 +230,7 @@ export function DashboardPage() {
       />
 
       {/* SECTION 4: Performance Area Chart (8 cols) + Lead Source Donut (4 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div data-tour="dashboard-charts" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-8">
           <LeadTimeseriesChart
             timeseries={analyticsOverview?.timeseries}
@@ -250,7 +250,7 @@ export function DashboardPage() {
       </div>
 
       {/* SECTION 4: Pipeline Funnel (8 cols) + Needs Attention (4 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div data-tour="dashboard-pipeline" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-8">
           <LeadPipelineFunnel
             stageCounts={leadsData?.stageCounts}

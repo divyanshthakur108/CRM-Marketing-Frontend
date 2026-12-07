@@ -8,6 +8,7 @@ import { Topbar } from '../components/layout/Topbar';
 import { MobileDrawer } from '../components/layout/MobileDrawer';
 import { MobileTabBar } from '../components/layout/MobileTabBar';
 import { ShieldAlert } from 'lucide-react';
+import { TourProvider } from '../tours/TourProvider';
 
 const SIDEBAR_STORAGE_KEY = 'realcrm_sidebar_collapsed';
 
@@ -96,6 +97,7 @@ export function AppShell() {
   }, []);
 
   return (
+    <TourProvider>
     <div className="min-h-screen w-full bg-app-bg text-ink flex flex-col relative selection:bg-brand-primary-soft selection:text-brand-primary font-sans antialiased">
       {/* Accessibility: Skip to main content landmark */}
       <a
@@ -173,5 +175,6 @@ export function AppShell() {
         isMoreOpen={isMobileDrawerOpen}
       />
     </div>
+    </TourProvider>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -13,11 +13,12 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Avatar from '@mui/material/Avatar';
 import Divider from '@mui/material/Divider';
-import { Menu as MenuIcon, Bell, Building2, Settings, Check } from 'lucide-react';
+import { Menu as MenuIcon, Bell, Building2, Settings, Check, CircleHelp, PlayCircle } from 'lucide-react';
 
 import { useAuthStore } from '../../store/useAuthStore';
 import { getBreadcrumbFromPathname } from './navConfig';
 import { realCrmColors } from '../../theme';
+import { useTours } from '../../tours/tourContext';
 
 export interface TopbarProps {
   unreadCount?: number;
@@ -54,6 +55,28 @@ export function Topbar({
       await switchOrganization(orgId);
     }
   };
+
+  // Help menu: replay product tours
+  const { tours, startTour, showWelcome, getRecord, activeTourId } = useTours();
+  const [helpAnchor, setHelpAnchor] = useState<null | HTMLElement>(null);
+  const helpEntries = useMemo(() => {
+    type Entry = { kind: 'heading'; key: string; label: string } | { kind: 'tour'; key: string; tour: (typeof tours)[number] };
+    const entries: Entry[] = [];
+    const here = tours.filter((t) => t.startRoute === location.pathname && t.id !== 'platform-overview');
+    if (here.length) {
+      entries.push({ kind: 'heading', key: 'h-here', label: 'THIS PAGE' });
+      here.forEach((tour) => entries.push({ kind: 'tour', key: `here-${tour.id}`, tour }));
+    }
+    const groups = new Map<string, typeof tours>();
+    tours
+      .filter((tour) => !here.includes(tour))
+      .forEach((tour) => groups.set(tour.group, [...(groups.get(tour.group) ?? []), tour]));
+    groups.forEach((list, group) => {
+      entries.push({ kind: 'heading', key: `h-${group}`, label: group.toUpperCase() });
+      list.forEach((tour) => entries.push({ kind: 'tour', key: tour.id, tour }));
+    });
+    return entries;
+  }, [tours, location.pathname]);
 
   const isNotificationsActive = location.pathname.startsWith('/notifications');
 
@@ -215,6 +238,87 @@ export function Topbar({
             </Tooltip>
           )}
 
+
+          {/* Help: product tours */}
+          {tours.length > 0 && (
+            <>
+              <Tooltip title="Help and product tours" arrow>
+                <IconButton
+                  onClick={(e) => setHelpAnchor(e.currentTarget)}
+                  aria-label="Help and product tours"
+                  aria-haspopup="menu"
+                  aria-expanded={Boolean(helpAnchor)}
+                  data-tour="help-button"
+                  sx={{
+                    p: 1,
+                    borderRadius: '8px',
+                    color: realCrmColors.secondaryText,
+                    '&:hover': {
+                      backgroundColor: realCrmColors.secondaryBackground,
+                      color: realCrmColors.primaryText,
+                    },
+                  }}
+                >
+                  <CircleHelp size={20} />
+                </IconButton>
+              </Tooltip>
+              <Menu
+                anchorEl={helpAnchor}
+                open={Boolean(helpAnchor)}
+                onClose={() => setHelpAnchor(null)}
+                slotProps={{ paper: { sx: { mt: 1, minWidth: 300, maxWidth: 'calc(100vw - 24px)', maxHeight: 'calc(100vh - 90px)', borderRadius: '12px', border: `1px solid ${realCrmColors.cardBorder}` } } }}
+              >
+                {helpEntries.map((entry) =>
+                  entry.kind === 'heading' ? (
+                    <Typography
+                      key={entry.key}
+                      sx={{ px: 2, pt: 1.25, pb: 0.5, fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.08em', color: realCrmColors.secondaryText }}
+                    >
+                      {entry.label}
+                    </Typography>
+                  ) : (
+                    <MenuItem
+                      key={entry.key}
+                      disabled={activeTourId === entry.tour.id}
+                      onClick={() => {
+                        setHelpAnchor(null);
+                        startTour(entry.tour.id);
+                      }}
+                      sx={{ alignItems: 'flex-start', gap: 1.25, py: 1, whiteSpace: 'normal' }}
+                    >
+                      <PlayCircle size={18} color="#10B981" style={{ marginTop: 2, flexShrink: 0 }} />
+                      <Box>
+                        <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>
+                          {entry.tour.title}
+                          {getRecord(entry.tour.id) && (
+                            <Typography
+                              component="span"
+                              sx={{ ml: 1, fontSize: '0.6875rem', fontWeight: 600, color: getRecord(entry.tour.id)?.status === 'completed' ? '#059669' : realCrmColors.secondaryText }}
+                            >
+                              {getRecord(entry.tour.id)?.status === 'completed' ? 'Completed · replay' : 'Skipped · replay'}
+                            </Typography>
+                          )}
+                        </Typography>
+                        <Typography sx={{ fontSize: '0.75rem', color: realCrmColors.secondaryText, lineHeight: 1.4 }}>
+                          {entry.tour.description}
+                        </Typography>
+                      </Box>
+                    </MenuItem>
+                  )
+                )}
+                <Divider sx={{ my: 0.5 }} />
+                <MenuItem
+                  onClick={() => {
+                    setHelpAnchor(null);
+                    showWelcome();
+                  }}
+                  sx={{ py: 1, fontSize: '0.8125rem', color: realCrmColors.secondaryText }}
+                >
+                  Show the welcome message again
+                </MenuItem>
+              </Menu>
+            </>
+          )}
 
           {/* Notification Bell with Dynamic Unread Badge */}
           <Tooltip

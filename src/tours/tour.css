@@ -1,0 +1,291 @@
+/* RealCRM product tour theme. Green is used for the tour only; the app's own colours are untouched. */
+.driver-popover.rc-tour {
+  --rc-tour-green: #10b981;
+  --rc-tour-green-hover: #059669;
+  min-width: 300px;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 20px 20px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35), 0 4px 12px rgba(15, 23, 42, 0.08);
+  font-family: inherit;
+}
+.driver-popover.rc-tour .driver-popover-title {
+  margin: 4px 24px 6px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+.driver-popover.rc-tour .driver-popover-description {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #475569;
+}
+.rc-tour .rc-tour-hint {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.rc-tour .rc-tour-progress {
+  height: 4px;
+  margin: -4px 0 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.rc-tour .rc-tour-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.driver-popover.rc-tour .driver-popover-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.driver-popover.rc-tour .driver-popover-progress-text {
+  margin-right: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+}
+.driver-popover.rc-tour .driver-popover-footer button.rc-tour-skip {
+  margin-right: auto;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.driver-popover.rc-tour .driver-popover-footer button.rc-tour-skip:hover {
+  background: transparent;
+  color: #0f172a;
+  text-decoration: underline;
+}
+.rc-tour .rc-tour-skip + .driver-popover-progress-text {
+  margin-right: 0;
+}
+.driver-popover.rc-tour .driver-popover-footer button {
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-shadow: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.driver-popover.rc-tour .driver-popover-footer button:hover {
+  background: #f8fafc;
+}
+.driver-popover.rc-tour .driver-popover-footer .driver-popover-next-btn {
+  border-color: var(--rc-tour-green);
+  background: var(--rc-tour-green);
+  color: #ffffff;
+}
+.driver-popover.rc-tour .driver-popover-footer .driver-popover-next-btn:hover {
+  border-color: var(--rc-tour-green-hover);
+  background: var(--rc-tour-green-hover);
+}
+.driver-popover.rc-tour .driver-popover-footer button:focus-visible,
+.rc-tour .rc-tour-skip:focus-visible,
+.driver-popover.rc-tour .driver-popover-close-btn:focus-visible {
+  outline: 2px solid var(--rc-tour-green);
+  outline-offset: 2px;
+}
+.driver-popover.rc-tour .driver-popover-close-btn {
+  top: 12px;
+  right: 12px;
+  color: #94a3b8;
+  border-radius: 8px;
+}
+.driver-popover.rc-tour .driver-popover-close-btn:hover {
+  color: #0f172a;
+}
+.driver-popover.rc-tour .driver-popover-arrow-side-left.driver-popover-arrow { border-left-color: #ffffff; }
+.driver-popover.rc-tour .driver-popover-arrow-side-right.driver-popover-arrow { border-right-color: #ffffff; }
+.driver-popover.rc-tour .driver-popover-arrow-side-top.driver-popover-arrow { border-top-color: #ffffff; }
+.driver-popover.rc-tour .driver-popover-arrow-side-bottom.driver-popover-arrow { border-bottom-color: #ffffff; }
+
+/* the highlighted box gets a soft green ring */
+.driver-active .driver-overlay path {
+  transition: d 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 640px) {
+  .driver-popover.rc-tour {
+    min-width: 0;
+    width: calc(100vw - 32px);
+    padding: 16px 16px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-tour .rc-tour-progress-fill,
+  .driver-popover.rc-tour .driver-popover-footer button,
+  .driver-active .driver-overlay path {
+    transition: none;
+  }
+  .driver-popover.rc-tour {
+    animation: none;
+  }
+}
+
+/* while the next page or element is still loading, the buttons wait */
+body.rc-tour-busy .driver-popover.rc-tour .driver-popover-footer button:not(.rc-tour-skip) {
+  opacity: 0.55;
+  pointer-events: none;
+}
+body.rc-tour-busy .driver-popover.rc-tour {
+  cursor: progress;
+}
+
+/* ---------- Welcome modal ---------- */
+.rc-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(11, 18, 32, 0.6);
+  backdrop-filter: blur(3px);
+  animation: rc-welcome-fade 220ms ease-out;
+}
+.rc-welcome {
+  position: fixed;
+  z-index: 10001;
+  top: 50%;
+  left: 50%;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  padding: 32px 28px 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 32px 64px -16px rgba(15, 23, 42, 0.45);
+  animation: rc-welcome-pop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: center;
+}
+.rc-welcome:focus { outline: none; }
+.rc-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.7);
+}
+.rc-welcome-title {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.rc-welcome-text {
+  margin: 0 auto 20px;
+  max-width: 400px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #475569;
+}
+.rc-welcome-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.rc-welcome-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+.rc-welcome-list li > span:last-child { display: grid; gap: 2px; }
+.rc-welcome-list strong { font-size: 0.875rem; font-weight: 600; }
+.rc-welcome-list li > span:last-child > span { font-size: 0.8125rem; line-height: 1.45; color: #64748b; }
+.rc-welcome-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #d1fae5;
+  color: #047857;
+}
+.rc-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.rc-welcome-primary,
+.rc-welcome-secondary {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+.rc-welcome-primary { border: 1px solid #10b981; background: #10b981; color: #ffffff; }
+.rc-welcome-primary:hover { border-color: #059669; background: #059669; transform: translateY(-1px); }
+.rc-welcome-secondary { border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; }
+.rc-welcome-secondary:hover { background: #f8fafc; }
+.rc-welcome-primary:focus-visible,
+.rc-welcome-secondary:focus-visible,
+.rc-welcome-close:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
+.rc-welcome-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+.rc-welcome-close:hover { color: #0f172a; background: #f1f5f9; }
+@media (max-width: 480px) {
+  .rc-welcome { padding: 26px 18px 18px; }
+  .rc-welcome-actions { flex-direction: column-reverse; }
+  .rc-welcome-primary, .rc-welcome-secondary { width: 100%; }
+}
+@keyframes rc-welcome-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rc-welcome-pop {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-welcome-overlay, .rc-welcome { animation: none; }
+  .rc-welcome-primary:hover { transform: none; }
+}
