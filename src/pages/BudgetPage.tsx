@@ -236,7 +236,7 @@ export function BudgetPage() {
             type="button"
             onClick={handleSaveBudget}
             disabled={isExceeded || updateBudgetMutation.isPending}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             title="Persist budget allocations"
           >
             <Save className={`w-3.5 h-3.5 ${updateBudgetMutation.isPending ? 'animate-spin' : ''}`} />
@@ -288,7 +288,7 @@ export function BudgetPage() {
       {/* 3. Primary Financial KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Monthly Budget Cap */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
@@ -327,7 +327,7 @@ export function BudgetPage() {
                 </div>
               )}
             </div>
-            <div className="h-10 w-10 rounded-xl bg-[#EDE9FE] text-[#8B5CF6] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#F5F5F5] text-[#171717] flex items-center justify-center shrink-0">
               <Wallet className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
@@ -344,7 +344,7 @@ export function BudgetPage() {
         </div>
 
         {/* KPI 2: Total Allocated Budget */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
@@ -370,7 +370,7 @@ export function BudgetPage() {
 
         {/* KPI 3: Remaining Unallocated / Deficit */}
         <div
-          className={`rounded-2xl border p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between ${
+          className={`rounded-2xl border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between ${
             isExceeded ? 'bg-rose-50/40 border-rose-200' : 'bg-white border-[#EDF0F2]'
           }`}
         >
@@ -422,7 +422,7 @@ export function BudgetPage() {
         </div>
 
         {/* KPI 4: Multichannel Distribution Overview */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
@@ -444,7 +444,7 @@ export function BudgetPage() {
       </div>
 
       {/* 4. Visual Capacity Meter & Channel Aggregations */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-[#1F2937]">Monthly Budget Utilization</h2>
@@ -549,7 +549,7 @@ export function BudgetPage() {
       </div>
 
       {/* 5. Per-Project Allocation Breakdown Section */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#EDF0F2]">
           <div>
             <h2 className="text-base font-bold text-[#1F2937] flex items-center gap-2">
@@ -592,7 +592,7 @@ export function BudgetPage() {
                 <Link to="/projects/new">
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 transition-all cursor-pointer"
                   >
                     <span>Create Catalog Project</span>
                   </button>

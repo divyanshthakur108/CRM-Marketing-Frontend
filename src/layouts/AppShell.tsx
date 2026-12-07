@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { useAuthStore } from '../store/useAuthStore';
@@ -14,6 +14,7 @@ const SIDEBAR_STORAGE_KEY = 'realcrm_sidebar_collapsed';
 
 export function AppShell() {
   const navigate = useNavigate();
+  const pageKey = useLocation().pathname.split('/')[1] || 'home';
   const { logout } = useAuthStore();
 
   // Desktop sidebar collapsed state (persisted to localStorage)
@@ -156,7 +157,9 @@ export function AppShell() {
             tabIndex={-1}
             className="flex-1 w-full max-w-[1600px] px-4 py-4 md:px-6 md:py-6 lg:px-8 lg:py-8 pb-24 lg:pb-8 overflow-x-hidden focus:outline-none"
           >
-            <Outlet />
+            <div key={pageKey} className="page-enter">
+              <Outlet />
+            </div>
           </main>
         </div>
       </div>

@@ -87,7 +87,7 @@ function getPlatformDetails(format: FrontendCalendarItem['format']) {
     case 'INSTAGRAM_REEL':
       return {
         label: 'Instagram Reel',
-        badgeColor: 'bg-[#EDE9FE] text-[#8B5CF6] border-[#8B5CF6]/20',
+        badgeColor: 'bg-[#F5F5F5] text-[#171717] border-[#8B5CF6]/20',
         Icon: InstagramIcon,
       };
     case 'FACEBOOK_CAROUSEL':
@@ -172,7 +172,7 @@ function DraggableItemCard({
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-1',
         isSelected
           ? 'bg-white border-2 border-[#10B981] shadow-md ring-1 ring-[#10B981]/20'
-          : 'bg-white border border-[#EDF0F2] shadow-[0_1px_3px_0_rgba(145,158,171,0.1)] hover:border-slate-300 hover:shadow-md'
+          : 'bg-white border border-[#EDF0F2] shadow-[0_1px_2px_rgba(23,23,23,0.04)] hover:border-slate-300 hover:shadow-md'
       )}
     >
       {/* Row 1: Drag handle, Time, Project Monogram & Status dot */}
@@ -436,7 +436,7 @@ function ConfirmationModal({
               'rounded-xl text-xs font-bold px-4 py-2 transition-all cursor-pointer shadow-xs active:scale-[0.98]',
               isDestructive
                 ? 'bg-rose-600 text-white hover:bg-rose-700'
-                : 'bg-[#10B981] text-white hover:bg-[#059669]'
+                : 'bg-[#171717] text-white hover:bg-zinc-700'
             )}
           >
             {isLoading ? 'Processing...' : confirmText}
@@ -657,7 +657,7 @@ function ItemInspector({
 
   if (!item) {
     return (
-      <div className="border border-[#EDF0F2] rounded-2xl bg-white p-6 text-center text-[#64748B] space-y-2 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+      <div className="border border-[#EDF0F2] rounded-2xl bg-white p-6 text-center text-[#64748B] space-y-2 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
         <CalendarIcon className="w-8 h-8 mx-auto text-[#94A3B8]" />
         <h4 className="text-xs uppercase tracking-wider font-bold text-[#1F2937]">No Item Selected</h4>
         <p className="text-xs text-[#64748B] leading-relaxed">
@@ -678,7 +678,7 @@ function ItemInspector({
       : 'Pause Flight';
 
   return (
-    <div className="border border-[#EDF0F2] rounded-2xl bg-white shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] overflow-hidden">
+    <div className="border border-[#EDF0F2] rounded-2xl bg-white shadow-[0_1px_2px_rgba(23,23,23,0.04)] overflow-hidden">
       {/* Inspector Header */}
       <div className="p-4 border-b border-[#EDF0F2] bg-slate-50/50 flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1 space-y-1">
@@ -791,7 +791,7 @@ function ItemInspector({
               type="button"
               disabled={rescheduleDate === item.date || !rescheduleDate || isUpdatingAction}
               onClick={() => onUpdateDate(rescheduleDate)}
-              className="bg-[#10B981] text-white hover:bg-[#059669] disabled:opacity-40 disabled:cursor-not-allowed rounded-xl text-xs font-bold px-3.5 py-2 transition-all cursor-pointer shrink-0 shadow-xs"
+              className="bg-[#171717] text-white hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed rounded-full text-xs font-bold px-3.5 py-2 transition-all cursor-pointer shrink-0 shadow-xs"
             >
               Apply
             </button>
@@ -1322,7 +1322,7 @@ export function CalendarPage() {
         </div>
 
         {/* 2. RESPONSIVE ACTION TOOLBAR */}
-        <div className="rounded-2xl border border-[#EDF0F2] bg-white p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-2xl border border-[#EDF0F2] bg-white p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-wrap items-center justify-between gap-3">
           {/* Left Controls: Month Navigator, Today, Segmented View Switcher & Project Filter */}
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Month Navigation (< Month Year >) */}
@@ -1409,7 +1409,7 @@ export function CalendarPage() {
             type="button"
             onClick={handleGeneratePlan}
             disabled={generatePlanMutation.isPending}
-            className="bg-[#10B981] hover:bg-[#059669] text-white rounded-xl text-xs font-bold px-4 py-2.5 flex items-center gap-2 shadow-xs transition-all active:scale-[0.98] cursor-pointer ml-auto disabled:opacity-50"
+            className="bg-[#171717] hover:bg-zinc-700 text-white rounded-full text-xs font-bold px-4 py-2.5 flex items-center gap-2 shadow-xs transition-all active:scale-[0.98] cursor-pointer ml-auto disabled:opacity-50"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{generatePlanMutation.isPending ? 'Generating Draft...' : 'Generate Monthly Plan'}</span>
@@ -1418,7 +1418,7 @@ export function CalendarPage() {
 
         {/* 3. DISMISSIBLE TIP BANNER */}
         {!isTipDismissed && (
-          <div className="flex items-center justify-between border border-[#EDF0F2] bg-white rounded-2xl px-4 py-2.5 text-xs text-[#64748B] shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] transition-all">
+          <div className="flex items-center justify-between border border-[#EDF0F2] bg-white rounded-2xl px-4 py-2.5 text-xs text-[#64748B] shadow-[0_1px_2px_rgba(23,23,23,0.04)] transition-all">
             <div className="flex items-center gap-2 min-w-0">
               <GripVertical className="w-4 h-4 text-[#10B981] shrink-0" />
               <span className="truncate">
@@ -1440,7 +1440,7 @@ export function CalendarPage() {
         {/* 4. CALENDAR BODY & MULTI-VIEW PRESENTATION */}
         {rawItems.length === 0 ? (
           /* Empty Month State with Action */
-          <div className="border border-[#EDF0F2] bg-white p-12 text-center space-y-4 rounded-2xl shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+          <div className="border border-[#EDF0F2] bg-white p-12 text-center space-y-4 rounded-2xl shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
             <div className="h-12 w-12 rounded-2xl bg-[#E8F7F1] text-[#10B981] flex items-center justify-center mx-auto">
               <CalendarDays className="w-6 h-6 stroke-[2.2]" />
             </div>
@@ -1465,7 +1465,7 @@ export function CalendarPage() {
                 type="button"
                 onClick={handleGeneratePlan}
                 disabled={generatePlanMutation.isPending}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Generate Draft Calendar</span>
@@ -1612,7 +1612,7 @@ export function CalendarPage() {
               {/* Main Calendar Month Grid */}
               <div className="flex-1 min-w-0 space-y-4 w-full">
                 {viewMode === 'month' && (
-                  <div className="border border-[#EDF0F2] rounded-2xl bg-white shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] p-4 space-y-3">
+                  <div className="border border-[#EDF0F2] rounded-2xl bg-white shadow-[0_1px_2px_rgba(23,23,23,0.04)] p-4 space-y-3">
                     {/* Weekday Section Headers */}
                     <div className="grid grid-cols-7 gap-2.5 text-center pb-2.5 border-b border-[#EDF0F2]">
                       {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((w) => (
@@ -1648,7 +1648,7 @@ export function CalendarPage() {
 
                 {/* 2. WEEK VIEW */}
                 {viewMode === 'week' && (
-                  <div className="border border-[#EDF0F2] rounded-2xl bg-white shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] p-4 space-y-3">
+                  <div className="border border-[#EDF0F2] rounded-2xl bg-white shadow-[0_1px_2px_rgba(23,23,23,0.04)] p-4 space-y-3">
                     <div className="grid grid-cols-7 gap-2.5 text-center pb-2.5 border-b border-[#EDF0F2]">
                       {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((w) => (
                         <div key={w} className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
@@ -1681,7 +1681,7 @@ export function CalendarPage() {
 
                 {/* 3. LIST VIEW */}
                 {viewMode === 'list' && (
-                  <div className="border border-[#EDF0F2] rounded-2xl bg-white shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] divide-y divide-[#EDF0F2] overflow-hidden">
+                  <div className="border border-[#EDF0F2] rounded-2xl bg-white shadow-[0_1px_2px_rgba(23,23,23,0.04)] divide-y divide-[#EDF0F2] overflow-hidden">
                     {filteredItems.map((item) => {
                       const { label: pLabel, Icon: PIcon } = getPlatformDetails(item.format);
                       return (

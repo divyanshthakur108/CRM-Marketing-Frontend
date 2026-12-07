@@ -40,7 +40,7 @@ export function LeadSourceDonut({
 
   if (isLoading) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
         <div className="h-6 w-36 bg-slate-100 rounded-md animate-pulse" />
         <div className="h-60 w-full bg-slate-50 rounded-full animate-pulse" />
       </div>
@@ -50,7 +50,7 @@ export function LeadSourceDonut({
   const hasData = chartData.length > 0 && totalLeads > 0;
 
   return (
-    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
       {/* Header */}
       <div className="pb-4 border-b border-[#EDF0F2]">
         <div className="flex items-center justify-between">
@@ -85,7 +85,7 @@ export function LeadSourceDonut({
                     if (!active || !payload?.length) return null;
                     const item = payload[0].payload;
                     return (
-                      <div className="rounded-xl bg-white border border-[#EDF0F2] p-2.5 shadow-[0_12px_24px_-4px_rgba(145,158,171,0.16)] text-xs space-y-1">
+                      <div className="rounded-xl bg-white border border-[#EDF0F2] p-2.5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] text-xs space-y-1">
                         <div className="flex items-center gap-1.5 font-semibold text-[#1F2937]">
                           <span
                             className="w-2 h-2 rounded-full"

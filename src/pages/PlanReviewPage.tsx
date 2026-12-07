@@ -258,7 +258,7 @@ export function PlanReviewPage() {
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2.5 self-start sm:self-auto">
+        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
           {plans.length === 0 ? (
             <Button
               type="button"
@@ -266,7 +266,7 @@ export function PlanReviewPage() {
               onClick={handleGeneratePlan}
               isLoading={generatePlanMutation.isPending}
               leftIcon={<Sparkles className="w-4 h-4" />}
-              className="rounded-xl font-semibold bg-[#10B981] hover:bg-[#059669] text-white shadow-xs cursor-pointer"
+              className="rounded-full font-semibold bg-[#171717] hover:bg-zinc-700 text-white shadow-xs cursor-pointer"
             >
               Generate Draft Plan
             </Button>
@@ -294,7 +294,7 @@ export function PlanReviewPage() {
                 className={`rounded-xl font-semibold shadow-xs cursor-pointer ${
                   isPlanApproved
                     ? 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
-                    : 'bg-[#10B981] hover:bg-[#059669] text-white'
+                    : 'bg-[#171717] hover:bg-zinc-700 text-white'
                 }`}
               >
                 {isPlanApproved ? 'Plan Approved' : 'Approve Campaign Plan'}
@@ -334,7 +334,7 @@ export function PlanReviewPage() {
 
       {/* 3. Empty State or Active Plan Workspace */}
       {plans.length === 0 ? (
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-12 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-12 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <EmptyState
             icon={<Calendar className="w-12 h-12 text-[#10B981]" />}
             title="No Marketing Plans Found"
@@ -346,7 +346,7 @@ export function PlanReviewPage() {
                 onClick={handleGeneratePlan}
                 isLoading={generatePlanMutation.isPending}
                 leftIcon={<Sparkles className="w-4 h-4" />}
-                className="rounded-xl font-semibold bg-[#10B981] hover:bg-[#059669] text-white shadow-xs cursor-pointer mt-2"
+                className="rounded-full font-semibold bg-[#171717] hover:bg-zinc-700 text-white shadow-xs cursor-pointer mt-2"
               >
                 Generate Monthly Plan
               </Button>
@@ -404,7 +404,7 @@ export function PlanReviewPage() {
             {/* Left 8 Columns: Plan Strategy & Scheduled Deliverables */}
             <div className="lg:col-span-8 space-y-6">
               {/* Executive Strategy Card */}
-              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
                 <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
                   <div className="flex items-center gap-2.5">
                     <div className="h-9 w-9 rounded-xl bg-[#E8F7F1] text-[#10B981] flex items-center justify-center shrink-0">
@@ -456,7 +456,7 @@ export function PlanReviewPage() {
               </div>
 
               {/* Scheduled Deliverables Breakdown */}
-              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
                 <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
                   <div className="flex items-center gap-2.5">
                     <div className="h-9 w-9 rounded-xl bg-slate-100 text-[#1F2937] flex items-center justify-center shrink-0">
@@ -552,7 +552,7 @@ export function PlanReviewPage() {
 
             {/* Right 4 Columns: Stakeholder Approval Trail */}
             <div className="lg:col-span-4 space-y-6">
-              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
                 <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
                   <div className="flex items-center gap-2">
                     <div className="h-9 w-9 rounded-xl bg-slate-100 text-[#1F2937] flex items-center justify-center shrink-0">

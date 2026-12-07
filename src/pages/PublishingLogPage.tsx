@@ -217,7 +217,7 @@ export function PublishingLogPage() {
       {/* 3. Top KPI Cards (Authentic API Data) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Total Dispatched */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
               Total Dispatched
@@ -237,7 +237,7 @@ export function PublishingLogPage() {
         </div>
 
         {/* KPI 2: Successfully Published */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
               Successfully Published
@@ -257,12 +257,12 @@ export function PublishingLogPage() {
         </div>
 
         {/* KPI 3: Dispatch Success Rate */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
               Success Rate
             </p>
-            <div className="h-10 w-10 rounded-xl bg-[#F5F3FF] text-[#8B5CF6] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#F5F3FF] text-[#171717] flex items-center justify-center shrink-0">
               <TrendingUp className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
@@ -279,7 +279,7 @@ export function PublishingLogPage() {
         </div>
 
         {/* KPI 4: Failed / Action Required */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
               Action Required
@@ -443,7 +443,7 @@ export function PublishingLogPage() {
 
       {/* 5. DESKTOP DATA TABLE VIEW (Hidden on mobile <640px) */}
       {!isLoading && !isError && (
-        <div className="hidden sm:block rounded-2xl bg-white border border-[#EDF0F2] overflow-hidden shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+        <div className="hidden sm:block rounded-2xl bg-white border border-[#EDF0F2] overflow-hidden shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>

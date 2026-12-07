@@ -219,14 +219,14 @@ export function Sidebar({
                       py: 1,
                       justifyContent: isCollapsed ? 'center' : 'initial',
                       backgroundColor: active ? realCrmColors.activeNavigation : 'transparent',
-                      color: active ? realCrmColors.primary : realCrmColors.primaryText,
+                      color: active ? realCrmColors.primaryText : realCrmColors.secondaryText,
                       transition: 'background-color 150ms ease-in-out, color 150ms ease-in-out',
                       position: 'relative',
                       '&:hover': {
                         backgroundColor: active
                           ? realCrmColors.activeNavigation
                           : realCrmColors.secondaryBackground,
-                        color: active ? realCrmColors.primary : realCrmColors.primaryText,
+                        color: active ? realCrmColors.primaryText : realCrmColors.secondaryText,
                       },
                     }}
                   >
@@ -236,7 +236,7 @@ export function Sidebar({
                         minWidth: isCollapsed ? 0 : 34,
                         mr: isCollapsed ? 0 : 1.25,
                         justifyContent: 'center',
-                        color: active ? realCrmColors.primary : realCrmColors.secondaryText,
+                        color: active ? realCrmColors.primaryText : realCrmColors.secondaryText,
                         transition: 'color 150ms ease-in-out',
                       }}
                     >
@@ -266,7 +266,7 @@ export function Sidebar({
                         sx={{
                           fontSize: '0.875rem',
                           fontWeight: active ? 600 : 500,
-                          color: active ? realCrmColors.primary : realCrmColors.primaryText,
+                          color: active ? realCrmColors.primaryText : realCrmColors.secondaryText,
                           whiteSpace: 'nowrap',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',

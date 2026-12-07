@@ -403,7 +403,7 @@ export function AudiencePage() {
               onClick={handleSaveBrief}
               isLoading={updateMutation.isPending || createMutation.isPending}
               leftIcon={<Save className="w-3.5 h-3.5" />}
-              className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm"
+              className="rounded-full bg-[#171717] hover:bg-zinc-700 text-white text-xs font-semibold shadow-sm"
             >
               Save Profile
             </Button>
@@ -713,7 +713,7 @@ export function AudiencePage() {
                   onClick={handleSaveBrief}
                   isLoading={updateMutation.isPending || createMutation.isPending}
                   leftIcon={<Save className="w-3.5 h-3.5" />}
-                  className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm"
+                  className="rounded-full bg-[#171717] hover:bg-zinc-700 text-white text-xs font-semibold shadow-sm"
                 >
                   Save Profile
                 </Button>
@@ -969,7 +969,7 @@ export function AudiencePage() {
                 onClick={handleSaveBrief}
                 isLoading={updateMutation.isPending || createMutation.isPending}
                 leftIcon={<Save className="w-3.5 h-3.5" />}
-                className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm"
+                className="rounded-full bg-[#171717] hover:bg-zinc-700 text-white text-xs font-semibold shadow-sm"
               >
                 Save Audience Profile
               </Button>

@@ -363,7 +363,7 @@ export function ConversationsPage() {
       </div>
 
       {/* 2. Main Premium Workspace Container */}
-      <div className="rounded-2xl border border-[#EDF0F2] bg-white shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] overflow-hidden h-[calc(100vh-210px)] min-h-[640px] flex">
+      <div className="rounded-2xl border border-[#EDF0F2] bg-white shadow-[0_1px_2px_rgba(23,23,23,0.04)] overflow-hidden h-[calc(100vh-210px)] min-h-[640px] flex">
         {/* ========================================================================= */}
         {/* LEFT PANEL: CONVERSATIONS & CHANNELS LIST (340px)                          */}
         {/* ========================================================================= */}
@@ -852,7 +852,7 @@ export function ConversationsPage() {
                     type="button"
                     onClick={() => handleSendMessage()}
                     disabled={!replyText.trim() || sendMessageMutation.isPending}
-                    className="h-10 px-4 rounded-xl bg-[#10B981] text-white text-xs font-bold hover:bg-[#059669] shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 shrink-0"
+                    className="h-10 px-4 rounded-full bg-[#171717] text-white text-xs font-bold hover:bg-zinc-700 shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 shrink-0"
                   >
                     {sendMessageMutation.isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

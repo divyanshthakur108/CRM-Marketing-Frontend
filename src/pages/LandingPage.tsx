@@ -3,6 +3,7 @@ import axios from 'axios';
 import { api } from '../lib/api';
 import { AnnouncementBar } from '../components/landing/AnnouncementBar';
 import { Navbar } from '../components/landing/Navbar';
+import { Reveal } from '../components/ui/Reveal';
 import { Hero } from '../components/landing/Hero';
 import { LogoMarquee } from '../components/landing/LogoMarquee';
 import { Intro } from '../components/landing/Intro';
@@ -83,31 +84,31 @@ export function LandingPage() {
         <Hero onGetDemo={handleOpenDemo} />
 
         {/* 4. LogoMarquee */}
-        <LogoMarquee />
+        <Reveal><LogoMarquee /></Reveal>
 
         {/* 5. Intro */}
-        <Intro />
+        <Reveal><Intro /></Reveal>
 
         {/* 6. BentoGrid */}
-        <BentoGrid />
+        <Reveal><BentoGrid /></Reveal>
 
         {/* 7. Stats */}
-        <Stats />
+        <Reveal><Stats /></Reveal>
 
         {/* 8. TextMarquee */}
-        <TextMarquee />
+        <Reveal><TextMarquee /></Reveal>
 
         {/* 9. WaysToUse */}
-        <WaysToUse onLearnMore={() => handleOpenDemo()} />
+        <Reveal><WaysToUse onLearnMore={() => handleOpenDemo()} /></Reveal>
 
         {/* 10. CustomerStories */}
-        <CustomerStories />
+        <Reveal><CustomerStories /></Reveal>
 
         {/* 11. CTA */}
-        <CTA onGetDemo={handleOpenDemo} />
+        <Reveal><CTA onGetDemo={handleOpenDemo} /></Reveal>
 
         {/* 12. FAQ */}
-        <FAQ />
+        <Reveal><FAQ /></Reveal>
       </main>
 
       {/* 13. Footer */}

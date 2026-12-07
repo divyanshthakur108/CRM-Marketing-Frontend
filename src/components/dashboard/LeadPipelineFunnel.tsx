@@ -28,7 +28,7 @@ export function LeadPipelineFunnel({
 }: LeadPipelineFunnelProps) {
   if (isLoading) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
         <div className="h-6 w-48 bg-slate-100 rounded-md animate-pulse" />
         <div className="h-56 w-full bg-slate-50 rounded-xl animate-pulse" />
       </div>
@@ -52,7 +52,7 @@ export function LeadPipelineFunnel({
   const overallConversion = totalLeads > 0 ? Math.round((wonCount / totalLeads) * 100) : 0;
 
   return (
-    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
         <div>
@@ -84,7 +84,7 @@ export function LeadPipelineFunnel({
             </p>
             <Link
               to="/leads"
-              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#10B981] text-white hover:bg-[#059669] shadow-xs transition-colors"
+              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#171717] text-white hover:bg-zinc-700 shadow-xs transition-colors"
               onClick={onRetry}
             >
               <span>Add First Lead</span>
@@ -116,7 +116,7 @@ export function LeadPipelineFunnel({
                       if (!active || !payload?.length) return null;
                       const data = payload[0].payload;
                       return (
-                        <div className="rounded-xl bg-white border border-[#EDF0F2] p-2.5 shadow-[0_12px_24px_-4px_rgba(145,158,171,0.16)] text-xs space-y-1">
+                        <div className="rounded-xl bg-white border border-[#EDF0F2] p-2.5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] text-xs space-y-1">
                           <p className="font-semibold text-[#1F2937]">{data.rawKey}</p>
                           <p className="text-[#64748B]">
                             Leads: <strong className="text-[#1F2937] tabular-nums">{data.count}</strong>

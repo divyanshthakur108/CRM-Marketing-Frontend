@@ -1,4 +1,5 @@
 import React from 'react';
+import { AnimatedNumber } from '../ui/AnimatedNumber';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 
 export type StatColorTone = 'emerald' | 'amber' | 'purple' | 'rose' | 'cyan';
@@ -26,32 +27,32 @@ const TONE_STYLES: Record<
   }
 > = {
   emerald: {
-    iconBg: 'bg-[#E8F7F1]',
+    iconBg: 'bg-[#F5F5F5]',
     iconColor: 'text-[#10B981]',
     strokeColor: '#10B981',
     gradientStop: '#10B981',
   },
   amber: {
-    iconBg: 'bg-[#FEF3C7]',
-    iconColor: 'text-[#D97706]',
+    iconBg: 'bg-[#F5F5F5]',
+    iconColor: 'text-[#171717]',
     strokeColor: '#D97706',
     gradientStop: '#F59E0B',
   },
   purple: {
-    iconBg: 'bg-[#EDE9FE]',
-    iconColor: 'text-[#8B5CF6]',
+    iconBg: 'bg-[#F5F5F5]',
+    iconColor: 'text-[#171717]',
     strokeColor: '#8B5CF6',
     gradientStop: '#8B5CF6',
   },
   rose: {
-    iconBg: 'bg-[#FEE2E2]',
-    iconColor: 'text-[#EF4444]',
+    iconBg: 'bg-[#F5F5F5]',
+    iconColor: 'text-[#171717]',
     strokeColor: '#EF4444',
     gradientStop: '#EF4444',
   },
   cyan: {
-    iconBg: 'bg-[#E0F2FE]',
-    iconColor: 'text-[#0284C7]',
+    iconBg: 'bg-[#F5F5F5]',
+    iconColor: 'text-[#171717]',
     strokeColor: '#0284C7',
     gradientStop: '#0284C7',
   },
@@ -73,7 +74,7 @@ export function MinimalStatCard({
 
   if (isLoading) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
         <div className="flex items-center justify-between">
           <div className="h-4 w-28 bg-slate-100 rounded-md animate-pulse" />
           <div className="h-12 w-12 bg-slate-100 rounded-xl animate-pulse" />
@@ -133,7 +134,7 @@ export function MinimalStatCard({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] hover:shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_16px_32px_-4px_rgba(145,158,171,0.16)] transition-all duration-200 flex flex-col justify-between">
+    <div className="relative overflow-hidden rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] hover:shadow-[0_1px_2px_rgba(23,23,23,0.04)] transition-all duration-200 flex flex-col justify-between">
       {/* Top Row: Label and Pastel Icon */}
       <div className="flex items-start justify-between gap-3 mb-2">
         <div>
@@ -151,7 +152,7 @@ export function MinimalStatCard({
       {/* Middle Row: Large 28px Value & Trend */}
       <div className="flex items-baseline justify-between gap-2 mt-1">
         <div className="text-[28px] font-bold tracking-tight text-[#1F2937] tabular-nums leading-none">
-          {value}
+          <AnimatedNumber value={value} />
         </div>
         {renderTrendBadge()}
       </div>

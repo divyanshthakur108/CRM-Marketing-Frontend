@@ -44,6 +44,8 @@ interface AuthState {
   switchOrganization: (orgId: string) => Promise<void>;
 }
 
+let inflightCheckAuth: Promise<void> | null = null;
+
 export const useAuthStore = create<AuthState>((set, get) => ({
   isAuthenticated: false,
   isLoading: true, // starts loading while verifying session
@@ -160,7 +162,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
-  checkAuth: async () => {
+  checkAuth: () => {
+    // Share one in-flight check: refresh tokens rotate, so two concurrent calls
+    // (React StrictMode, fast reloads) would make the second fail and revoke the session.
+    if (inflightCheckAuth) return inflightCheckAuth;
+    inflightCheckAuth = (async () => {
     set({ isLoading: true });
     try {
       // Try refresh first to obtain an in-memory access token via httpOnly cookie
@@ -210,6 +216,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       user: null,
       accessToken: null,
     });
+    })().finally(() => {
+      inflightCheckAuth = null;
+    });
+    return inflightCheckAuth;
   },
 
   switchOrganization: async (orgId: string) => {

@@ -19,11 +19,11 @@ export const ModalContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs transition-opacity duration-150" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[rgba(23,23,23,0.4)] backdrop-blur-[2px] rc-overlay" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-app-border bg-app-surface p-6 shadow-modal duration-150 rounded-modal max-h-[90vh] overflow-y-auto text-ink',
+        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-app-border bg-app-surface p-6 shadow-modal rc-dialog rounded-modal max-h-[90vh] overflow-y-auto text-ink',
         className
       )}
       {...props}

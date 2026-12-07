@@ -666,7 +666,7 @@ export function CaptionStudioPage() {
             <Link to="/projects/new">
               <button
                 type="button"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Create First Property</span>
@@ -742,7 +742,7 @@ export function CaptionStudioPage() {
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all active:scale-[0.98] cursor-pointer"
             title="Persist current caption draft to local storage"
           >
             <Save className="w-3.5 h-3.5" />
@@ -754,7 +754,7 @@ export function CaptionStudioPage() {
       {/* ========================================================================= */}
       {/* 2. COMPACT PROPERTY SELECTOR TOP-BAR                                      */}
       {/* ========================================================================= */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Active Property Meta Info */}
           <div className="flex items-center gap-3 min-w-0">
@@ -884,7 +884,7 @@ export function CaptionStudioPage() {
       {/* ========================================================================= */}
       {/* 3. DYNAMIC 4-STAGE WORKFLOW GUIDANCE (INTERACTIVE & CLICKABLE)            */}
       {/* ========================================================================= */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-3 sm:p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-3 sm:p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
           {/* Stage 1: Property Selected */}
           <button
@@ -936,7 +936,7 @@ export function CaptionStudioPage() {
                 ? 'bg-amber-50 border border-amber-300'
                 : lastGeneratedAt || langData.hook
                 ? 'bg-[#E8F7F1]/80 hover:bg-[#E8F7F1] border border-[#10B981]/30'
-                : 'bg-[#EDE9FE]/70 hover:bg-[#EDE9FE] border border-[#8B5CF6]/30'
+                : 'bg-[#F5F5F5]/70 hover:bg-[#F5F5F5] border border-[#8B5CF6]/30'
             }`}
             title="Click to generate or regenerate AI captions"
           >
@@ -964,7 +964,7 @@ export function CaptionStudioPage() {
                     ? 'text-amber-700'
                     : lastGeneratedAt || langData.hook
                     ? 'text-[#10B981]'
-                    : 'text-[#8B5CF6]'
+                    : 'text-[#171717]'
                 }`}
               >
                 {generateCopyMutation.isPending
@@ -1043,11 +1043,11 @@ export function CaptionStudioPage() {
         {/* LEFT COLUMN: STICKY CAMPAIGN BRIEF & GENERATE TRIGGER                   */}
         {/* ======================================================================= */}
         <div className="space-y-4 lg:sticky lg:top-6" ref={briefPanelRef}>
-          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
             {/* Panel Header */}
             <div className="flex items-center justify-between pb-3 border-b border-[#EDF0F2]">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-xl bg-[#EDE9FE] text-[#8B5CF6] flex items-center justify-center shrink-0">
+                <div className="h-8 w-8 rounded-xl bg-[#F5F5F5] text-[#171717] flex items-center justify-center shrink-0">
                   <SlidersHorizontal className="w-4 h-4 stroke-[2.2]" />
                 </div>
                 <div>
@@ -1055,7 +1055,7 @@ export function CaptionStudioPage() {
                   <p className="text-[11px] text-[#64748B]">Tone, persona &amp; conversion goal</p>
                 </div>
               </div>
-              <span className="text-[10px] font-bold text-[#8B5CF6] bg-[#EDE9FE]/70 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold text-[#171717] bg-[#F5F5F5]/70 px-2 py-0.5 rounded-full">
                 Step 2 &amp; 3
               </span>
             </div>
@@ -1215,7 +1215,7 @@ export function CaptionStudioPage() {
         {/* ======================================================================= */}
         {/* RIGHT COLUMN: STEP 4 - CONSOLIDATED CAPTION WORKSPACE (NO NESTED CARDS)  */}
         {/* ======================================================================= */}
-        <div ref={editorPanelRef} className="rounded-2xl bg-white border border-[#EDF0F2] shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] overflow-hidden">
+        <div ref={editorPanelRef} className="rounded-2xl bg-white border border-[#EDF0F2] shadow-[0_1px_2px_rgba(23,23,23,0.04)] overflow-hidden">
           {/* 4A. Integrated Workspace Toolbar */}
           <div className="p-4 border-b border-[#EDF0F2] bg-white flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {/* Language Segmented Tabs */}
@@ -1570,7 +1570,7 @@ export function CaptionStudioPage() {
                   <button
                     type="button"
                     onClick={handleSave}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs transition-all cursor-pointer"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Save Caption</span>
@@ -1690,7 +1690,7 @@ export function CaptionStudioPage() {
                   <button
                     type="button"
                     onClick={() => handleCopy(langData.cta, 'feed-cta', 'CTA Copied')}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#10B981] text-white text-xs font-bold text-center hover:bg-[#059669] shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 px-4 rounded-full bg-[#171717] text-white text-xs font-bold text-center hover:bg-zinc-700 shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <span>{langData.cta || 'Schedule VIP Site Walkthrough'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />

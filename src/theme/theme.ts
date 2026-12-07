@@ -1,4 +1,5 @@
 import { createTheme, Shadows } from '@mui/material/styles';
+import '@fontsource-variable/geist';
 import '@fontsource/roboto/300.css';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
@@ -13,15 +14,15 @@ export const realCrmColors = {
   primaryHover: '#059669',
   background: '#FFFFFF',
   secondaryBackground: '#F8FAFC',
-  primaryText: '#1F2937',
+  primaryText: '#171717',
   secondaryText: '#64748B',
-  activeNavigation: '#E8F7F1',
+  activeNavigation: '#F5F5F5',
   cardBackground: '#FFFFFF',
-  cardBorder: '#EDF0F2',
+  cardBorder: '#EBEBEB',
   success: '#16A34A',
   warning: '#F59E0B',
   error: '#EF4444',
-  divider: '#EDF0F2',
+  divider: '#EBEBEB',
   disabled: '#94A3B8',
   // MUI Minimal Dashboard pastel tinted accents
   pastel: {
@@ -158,6 +159,7 @@ export const realCrmTheme = createTheme({
   },
   typography: {
     fontFamily: [
+      '"Geist Variable"',
       'Roboto',
       '-apple-system',
       'BlinkMacSystemFont',

@@ -458,7 +458,7 @@ export function MediaLibraryPage() {
           <button
             type="button"
             onClick={() => setIsUploadOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all active:scale-[0.98] cursor-pointer"
           >
             <UploadCloud className="w-3.5 h-3.5" />
             <span>Upload Media</span>
@@ -468,7 +468,7 @@ export function MediaLibraryPage() {
 
       {/* 2. Overview Strip Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
               Total Assets
@@ -483,7 +483,7 @@ export function MediaLibraryPage() {
           <span className="text-[11px] text-[#64748B]">In tenant vault</span>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
               Approved for Ads
@@ -498,12 +498,12 @@ export function MediaLibraryPage() {
           <span className="text-[11px] text-[#64748B]">Rights verified</span>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
               Video &amp; Motion
             </span>
-            <div className="h-8 w-8 rounded-xl bg-[#EDE9FE] text-[#8B5CF6] flex items-center justify-center">
+            <div className="h-8 w-8 rounded-xl bg-[#F5F5F5] text-[#171717] flex items-center justify-center">
               <Video className="w-4 h-4" />
             </div>
           </div>
@@ -513,7 +513,7 @@ export function MediaLibraryPage() {
           <span className="text-[11px] text-[#64748B]">Reels &amp; clips</span>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
               Projects Active
@@ -554,7 +554,7 @@ export function MediaLibraryPage() {
       )}
 
       {/* 4. Search & Multi-Filter Toolbar */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-3">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Search Field */}
           <div className="relative flex-1 max-w-md">
@@ -708,7 +708,7 @@ export function MediaLibraryPage() {
             return (
               <div
                 key={asset.id}
-                className="rounded-2xl border border-[#EDF0F2] bg-white overflow-hidden shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between group"
+                className="rounded-2xl border border-[#EDF0F2] bg-white overflow-hidden shadow-[0_1px_2px_rgba(23,23,23,0.04)] hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between group"
               >
                 {/* Media Thumbnail Container */}
                 <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative border-b border-[#EDF0F2]">
@@ -1080,7 +1080,7 @@ export function MediaLibraryPage() {
               type="button"
               disabled={!rightsConsent || !selectedFile || uploadMutation.isPending}
               onClick={handleUploadSubmit}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <UploadCloud className={`w-3.5 h-3.5 ${uploadMutation.isPending ? 'animate-spin' : ''}`} />
               <span>{uploadMutation.isPending ? 'Uploading...' : 'Upload Asset'}</span>
@@ -1155,7 +1155,7 @@ export function MediaLibraryPage() {
               type="button"
               disabled={patchMutation.isPending}
               onClick={handleSaveTags}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Check className={`w-3.5 h-3.5 ${patchMutation.isPending ? 'animate-spin' : ''}`} />
               <span>{patchMutation.isPending ? 'Saving...' : 'Save Metadata'}</span>
@@ -1240,7 +1240,7 @@ export function MediaLibraryPage() {
                 <button
                   type="button"
                   onClick={() => setViewingAsset(null)}
-                  className="px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 transition-all cursor-pointer"
                 >
                   Close
                 </button>

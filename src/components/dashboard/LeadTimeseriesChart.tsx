@@ -102,7 +102,7 @@ export function LeadTimeseriesChart({
 
   if (isLoading) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
         <div className="flex items-center justify-between">
           <div className="h-6 w-44 bg-slate-100 rounded-md animate-pulse" />
           <div className="h-8 w-32 bg-slate-100 rounded-md animate-pulse" />
@@ -115,7 +115,7 @@ export function LeadTimeseriesChart({
   const hasData = chartData.length > 0;
 
   return (
-    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
       {/* Header with Title, Range Selector & Metric Switches */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EDF0F2]">
         <div>
@@ -231,7 +231,7 @@ export function LeadTimeseriesChart({
                     if (!active || !payload?.length) return null;
                     const item = payload[0].payload as AnalyticsTimeseriesPoint & { displayDate: string; value: number };
                     return (
-                      <div className="rounded-xl bg-white border border-[#EDF0F2] p-3 shadow-[0_12px_24px_-4px_rgba(145,158,171,0.16)] text-xs space-y-1.5 min-w-[140px]">
+                      <div className="rounded-xl bg-white border border-[#EDF0F2] p-3 shadow-[0_1px_2px_rgba(23,23,23,0.04)] text-xs space-y-1.5 min-w-[140px]">
                         <p className="font-semibold text-[#1F2937] border-b border-[#EDF0F2] pb-1">
                           {item.date}
                         </p>

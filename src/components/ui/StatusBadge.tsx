@@ -146,7 +146,7 @@ export function getStatusConfig(rawStatus?: string | null): StatusVisualConfig {
       return {
         label: 'Qualified',
         dotColor: 'bg-[#8B5CF6]',
-        badgeClass: 'bg-[#F5F3FF] text-[#8B5CF6] border-[#8B5CF6]/25',
+        badgeClass: 'bg-[#F5F3FF] text-[#171717] border-[#8B5CF6]/25',
         variant: 'primary',
       };
     case 'visit scheduled':

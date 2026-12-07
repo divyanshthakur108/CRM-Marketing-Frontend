@@ -238,7 +238,7 @@ export function MetaConnectionsPage() {
               isLoading={isPending}
               disabled={!canManage}
               leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-              className="rounded-xl font-semibold bg-[#10B981] hover:bg-[#059669] text-white shadow-xs cursor-pointer"
+              className="rounded-full font-semibold bg-[#171717] hover:bg-zinc-700 text-white shadow-xs cursor-pointer"
             >
               Connect Meta Suite
             </Button>
@@ -290,7 +290,7 @@ export function MetaConnectionsPage() {
       )}
 
       {/* 4. Security & Architecture Overview Strip */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start md:items-center gap-3.5">
           <div className="h-11 w-11 rounded-xl bg-[#E8F7F1] text-[#10B981] flex items-center justify-center shrink-0">
             <ShieldCheck className="w-6 h-6 stroke-[2.2]" />
@@ -341,7 +341,7 @@ export function MetaConnectionsPage() {
       {/* 5. 3 Enterprise Integration Cards Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {/* Card 1: Facebook Page */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between space-y-5">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between space-y-5">
           {/* Header */}
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
@@ -432,7 +432,7 @@ export function MetaConnectionsPage() {
         </div>
 
         {/* Card 2: Instagram Professional */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between space-y-5">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between space-y-5">
           {/* Header */}
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
@@ -525,7 +525,7 @@ export function MetaConnectionsPage() {
         </div>
 
         {/* Card 3: Meta Ads Manager */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between space-y-5">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between space-y-5">
           {/* Header */}
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">

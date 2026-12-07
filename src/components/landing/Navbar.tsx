@@ -73,7 +73,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className="px-3.5 py-2 rounded-lg text-[14px] font-medium text-neutral-600 hover:text-[#0A0A0A] hover:bg-neutral-100/80 transition-colors"
+                className="px-3.5 py-2 rounded-full text-[14px] font-normal text-neutral-600 hover:text-[#0A0A0A] hover:bg-neutral-100/80 transition-colors"
               >
                 {link.name}
               </a>
@@ -85,7 +85,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
             {isAuthenticated ? (
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[14px] font-semibold text-white bg-[#0A0A0A] hover:bg-neutral-800 transition-all shadow-xs"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium text-white bg-[#171717] hover:bg-zinc-700 transition-all shadow-xs"
               >
                 Go to Workspace
                 <ArrowRight className="w-4 h-4" />
@@ -101,7 +101,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
                 <button
                   type="button"
                   onClick={onContactClick}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[14px] font-semibold text-white bg-[#0A0A0A] hover:bg-neutral-800 transition-all shadow-xs active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-medium text-white bg-[#171717] hover:bg-zinc-700 transition-all shadow-xs active:scale-[0.98]"
                 >
                   Contact Sales
                 </button>

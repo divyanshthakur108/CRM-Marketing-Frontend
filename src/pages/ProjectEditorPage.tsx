@@ -1323,10 +1323,10 @@ export function ProjectEditorPage() {
               disabled={isSubmittingFinal}
               className={`rounded-xl text-xs font-semibold tracking-wide transition-all ${
                 isReady
-                  ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                  ? 'bg-[#171717] text-white hover:bg-zinc-700'
                   : isSubmittingFinal
                   ? 'bg-slate-700 text-white cursor-wait'
-                  : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                  : 'bg-[#171717] hover:bg-zinc-700 text-white shadow-sm'
               }`}
               onClick={handleFinishAndMarkAsReady}
               title={isReady ? 'Project is ready — click to view in catalog' : 'Validate all 4 sections and mark project as ready'}
@@ -1543,7 +1543,7 @@ export function ProjectEditorPage() {
                     disabled={isSubmittingFinal}
                     className={`w-full text-xs font-bold tracking-wide rounded-xl transition-all ${
                       isReady
-                        ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
+                        ? 'bg-[#171717] text-white border-emerald-600 hover:bg-zinc-700'
                         : isSubmittingFinal
                         ? 'bg-slate-700 text-white cursor-wait border-slate-700'
                         : 'bg-slate-900 text-white hover:bg-slate-800 border-slate-900 shadow-sm'
@@ -2227,10 +2227,10 @@ export function ProjectEditorPage() {
                         onClick={handleFinishAndMarkAsReady}
                         className={`rounded-xl text-xs font-semibold transition-all ${
                           isReady
-                            ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                            ? 'bg-[#171717] text-white hover:bg-zinc-700'
                             : isSubmittingFinal
                             ? 'bg-slate-700 text-white cursor-wait'
-                            : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                            : 'bg-[#171717] hover:bg-zinc-700 text-white shadow-sm'
                         }`}
                       >
                         {isReady ? (
@@ -2317,7 +2317,7 @@ export function ProjectEditorPage() {
               size="sm"
               leftIcon={<Plus className="w-4 h-4" />}
               onClick={handleOpenAddUnitModal}
-              className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm self-start sm:self-auto"
+              className="rounded-full bg-[#171717] hover:bg-zinc-700 text-white text-xs font-semibold shadow-sm self-start sm:self-auto"
             >
               Add Property Unit
             </Button>
@@ -2553,7 +2553,7 @@ export function ProjectEditorPage() {
                   size="sm"
                   isLoading={createUnitMutation.isPending || updateUnitMutation.isPending}
                   onClick={handleSaveUnit}
-                  className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm"
+                  className="rounded-full bg-[#171717] hover:bg-zinc-700 text-white text-xs font-semibold shadow-sm"
                 >
                   {editingUnitId ? 'Update Unit' : 'Save Unit to Database'}
                 </Button>

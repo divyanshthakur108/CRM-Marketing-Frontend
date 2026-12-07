@@ -228,7 +228,7 @@ export function CampaignsPage() {
       {/* 3. Top Minimal KPI Statistics Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1: Total Meta Ad Spend */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">Total Meta Ad Spend</p>
             <div className="h-10 w-10 rounded-xl bg-[#E8F7F1] text-[#10B981] flex items-center justify-center shrink-0">
@@ -246,7 +246,7 @@ export function CampaignsPage() {
         </div>
 
         {/* Metric 2: Inbound Verified Leads */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">Inbound Verified Leads</p>
             <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
@@ -264,7 +264,7 @@ export function CampaignsPage() {
         </div>
 
         {/* Metric 3: Active Ad Delivery */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">Active Ad Delivery</p>
             <div className="h-10 w-10 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
@@ -282,7 +282,7 @@ export function CampaignsPage() {
         </div>
 
         {/* Metric 4: Deployment Health */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">Deployment Health</p>
             <div
@@ -309,7 +309,7 @@ export function CampaignsPage() {
       </div>
 
       {/* 4. Filter & Search Toolbar */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Search Input */}
           <div className="relative flex-1 max-w-md">
@@ -413,7 +413,7 @@ export function CampaignsPage() {
 
       {/* 5. DESKTOP CAMPAIGNS DATA TABLE (Hidden on mobile <640px) */}
       {!isLoading && !isError && (
-        <div className="hidden sm:block rounded-2xl bg-white border border-[#EDF0F2] overflow-hidden shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+        <div className="hidden sm:block rounded-2xl bg-white border border-[#EDF0F2] overflow-hidden shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
@@ -444,7 +444,7 @@ export function CampaignsPage() {
                               setSearchQuery('');
                               setStatusFilter('ALL');
                             }}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#10B981] text-white hover:bg-[#059669] shadow-xs transition-colors cursor-pointer mt-1"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#171717] text-white hover:bg-zinc-700 shadow-xs transition-colors cursor-pointer mt-1"
                           >
                             Reset Filters
                           </button>
@@ -665,7 +665,7 @@ export function CampaignsPage() {
         {displayedCampaigns.map((item) => (
           <div
             key={item._id}
-            className={`rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-3 ${
+            className={`rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-3 ${
               item.needsAction ? 'border-amber-300 bg-amber-50/20' : ''
             }`}
           >

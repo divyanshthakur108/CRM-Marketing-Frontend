@@ -92,7 +92,7 @@ export function LoginPage() {
       </div>
 
       {/* 2. Heading */}
-      <h1 className="text-[24px] font-semibold tracking-tight text-[#0A0A0A]">
+      <h1 className="text-[28px] font-bold tracking-[-0.04em] text-[#171717]">
         Sign in to your account
       </h1>
 
@@ -192,6 +192,7 @@ export function LoginPage() {
           }
         }}
       >
+        <span className="inline-flex items-center justify-center">
         <svg className="w-4 h-4 mr-2" viewBox="0 0 24 24">
           <path
             fill="currentColor"
@@ -211,6 +212,7 @@ export function LoginPage() {
           />
         </svg>
         Google
+        </span>
       </Button>
     </div>
   );

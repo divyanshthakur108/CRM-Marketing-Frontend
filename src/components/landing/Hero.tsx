@@ -6,7 +6,10 @@ interface HeroProps {
 
 export function Hero({ onGetDemo }: HeroProps) {
   return (
-    <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-gradient-to-b from-neutral-50/60 via-white to-neutral-50/40">
+    <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-white">
+      <div aria-hidden="true" className="absolute inset-0 bg-grid-soft opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)] pointer-events-none" />
+      <div aria-hidden="true" className="absolute -top-20 left-1/4 w-[520px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(0,112,243,0.12),transparent_70%)] blur-2xl pointer-events-none" />
+      <div aria-hidden="true" className="absolute top-20 right-1/4 w-[520px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.14),transparent_70%)] blur-2xl pointer-events-none" />
       {/* Subtle background glow */}
       <div
         aria-hidden="true"
@@ -17,15 +20,15 @@ export function Hero({ onGetDemo }: HeroProps) {
         {/* Hero Copy */}
         <div className="text-center max-w-4xl mx-auto space-y-6">
           {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-800 text-[12px] font-semibold tracking-wide uppercase shadow-2xs">
+          <div className="eyebrow">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>AI Real Estate Sales &amp; Marketing OS</span>
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#0A0A0A] leading-[1.08]">
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.05em] text-[#171717] leading-[1.04]">
             The all-in-one AI CRM built for{' '}
-            <span className="bg-gradient-to-r from-neutral-900 via-neutral-700 to-neutral-900 bg-clip-text text-transparent">
+            <span className="text-gradient-brand">
               high-growth property teams.
             </span>
           </h1>
@@ -40,14 +43,14 @@ export function Hero({ onGetDemo }: HeroProps) {
             <button
               type="button"
               onClick={onGetDemo}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-[15px] font-bold text-white bg-[#0A0A0A] hover:bg-neutral-800 transition-all shadow-md hover:shadow-xl active:scale-[0.98]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-[15px] font-medium text-white bg-[#171717] hover:bg-zinc-700 transition-all active:scale-[0.98]"
             >
               Get a demo
               <ArrowRight className="w-4 h-4" />
             </button>
             <a
               href="#intro"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-[15px] font-semibold text-neutral-800 bg-white hover:bg-neutral-100 border border-neutral-200 transition-all shadow-2xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-[15px] font-medium text-neutral-800 bg-white hover:bg-neutral-50 border border-neutral-200 transition-all"
             >
               <Play className="w-4 h-4 fill-neutral-800 text-neutral-800" />
               Watch 2-min tour
@@ -77,7 +80,7 @@ export function Hero({ onGetDemo }: HeroProps) {
           <div className="absolute -inset-2 sm:-inset-4 bg-gradient-to-b from-neutral-200/60 to-neutral-300/20 rounded-3xl sm:rounded-[32px] blur-xl -z-10" />
 
           {/* Mockup Frame */}
-          <div className="rounded-2xl sm:rounded-3xl border border-neutral-200/90 bg-white shadow-2xl overflow-hidden">
+          <div className="rounded-2xl border border-neutral-200 bg-white shadow-[0_30px_80px_-30px_rgba(23,23,23,0.25)] overflow-hidden">
             {/* Mock Window Controls Header */}
             <div className="h-10 bg-neutral-100/90 border-b border-neutral-200 px-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -96,7 +99,7 @@ export function Hero({ onGetDemo }: HeroProps) {
             <div className="p-4 sm:p-6 lg:p-8 bg-neutral-50/60 space-y-6">
               {/* Stat Cards Strip */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                <div className="p-4 bg-white rounded-2xl border border-neutral-200 shadow-2xs">
+                <div className="p-4 bg-white rounded-xl border border-neutral-200 hover-lift">
                   <div className="flex items-center justify-between text-neutral-500 text-[12px] font-medium">
                     <span>Active Leads</span>
                     <Users className="w-4 h-4 text-neutral-400" />
@@ -105,7 +108,7 @@ export function Hero({ onGetDemo }: HeroProps) {
                   <span className="text-[11px] text-emerald-600 font-medium">+18% this month</span>
                 </div>
 
-                <div className="p-4 bg-white rounded-2xl border border-neutral-200 shadow-2xs">
+                <div className="p-4 bg-white rounded-xl border border-neutral-200 hover-lift">
                   <div className="flex items-center justify-between text-neutral-500 text-[12px] font-medium">
                     <span>Site Visits Booked</span>
                     <TrendingUp className="w-4 h-4 text-neutral-400" />
@@ -114,7 +117,7 @@ export function Hero({ onGetDemo }: HeroProps) {
                   <span className="text-[11px] text-emerald-600 font-medium">94% response rate</span>
                 </div>
 
-                <div className="p-4 bg-white rounded-2xl border border-neutral-200 shadow-2xs">
+                <div className="p-4 bg-white rounded-xl border border-neutral-200 hover-lift">
                   <div className="flex items-center justify-between text-neutral-500 text-[12px] font-medium">
                     <span>AI Reels Produced</span>
                     <Video className="w-4 h-4 text-neutral-400" />
@@ -123,7 +126,7 @@ export function Hero({ onGetDemo }: HeroProps) {
                   <span className="text-[11px] text-emerald-600 font-medium">Auto-synced to Meta</span>
                 </div>
 
-                <div className="p-4 bg-white rounded-2xl border border-neutral-200 shadow-2xs">
+                <div className="p-4 bg-white rounded-xl border border-neutral-200 hover-lift">
                   <div className="flex items-center justify-between text-neutral-500 text-[12px] font-medium">
                     <span>Pipeline Value</span>
                     <Sparkles className="w-4 h-4 text-neutral-400" />

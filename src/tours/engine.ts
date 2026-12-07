@@ -145,6 +145,43 @@ export function runTour(options: TourRunOptions): TourHandle {
     wrapper.setAttribute('aria-labelledby', 'rc-tour-title');
     wrapper.setAttribute('aria-describedby', 'rc-tour-desc');
 
+    // header: icon badge + tour name (what you are learning) + step counter chip
+    const isLast = position >= total;
+    const header = document.createElement('div');
+    header.className = 'rc-tour-header';
+    const badge = document.createElement('span');
+    badge.className = `rc-tour-badge${isLast ? ' rc-tour-badge-done' : ''}`;
+    badge.setAttribute('aria-hidden', 'true');
+    badge.innerHTML = isLast
+      ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+      : position === 1
+        ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>'
+        : `<span>${position}</span>`;
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'rc-tour-eyebrow';
+    eyebrow.textContent = isLast ? 'All done' : definition.title;
+    header.append(badge, eyebrow);
+    wrapper.insertBefore(header, popover.title);
+    if (isLast) {
+      wrapper.classList.add('rc-tour-celebrate');
+      const sparkles = document.createElement('div');
+      sparkles.className = 'rc-tour-sparkles';
+      sparkles.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 10; i += 1) sparkles.appendChild(document.createElement('i'));
+      wrapper.appendChild(sparkles);
+    }
+
+    // step dots (one per step, current one stretched)
+    const dots = document.createElement('div');
+    dots.className = 'rc-tour-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (let i = 1; i <= total; i += 1) {
+      const dot = document.createElement('i');
+      if (i < position) dot.className = 'done';
+      if (i === position) dot.className = 'current';
+      dots.appendChild(dot);
+    }
+
     // progress bar
     const bar = document.createElement('div');
     bar.className = 'rc-tour-progress';
@@ -156,7 +193,8 @@ export function runTour(options: TourRunOptions): TourHandle {
     fill.className = 'rc-tour-progress-fill';
     fill.style.width = `${(position / total) * 100}%`;
     bar.appendChild(fill);
-    wrapper.insertBefore(bar, popover.title);
+    wrapper.insertBefore(bar, header);
+    popover.footer.before(dots);
 
     // what to do next
     if (step?.nextHint) {
@@ -164,6 +202,13 @@ export function runTour(options: TourRunOptions): TourHandle {
       hint.className = 'rc-tour-hint';
       hint.textContent = step.nextHint;
       popover.description.after(hint);
+    }
+
+    if (window.innerWidth >= MOBILE_BREAKPOINT) {
+      const keys = document.createElement('p');
+      keys.className = 'rc-tour-keys';
+      keys.innerHTML = '<kbd>←</kbd><kbd>→</kbd> navigate <span>·</span> <kbd>Esc</kbd> close';
+      popover.footer.after(keys);
     }
 
     // Skip button (not on the last step, where Finish is shown)

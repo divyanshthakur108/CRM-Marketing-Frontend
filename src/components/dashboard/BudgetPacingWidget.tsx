@@ -18,7 +18,7 @@ export function BudgetPacingWidget({
 }: BudgetPacingWidgetProps) {
   if (isLoading) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
         <div className="h-6 w-36 bg-slate-100 rounded-md animate-pulse" />
         <div className="h-8 w-full bg-slate-50 rounded-xl animate-pulse" />
         <div className="h-24 w-full bg-slate-50 rounded-xl animate-pulse" />
@@ -28,7 +28,7 @@ export function BudgetPacingWidget({
 
   if (isError) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
         <div className="pb-4 border-b border-[#EDF0F2]">
           <h2 className="text-base font-bold text-[#1F2937]">Budget Pacing</h2>
           <p className="text-xs text-[#64748B] mt-0.5">
@@ -78,13 +78,13 @@ export function BudgetPacingWidget({
   };
 
   return (
-    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-[#1F2937]">Monthly Budget Pacing</h2>
-            <Wallet className="w-4 h-4 text-[#8B5CF6]" />
+            <Wallet className="w-4 h-4 text-[#171717]" />
           </div>
           <p className="text-xs text-[#64748B] mt-0.5">
             Ad spend deployment against overall cap
@@ -112,7 +112,7 @@ export function BudgetPacingWidget({
             </p>
             <Link
               to="/budget"
-              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#10B981] text-white hover:bg-[#059669] shadow-xs transition-colors"
+              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#171717] text-white hover:bg-zinc-700 shadow-xs transition-colors"
             >
               <span>Set Monthly Cap</span>
             </Link>

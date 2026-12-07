@@ -291,7 +291,7 @@ export function BrandProfilePage() {
               onClick={() => handleSave()}
               isLoading={updateMutation.isPending}
               leftIcon={<Save className="w-3.5 h-3.5" />}
-              className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm"
+              className="rounded-full bg-[#171717] hover:bg-zinc-700 text-white text-xs font-semibold shadow-sm"
             >
               Save Brand Kit
             </Button>
@@ -759,7 +759,7 @@ export function BrandProfilePage() {
                   onClick={() => handleSave()}
                   isLoading={updateMutation.isPending}
                   leftIcon={<Save className="w-3.5 h-3.5" />}
-                  className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm"
+                  className="w-full rounded-full bg-[#171717] hover:bg-zinc-700 text-white text-xs font-semibold shadow-sm"
                 >
                   Save Brand Kit
                 </Button>

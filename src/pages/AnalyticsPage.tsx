@@ -341,7 +341,7 @@ function AnalyticsPageInternal() {
             type="button"
             onClick={handleSyncInsights}
             disabled={syncMutation.isPending}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
             title="Synchronize real-time marketing insights from ad platforms"
           >
             <RotateCw
@@ -354,7 +354,7 @@ function AnalyticsPageInternal() {
 
       {/* 2. Ingestion Status & Data Quality Alert */}
       {dataQuality && (
-        <div className="rounded-2xl border border-[#EDF0F2] bg-white p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+        <div className="rounded-2xl border border-[#EDF0F2] bg-white p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5">
             <div
               className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 ${
@@ -394,7 +394,7 @@ function AnalyticsPageInternal() {
       {/* 3. Primary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Total Ad Spend */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
@@ -408,7 +408,7 @@ function AnalyticsPageInternal() {
                 )}
               </div>
             </div>
-            <div className="h-10 w-10 rounded-xl bg-[#EDE9FE] text-[#8B5CF6] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#F5F5F5] text-[#171717] flex items-center justify-center shrink-0">
               <Wallet className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
@@ -421,7 +421,7 @@ function AnalyticsPageInternal() {
         </div>
 
         {/* KPI 2: Inbound Leads */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
@@ -448,7 +448,7 @@ function AnalyticsPageInternal() {
         </div>
 
         {/* KPI 3: Average CPL */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
@@ -473,7 +473,7 @@ function AnalyticsPageInternal() {
         </div>
 
         {/* KPI 4: Visit Conversion */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
@@ -584,7 +584,7 @@ function AnalyticsPageInternal() {
                   type="button"
                   onClick={handleSyncInsights}
                   disabled={syncMutation.isPending}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 transition-all cursor-pointer"
                 >
                   <RotateCw className="w-3.5 h-3.5" />
                   <span>Synchronize Initial Data</span>
@@ -594,7 +594,7 @@ function AnalyticsPageInternal() {
           ) : (
             <>
               {/* Main Area Chart: Focused Metric Mode */}
-              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EDF0F2]">
                   <div>
                     <div className="flex items-center gap-2">
@@ -699,7 +699,7 @@ function AnalyticsPageInternal() {
                             ctr: Number(rawPt.ctr || 0),
                           };
                           return (
-                            <div className="rounded-xl bg-white border border-[#EDF0F2] p-3.5 shadow-[0_12px_24px_-4px_rgba(145,158,171,0.16)] text-xs space-y-2 min-w-[170px]">
+                            <div className="rounded-xl bg-white border border-[#EDF0F2] p-3.5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] text-xs space-y-2 min-w-[170px]">
                               <div className="flex items-center justify-between border-b border-[#EDF0F2] pb-1.5">
                                 <span className="font-bold text-[#1F2937]">{pt.date}</span>
                                 <span
@@ -790,7 +790,7 @@ function AnalyticsPageInternal() {
               </div>
 
               {/* Secondary Chart: Daily CPL Efficiency Bar Chart */}
-              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#EDF0F2]">
                   <div>
                     <h2 className="text-base font-bold text-[#1F2937] flex items-center gap-2">
@@ -873,7 +873,7 @@ function AnalyticsPageInternal() {
         {/* TAB 2: CAMPAIGN BREAKDOWN TABLE                                           */}
         {/* ========================================================================= */}
         <TabsContent value="campaigns" className="space-y-4 pt-1">
-          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
             <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
               <div>
                 <h2 className="text-base font-bold text-[#1F2937]">Campaign Level Performance</h2>
@@ -905,7 +905,7 @@ function AnalyticsPageInternal() {
                     <Link to="/campaigns">
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 transition-all cursor-pointer"
                       >
                         <span>View Campaigns</span>
                       </button>
@@ -968,7 +968,7 @@ function AnalyticsPageInternal() {
         {/* TAB 3: CREATIVE FORMAT ROI                                                */}
         {/* ========================================================================= */}
         <TabsContent value="content" className="space-y-4 pt-1">
-          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
             <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
               <div>
                 <h2 className="text-base font-bold text-[#1F2937]">Creative Format Performance</h2>
@@ -1055,7 +1055,7 @@ function AnalyticsPageInternal() {
         {/* ========================================================================= */}
         <TabsContent value="leads" className="space-y-6 pt-1">
           {/* Section 4A: Lead Source Attribution */}
-          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
             <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
               <div>
                 <h2 className="text-base font-bold text-[#1F2937] flex items-center gap-2">
@@ -1125,7 +1125,7 @@ function AnalyticsPageInternal() {
 
           {/* Section 4B: Pipeline Conversion Velocity */}
           {leadsData && (
-            <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+            <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
               <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
                 <div>
                   <h2 className="text-base font-bold text-[#1F2937]">

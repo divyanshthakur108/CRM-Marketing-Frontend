@@ -16,7 +16,7 @@ export function CampaignSummaryWidget({
 }: CampaignSummaryWidgetProps) {
   if (isLoading) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] space-y-4">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
         <div className="h-6 w-44 bg-slate-100 rounded-md animate-pulse" />
         <div className="space-y-3">
           <div className="h-16 w-full bg-slate-50 rounded-xl animate-pulse" />
@@ -28,7 +28,7 @@ export function CampaignSummaryWidget({
 
   if (isError) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
         <div className="pb-4 border-b border-[#EDF0F2]">
           <h2 className="text-base font-bold text-[#1F2937]">Campaign Performance</h2>
           <p className="text-xs text-[#64748B] mt-0.5">
@@ -47,7 +47,7 @@ export function CampaignSummaryWidget({
   const activeCampaigns = campaigns.slice(0, 4);
 
   return (
-    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
         <div>
@@ -79,7 +79,7 @@ export function CampaignSummaryWidget({
             </p>
             <Link
               to="/campaigns"
-              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#10B981] text-white hover:bg-[#059669] shadow-xs transition-colors"
+              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#171717] text-white hover:bg-zinc-700 shadow-xs transition-colors"
             >
               <span>Create Campaign</span>
             </Link>

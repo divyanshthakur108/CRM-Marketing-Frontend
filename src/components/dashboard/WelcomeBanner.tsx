@@ -18,30 +18,31 @@ export function WelcomeBanner({ user }: WelcomeBannerProps) {
   const orgName = user?.organizationName?.trim() || 'RealCRM Workspace';
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#065F46] to-[#047857] text-white shadow-[0_12px_24px_-4px_rgba(6,78,59,0.18)] border border-emerald-800/40">
+    <div className="relative overflow-hidden rounded-2xl bg-[#171717] text-white border border-zinc-800">
+      <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{backgroundImage:"linear-gradient(to right,#fff 1px,transparent 1px),linear-gradient(to bottom,#fff 1px,transparent 1px)",backgroundSize:"40px 40px"}} aria-hidden="true" />
       {/* Decorative ambient background glows */}
       <div
-        className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl"
+        className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-emerald-500/15 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-16 left-1/3 h-56 w-56 rounded-full bg-teal-300/10 blur-2xl"
+        className="pointer-events-none absolute -bottom-16 left-1/3 h-56 w-56 rounded-full bg-emerald-400/10 blur-2xl"
         aria-hidden="true"
       />
 
       <div className="relative z-10 flex flex-col md:flex-row items-center justify-between p-6 sm:p-8 lg:p-10 gap-6">
         {/* Left Column: Greeting, Description & Quick Actions */}
         <div className="max-w-xl space-y-4 text-center md:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-900/50 px-3 py-1 text-xs font-medium text-emerald-200 border border-emerald-700/50 backdrop-blur-xs">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-zinc-300 border border-white/10 backdrop-blur-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>{orgName}</span>
           </div>
 
           <div className="space-y-1.5">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">
               Welcome back{firstName ? `, ${firstName}` : ''}! 👋
             </h1>
-            <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-lg">
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-lg">
               Monitor active ad campaigns, track site visits, and nurture high-intent property buyer leads across all channels.
             </p>
           </div>
@@ -49,7 +50,7 @@ export function WelcomeBanner({ user }: WelcomeBannerProps) {
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
             <Link
               to="/campaigns"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#065F46] font-semibold text-sm shadow-sm hover:bg-emerald-50 active:scale-[0.98] transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-[#171717] font-semibold text-sm hover:bg-zinc-200 active:scale-[0.98] transition-all"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               <span>New Campaign</span>
@@ -57,7 +58,7 @@ export function WelcomeBanner({ user }: WelcomeBannerProps) {
 
             <Link
               to="/projects/new"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-950/40 text-white font-medium text-sm border border-emerald-400/30 hover:bg-emerald-900/50 hover:border-emerald-400/50 active:scale-[0.98] transition-all backdrop-blur-xs"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/5 text-white font-medium text-sm border border-white/15 hover:bg-white/10 hover:border-white/30 active:scale-[0.98] transition-all backdrop-blur-xs"
               title="Add property information, photos, pricing and units"
             >
               <Building2 className="w-4 h-4 text-emerald-300" />
@@ -66,7 +67,7 @@ export function WelcomeBanner({ user }: WelcomeBannerProps) {
 
             <Link
               to="/studio"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-950/40 text-white font-medium text-sm border border-emerald-400/30 hover:bg-emerald-900/50 hover:border-emerald-400/50 active:scale-[0.98] transition-all backdrop-blur-xs"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/5 text-white font-medium text-sm border border-white/15 hover:bg-white/10 hover:border-white/30 active:scale-[0.98] transition-all backdrop-blur-xs"
             >
               <Sparkles className="w-4 h-4 text-emerald-300" />
               <span>Creation Studio</span>

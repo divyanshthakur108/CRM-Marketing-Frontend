@@ -61,7 +61,7 @@ const STAGES: LeadStage[] = [
 const STAGE_ACCENT_COLORS: Record<LeadStage, { border: string; bg: string; text: string }> = {
   New: { border: '#10B981', bg: 'bg-[#E8F7F1]', text: 'text-[#10B981]' },
   Contacted: { border: '#3B82F6', bg: 'bg-[#EFF6FF]', text: 'text-[#3B82F6]' },
-  Qualified: { border: '#8B5CF6', bg: 'bg-[#F5F3FF]', text: 'text-[#8B5CF6]' },
+  Qualified: { border: '#8B5CF6', bg: 'bg-[#F5F3FF]', text: 'text-[#171717]' },
   'Visit scheduled': { border: '#F59E0B', bg: 'bg-[#FEF3C7]', text: 'text-[#D97706]' },
   'Visit done': { border: '#06B6D4', bg: 'bg-[#ECFEFF]', text: 'text-[#06B6D4]' },
   Negotiation: { border: '#059669', bg: 'bg-[#E8F7F1]', text: 'text-[#059669]' },
@@ -373,7 +373,7 @@ export function LeadsPage() {
               setLeadErrors({});
               setIsAddModalOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs active:scale-[0.98] transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs active:scale-[0.98] transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Add Lead</span>
@@ -384,7 +384,7 @@ export function LeadsPage() {
       {/* 2. Top Minimal KPI Statistics Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1: Total Leads */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">Total Inbound Leads</p>
             <div className="h-10 w-10 rounded-xl bg-[#E8F7F1] text-[#10B981] flex items-center justify-center shrink-0">
@@ -404,7 +404,7 @@ export function LeadsPage() {
         </div>
 
         {/* Metric 2: Active Pipeline */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">Active Pipeline</p>
             <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
@@ -422,7 +422,7 @@ export function LeadsPage() {
         </div>
 
         {/* Metric 3: Confirmed Visits */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">Site Visits Scheduled</p>
             <div className="h-10 w-10 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
@@ -440,7 +440,7 @@ export function LeadsPage() {
         </div>
 
         {/* Metric 4: Win Conversion Rate (Unavailable / Combined Outcome State) */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">Win Conversion Rate</p>
@@ -467,7 +467,7 @@ export function LeadsPage() {
       </div>
 
       {/* 3. Filter & Search Bar */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Search Input */}
           <div className="relative flex-1 max-w-md">
@@ -583,7 +583,7 @@ export function LeadsPage() {
 
       {/* 4. TABLE VIEW (Comfortable 56px rows, pastel status chips) */}
       {!isLoading && !isError && viewMode === 'table' && (
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] overflow-hidden shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)]">
+        <div className="rounded-2xl bg-white border border-[#EDF0F2] overflow-hidden shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
@@ -612,7 +612,7 @@ export function LeadsPage() {
                           <button
                             type="button"
                             onClick={handleResetFilters}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#10B981] text-white hover:bg-[#059669] shadow-xs transition-colors cursor-pointer mt-1"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#171717] text-white hover:bg-zinc-700 shadow-xs transition-colors cursor-pointer mt-1"
                           >
                             Reset Filters
                           </button>
@@ -777,7 +777,7 @@ export function LeadsPage() {
       {!isLoading && !isError && viewMode === 'kanban' && (
         <div className="space-y-3">
           {/* Kanban Scope & Batch Navigation Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-white rounded-2xl border border-[#EDF0F2] shadow-[0_0_2px_0_rgba(145,158,171,0.2),0_12px_24px_-4px_rgba(145,158,171,0.12)] text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-white rounded-2xl border border-[#EDF0F2] shadow-[0_1px_2px_rgba(23,23,23,0.04)] text-xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-[#1F2937]">
                 Kanban Pipeline Scope:
@@ -1175,7 +1175,7 @@ export function LeadsPage() {
                   <button
                     type="submit"
                     disabled={!newNoteText.trim() || addTimelineMutation.isPending}
-                    className="px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+                    className="px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
                   >
                     {addTimelineMutation.isPending ? 'Logging...' : 'Log Activity'}
                   </button>
@@ -1372,7 +1372,7 @@ export function LeadsPage() {
               <button
                 type="submit"
                 disabled={createLeadMutation.isPending}
-                className="px-5 py-2 rounded-xl bg-[#10B981] text-white text-xs font-semibold hover:bg-[#059669] shadow-xs active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
+                className="px-5 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs active:scale-[0.98] transition-all disabled:opacity-50 cursor-pointer"
               >
                 {createLeadMutation.isPending ? 'Ingesting Lead...' : 'Create Lead'}
               </button>
