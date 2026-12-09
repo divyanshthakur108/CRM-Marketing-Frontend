@@ -24,6 +24,7 @@ import {
   useSyncAnalytics,
   AnalyticsTimeseriesPoint,
 } from '../hooks/useAnalytics';
+import { prefersReducedMotion } from '../lib/motion';
 import {
   BarChart3,
   TrendingUp,
@@ -70,12 +71,12 @@ class AnalyticsErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundary
   render() {
     if (this.state.hasError) {
       return (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-8 text-center space-y-4 my-8">
-          <div className="h-14 w-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+        <div className="rounded-2xl border border-app-border bg-feedback-danger-soft/60 p-8 text-center space-y-4 my-8">
+          <div className="h-14 w-14 rounded-2xl bg-feedback-danger-soft text-feedback-danger flex items-center justify-center mx-auto">
             <AlertTriangle className="w-7 h-7" />
           </div>
-          <h2 className="text-lg font-bold text-rose-900">Analytics Telemetry Error</h2>
-          <p className="text-xs text-rose-700 max-w-lg mx-auto">
+          <h2 className="text-lg font-bold text-feedback-danger">Analytics Telemetry Error</h2>
+          <p className="text-xs text-feedback-danger max-w-lg mx-auto">
             {this.state.error?.message ||
               'A rendering issue occurred while visualizing performance analytics.'}
           </p>
@@ -85,7 +86,7 @@ class AnalyticsErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundary
               this.setState({ hasError: false, error: null });
               window.location.reload();
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-feedback-danger text-white text-xs font-semibold hover:opacity-90 transition-all cursor-pointer"
           >
             <RotateCw className="w-4 h-4" />
             <span>Reload Analytics Dashboard</span>
@@ -280,22 +281,22 @@ function AnalyticsPageInternal() {
       {/* 1. Header & Breadcrumbs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <nav aria-label="Breadcrumbs" className="flex items-center gap-1.5 text-xs text-[#64748B] mb-1">
-            <Link to="/dashboard" className="hover:text-[#10B981] transition-colors">
+          <nav aria-label="Breadcrumbs" className="flex items-center gap-1.5 text-xs text-ink-muted mb-1">
+            <Link to="/dashboard" className="hover:text-feedback-success transition-colors">
               Dashboard
             </Link>
-            <span className="text-slate-300">/</span>
-            <span className="font-semibold text-[#1F2937]">Analytics &amp; BI</span>
+            <span className="text-ink-subtle">/</span>
+            <span className="font-semibold text-ink">Analytics &amp; BI</span>
           </nav>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
+            <h1 className="text-2xl font-bold tracking-tight text-ink">
               Analytics &amp; Business Intelligence
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E8F7F1] text-[#10B981] border border-[#10B981]/20">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-feedback-success-soft text-feedback-success border border-feedback-success">
               Full-Funnel Attribution
             </span>
           </div>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Track real-time ad spend, CPL, click-through rates, and inbound lead conversion velocity across marketing channels.
           </p>
         </div>
@@ -303,7 +304,7 @@ function AnalyticsPageInternal() {
         {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Segmented Range Control */}
-          <div className="inline-flex rounded-xl bg-slate-100 p-0.5 text-xs font-semibold">
+          <div className="inline-flex rounded-xl bg-app-surface-muted p-0.5 text-xs font-semibold">
             {(['7D', '30D', '90D'] as const).map((r) => (
               <button
                 key={r}
@@ -311,8 +312,8 @@ function AnalyticsPageInternal() {
                 onClick={() => setDateRange(r)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   dateRange === r
-                    ? 'bg-white text-[#1F2937] shadow-xs'
-                    : 'text-[#64748B] hover:text-[#1F2937]'
+                    ? 'bg-white text-ink shadow-xs'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 {r}
@@ -325,11 +326,11 @@ function AnalyticsPageInternal() {
             type="button"
             onClick={handleRefreshAll}
             disabled={isRefreshing || isLoadingOverview}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#EDF0F2] bg-white text-xs font-semibold text-[#1F2937] hover:bg-slate-50 shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-app-border bg-white text-xs font-semibold text-ink hover:bg-app-surface-muted shadow-xs transition-all active:scale-[0.98] cursor-pointer"
             title="Refresh analytics data from local store"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 text-[#10B981] ${
+              className={`w-3.5 h-3.5 text-feedback-success ${
                 isRefreshing || isLoadingOverview ? 'animate-spin' : ''
               }`}
             />
@@ -341,7 +342,7 @@ function AnalyticsPageInternal() {
             type="button"
             onClick={handleSyncInsights}
             disabled={syncMutation.isPending}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-hover shadow-xs transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
             title="Synchronize real-time marketing insights from ad platforms"
           >
             <RotateCw
@@ -354,13 +355,13 @@ function AnalyticsPageInternal() {
 
       {/* 2. Ingestion Status & Data Quality Alert */}
       {dataQuality && (
-        <div className="rounded-2xl border border-[#EDF0F2] bg-white p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+        <div className="rounded-2xl border border-app-border bg-white p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5">
             <div
               className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 ${
                 (dataQuality.delayedCount ?? 0) > 0
-                  ? 'bg-amber-50 text-amber-600'
-                  : 'bg-[#E8F7F1] text-[#10B981]'
+                  ? 'bg-feedback-warning-soft text-feedback-warning'
+                  : 'bg-feedback-success-soft text-feedback-success'
               }`}
             >
               {(dataQuality.delayedCount ?? 0) > 0 ? (
@@ -370,21 +371,21 @@ function AnalyticsPageInternal() {
               )}
             </div>
             <div>
-              <span className="font-semibold text-[#1F2937]">Ingestion Health: </span>
-              <span className="text-[#64748B]">
-                <strong className="text-[#1F2937] font-semibold">
+              <span className="font-semibold text-ink">Ingestion Health: </span>
+              <span className="text-ink-muted">
+                <strong className="text-ink font-semibold">
                   {totalRecordsCount.toLocaleString('en-IN')} records
                 </strong>{' '}
                 in current {dateRange} window
                 {(dataQuality.delayedCount ?? 0) > 0 && (
-                  <span className="text-amber-600 font-medium ml-1">
+                  <span className="text-feedback-warning font-medium ml-1">
                     ({dataQuality.delayedCount} delayed/provisional)
                   </span>
                 )}
               </span>
             </div>
           </div>
-          <div className="text-slate-400 text-xs flex items-center gap-1.5 shrink-0">
+          <div className="text-ink-subtle text-xs flex items-center gap-1.5 shrink-0">
             <Clock className="w-3.5 h-3.5" />
             <span>Last synced: {lastSyncedDisplay}</span>
           </div>
@@ -394,26 +395,26 @@ function AnalyticsPageInternal() {
       {/* 3. Primary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Total Ad Spend */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
+              <p className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
                 Total Ad Spend
               </p>
-              <div className="text-[26px] font-bold tracking-tight text-[#1F2937] tabular-nums leading-none mt-1.5">
+              <div className="text-[26px] font-bold tracking-tight text-ink tabular-nums leading-none mt-1.5">
                 {isLoadingOverview ? (
-                  <div className="h-7 w-28 bg-slate-100 rounded-md animate-pulse" />
+                  <div className="h-7 w-28 bg-app-surface-muted rounded-md animate-pulse" />
                 ) : (
                   formatCurrency(kpis.totalSpend ?? 0)
                 )}
               </div>
             </div>
-            <div className="h-10 w-10 rounded-xl bg-[#F5F5F5] text-[#171717] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-app-surface-muted text-ink flex items-center justify-center shrink-0">
               <Wallet className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
-          <div className="mt-3 pt-3 border-t border-[#EDF0F2] flex items-center justify-between">
-            <p className="text-xs text-[#64748B] tabular-nums">
+          <div className="mt-3 pt-3 border-t border-app-border flex items-center justify-between">
+            <p className="text-xs text-ink-muted tabular-nums">
               {(kpis.totalImpressions ?? 0).toLocaleString('en-IN')} impressions
             </p>
             {renderSparkline(spendSparkline, '#8B5CF6')}
@@ -421,26 +422,26 @@ function AnalyticsPageInternal() {
         </div>
 
         {/* KPI 2: Inbound Leads */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
+              <p className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
                 Verified Inbound Leads
               </p>
-              <div className="text-[26px] font-bold tracking-tight text-[#1F2937] tabular-nums leading-none mt-1.5">
+              <div className="text-[26px] font-bold tracking-tight text-ink tabular-nums leading-none mt-1.5">
                 {isLoadingOverview ? (
-                  <div className="h-7 w-24 bg-slate-100 rounded-md animate-pulse" />
+                  <div className="h-7 w-24 bg-app-surface-muted rounded-md animate-pulse" />
                 ) : (
                   `${(kpis.totalLeads ?? 0).toLocaleString('en-IN')} Leads`
                 )}
               </div>
             </div>
-            <div className="h-10 w-10 rounded-xl bg-[#E8F7F1] text-[#10B981] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-feedback-success-soft text-feedback-success flex items-center justify-center shrink-0">
               <Users className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
-          <div className="mt-3 pt-3 border-t border-[#EDF0F2] flex items-center justify-between">
-            <p className="text-xs text-[#64748B] tabular-nums">
+          <div className="mt-3 pt-3 border-t border-app-border flex items-center justify-between">
+            <p className="text-xs text-ink-muted tabular-nums">
               {(kpis.totalClicks ?? 0).toLocaleString('en-IN')} clicks ({effectiveCtr}% CTR)
             </p>
             {renderSparkline(leadsSparkline, '#10B981')}
@@ -448,15 +449,15 @@ function AnalyticsPageInternal() {
         </div>
 
         {/* KPI 3: Average CPL */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
+              <p className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
                 Average Cost Per Lead (CPL)
               </p>
-              <div className="text-[26px] font-bold tracking-tight text-[#1F2937] tabular-nums leading-none mt-1.5">
+              <div className="text-[26px] font-bold tracking-tight text-ink tabular-nums leading-none mt-1.5">
                 {isLoadingOverview ? (
-                  <div className="h-7 w-24 bg-slate-100 rounded-md animate-pulse" />
+                  <div className="h-7 w-24 bg-app-surface-muted rounded-md animate-pulse" />
                 ) : (
                   formatCurrency(kpis.avgCpl ?? 0)
                 )}
@@ -466,34 +467,34 @@ function AnalyticsPageInternal() {
               <TrendingUp className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
-          <div className="mt-3 pt-3 border-t border-[#EDF0F2] flex items-center justify-between">
-            <p className="text-xs text-[#64748B]">Target benchmark: ₹3,500</p>
+          <div className="mt-3 pt-3 border-t border-app-border flex items-center justify-between">
+            <p className="text-xs text-ink-muted">Target benchmark: ₹3,500</p>
             {renderSparkline(cplSparkline, '#3B82F6')}
           </div>
         </div>
 
         {/* KPI 4: Visit Conversion */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
+              <p className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
                 Site Visit Conversion
               </p>
-              <div className="text-[26px] font-bold tracking-tight text-[#1F2937] tabular-nums leading-none mt-1.5">
+              <div className="text-[26px] font-bold tracking-tight text-ink tabular-nums leading-none mt-1.5">
                 {isLoadingOverview ? (
-                  <div className="h-7 w-20 bg-slate-100 rounded-md animate-pulse" />
+                  <div className="h-7 w-20 bg-app-surface-muted rounded-md animate-pulse" />
                 ) : (
                   `${kpis.visitConversionRate ?? 0}%`
                 )}
               </div>
             </div>
-            <div className="h-10 w-10 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-feedback-warning-soft text-feedback-warning flex items-center justify-center shrink-0">
               <Target className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
-          <div className="mt-3 pt-3 border-t border-[#EDF0F2] flex items-center justify-between">
-            <p className="text-xs text-[#64748B]">Physical site visits completed</p>
-            <span className="text-[11px] font-semibold text-[#10B981] bg-emerald-50 px-2 py-0.5 rounded-md">
+          <div className="mt-3 pt-3 border-t border-app-border flex items-center justify-between">
+            <p className="text-xs text-ink-muted">Physical site visits completed</p>
+            <span className="text-[11px] font-semibold text-feedback-success bg-feedback-success-soft px-2 py-0.5 rounded-md">
               High Intent
             </span>
           </div>
@@ -502,38 +503,38 @@ function AnalyticsPageInternal() {
 
       {/* 4. Tabbed Analytics Suites */}
       <Tabs defaultValue="overview" className="w-full space-y-6">
-        <TabsList className="inline-flex h-11 items-center justify-start border-b border-[#EDF0F2] bg-transparent w-full text-ink gap-6">
+        <TabsList className="inline-flex h-11 items-center justify-start border-b border-app-border bg-transparent w-full text-ink gap-6">
           <TabsTrigger
             value="overview"
-            className="text-xs font-semibold pb-3 border-b-2 border-transparent data-[state=active]:border-[#10B981] data-[state=active]:text-[#10B981] text-[#64748B] hover:text-[#1F2937]"
+            className="text-xs font-semibold pb-3 border-b-2 border-transparent data-[state=active]:border-feedback-success data-[state=active]:text-feedback-success text-ink-muted hover:text-ink"
           >
             Performance Overview
           </TabsTrigger>
           <TabsTrigger
             value="campaigns"
-            className="text-xs font-semibold pb-3 border-b-2 border-transparent data-[state=active]:border-[#10B981] data-[state=active]:text-[#10B981] text-[#64748B] hover:text-[#1F2937] flex items-center gap-1.5"
+            className="text-xs font-semibold pb-3 border-b-2 border-transparent data-[state=active]:border-feedback-success data-[state=active]:text-feedback-success text-ink-muted hover:text-ink flex items-center gap-1.5"
           >
             <span>Campaign Breakdown</span>
             {Array.isArray(campaignsData) && campaignsData.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-100 text-[#64748B]">
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-app-surface-muted text-ink-muted">
                 {campaignsData.length}
               </span>
             )}
           </TabsTrigger>
           <TabsTrigger
             value="content"
-            className="text-xs font-semibold pb-3 border-b-2 border-transparent data-[state=active]:border-[#10B981] data-[state=active]:text-[#10B981] text-[#64748B] hover:text-[#1F2937] flex items-center gap-1.5"
+            className="text-xs font-semibold pb-3 border-b-2 border-transparent data-[state=active]:border-feedback-success data-[state=active]:text-feedback-success text-ink-muted hover:text-ink flex items-center gap-1.5"
           >
             <span>Creative Format ROI</span>
             {Array.isArray(contentData) && contentData.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-100 text-[#64748B]">
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-app-surface-muted text-ink-muted">
                 {contentData.length}
               </span>
             )}
           </TabsTrigger>
           <TabsTrigger
             value="leads"
-            className="text-xs font-semibold pb-3 border-b-2 border-transparent data-[state=active]:border-[#10B981] data-[state=active]:text-[#10B981] text-[#64748B] hover:text-[#1F2937]"
+            className="text-xs font-semibold pb-3 border-b-2 border-transparent data-[state=active]:border-feedback-success data-[state=active]:text-feedback-success text-ink-muted hover:text-ink"
           >
             Lead Attribution &amp; Funnel
           </TabsTrigger>
@@ -545,30 +546,30 @@ function AnalyticsPageInternal() {
         <TabsContent value="overview" className="space-y-6 pt-1">
           {isLoadingOverview ? (
             <div className="space-y-4">
-              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-xs h-80 flex flex-col justify-between animate-pulse">
-                <div className="h-6 w-48 bg-slate-100 rounded-md" />
-                <div className="h-56 w-full bg-slate-50 rounded-xl" />
+              <div className="rounded-2xl bg-white border border-app-border p-6 shadow-xs h-80 flex flex-col justify-between animate-pulse">
+                <div className="h-6 w-48 bg-app-surface-muted rounded-md" />
+                <div className="h-56 w-full bg-app-surface-muted rounded-xl" />
               </div>
-              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-xs h-64 flex flex-col justify-between animate-pulse">
-                <div className="h-6 w-40 bg-slate-100 rounded-md" />
-                <div className="h-44 w-full bg-slate-50 rounded-xl" />
+              <div className="rounded-2xl bg-white border border-app-border p-6 shadow-xs h-64 flex flex-col justify-between animate-pulse">
+                <div className="h-6 w-40 bg-app-surface-muted rounded-md" />
+                <div className="h-44 w-full bg-app-surface-muted rounded-xl" />
               </div>
             </div>
           ) : isErrorOverview ? (
-            <div className="rounded-2xl border border-rose-200 bg-rose-50/50 p-8 text-center space-y-3">
-              <div className="h-12 w-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+            <div className="rounded-2xl border border-app-border bg-feedback-danger-soft/50 p-8 text-center space-y-3">
+              <div className="h-12 w-12 rounded-2xl bg-feedback-danger-soft text-feedback-danger flex items-center justify-center mx-auto">
                 <AlertTriangle className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-rose-900">
+              <h3 className="text-base font-bold text-feedback-danger">
                 Failed to load analytics timeseries
               </h3>
-              <p className="text-xs text-rose-700 max-w-md mx-auto">
+              <p className="text-xs text-feedback-danger max-w-md mx-auto">
                 Unable to retrieve stored performance records for the selected date range.
               </p>
               <button
                 type="button"
                 onClick={handleSyncInsights}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-feedback-danger text-white text-xs font-semibold hover:opacity-90 transition-all cursor-pointer"
               >
                 <RotateCw className="w-3.5 h-3.5" />
                 <span>Retry Synchronization</span>
@@ -576,7 +577,7 @@ function AnalyticsPageInternal() {
             </div>
           ) : timeseries.length === 0 ? (
             <EmptyState
-              icon={<TrendingUp className="w-10 h-10 text-[#64748B]" />}
+              icon={<TrendingUp className="w-10 h-10 text-ink-muted" />}
               title="No performance records in this range"
               description="No marketing records found for the selected time window. Synchronize real-time data from Meta Ads Manager."
               action={
@@ -584,7 +585,7 @@ function AnalyticsPageInternal() {
                   type="button"
                   onClick={handleSyncInsights}
                   disabled={syncMutation.isPending}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-hover transition-all cursor-pointer"
                 >
                   <RotateCw className="w-3.5 h-3.5" />
                   <span>Synchronize Initial Data</span>
@@ -594,19 +595,19 @@ function AnalyticsPageInternal() {
           ) : (
             <>
               {/* Main Area Chart: Focused Metric Mode */}
-              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EDF0F2]">
+              <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-app-border">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-base font-bold text-[#1F2937]">
+                      <h2 className="text-base font-bold text-ink">
                         Performance Trajectory
                       </h2>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-feedback-success-soft text-feedback-success">
                         <TrendingUp className="w-3 h-3 stroke-[2.5]" />
                         <span>Daily Telemetry</span>
                       </span>
                     </div>
-                    <p className="text-xs text-[#64748B] mt-0.5">
+                    <p className="text-xs text-ink-muted mt-0.5">
                       {metricFocus === 'leads' && 'Daily verified inbound lead volume.'}
                       {metricFocus === 'spend' && 'Daily advertising spend across marketing campaigns.'}
                       {metricFocus === 'cpl' && 'Cost per lead efficiency over time.'}
@@ -615,7 +616,7 @@ function AnalyticsPageInternal() {
 
                   {/* Chart Metric Mode Selector */}
                   <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex rounded-xl bg-slate-100 p-0.5 text-xs font-semibold">
+                    <div className="inline-flex rounded-xl bg-app-surface-muted p-0.5 text-xs font-semibold">
                       {[
                         { id: 'leads', label: 'Inbound Leads' },
                         { id: 'spend', label: 'Ad Spend (₹)' },
@@ -627,8 +628,8 @@ function AnalyticsPageInternal() {
                           onClick={() => setMetricFocus(mode.id as MetricFocus)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                             metricFocus === mode.id
-                              ? 'bg-white text-[#1F2937] shadow-xs'
-                              : 'text-[#64748B] hover:text-[#1F2937]'
+                              ? 'bg-white text-ink shadow-xs'
+                              : 'text-ink-muted hover:text-ink'
                           }`}
                         >
                           {mode.label}
@@ -699,48 +700,48 @@ function AnalyticsPageInternal() {
                             ctr: Number(rawPt.ctr || 0),
                           };
                           return (
-                            <div className="rounded-xl bg-white border border-[#EDF0F2] p-3.5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] text-xs space-y-2 min-w-[170px]">
-                              <div className="flex items-center justify-between border-b border-[#EDF0F2] pb-1.5">
-                                <span className="font-bold text-[#1F2937]">{pt.date}</span>
+                            <div className="rounded-xl bg-white border border-app-border p-3.5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] text-xs space-y-2 min-w-[170px]">
+                              <div className="flex items-center justify-between border-b border-app-border pb-1.5">
+                                <span className="font-bold text-ink">{pt.date}</span>
                                 <span
                                   className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${
                                     pt.status === 'SYNCED'
-                                      ? 'bg-emerald-50 text-emerald-700'
-                                      : 'bg-amber-50 text-amber-700'
+                                      ? 'bg-feedback-success-soft text-feedback-success'
+                                      : 'bg-feedback-warning-soft text-feedback-warning'
                                   }`}
                                 >
                                   {pt.status}
                                 </span>
                               </div>
                               <div className="space-y-1">
-                                <div className="flex items-center justify-between gap-3 text-[#64748B]">
+                                <div className="flex items-center justify-between gap-3 text-ink-muted">
                                   <span className="flex items-center gap-1.5">
                                     <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                                     Inbound Leads:
                                   </span>
-                                  <span className="font-bold text-[#1F2937] tabular-nums">
+                                  <span className="font-bold text-ink tabular-nums">
                                     {pt.leads}
                                   </span>
                                 </div>
-                                <div className="flex items-center justify-between gap-3 text-[#64748B]">
+                                <div className="flex items-center justify-between gap-3 text-ink-muted">
                                   <span className="flex items-center gap-1.5">
                                     <span className="w-2 h-2 rounded-full bg-[#8B5CF6]" />
                                     Ad Spend:
                                   </span>
-                                  <span className="font-bold text-[#1F2937] tabular-nums">
+                                  <span className="font-bold text-ink tabular-nums">
                                     {formatCurrency(pt.spend)}
                                   </span>
                                 </div>
-                                <div className="flex items-center justify-between gap-3 text-[#64748B]">
+                                <div className="flex items-center justify-between gap-3 text-ink-muted">
                                   <span className="flex items-center gap-1.5">
                                     <span className="w-2 h-2 rounded-full bg-[#3B82F6]" />
                                     Daily CPL:
                                   </span>
-                                  <span className="font-bold text-[#1F2937] tabular-nums">
+                                  <span className="font-bold text-ink tabular-nums">
                                     {formatCurrency(pt.cpl)}
                                   </span>
                                 </div>
-                                <div className="flex items-center justify-between gap-3 text-[#64748B] pt-1 border-t border-slate-100 text-[11px]">
+                                <div className="flex items-center justify-between gap-3 text-ink-muted pt-1 border-t border-app-border text-[11px]">
                                   <span>Impressions / CTR:</span>
                                   <span className="tabular-nums">
                                     {pt.impressions.toLocaleString('en-IN')} ({pt.ctr}%)
@@ -753,7 +754,7 @@ function AnalyticsPageInternal() {
                       />
 
                       {metricFocus === 'leads' && (
-                        <Area
+                        <Area animationDuration={300} animationEasing="ease-out" isAnimationActive={!prefersReducedMotion()}
                           type="monotone"
                           dataKey="leads"
                           name="Inbound Leads"
@@ -764,7 +765,7 @@ function AnalyticsPageInternal() {
                       )}
 
                       {metricFocus === 'spend' && (
-                        <Area
+                        <Area animationDuration={300} animationEasing="ease-out" isAnimationActive={!prefersReducedMotion()}
                           type="monotone"
                           dataKey="spend"
                           name="Daily Ad Spend"
@@ -775,7 +776,7 @@ function AnalyticsPageInternal() {
                       )}
 
                       {metricFocus === 'cpl' && (
-                        <Area
+                        <Area animationDuration={300} animationEasing="ease-out" isAnimationActive={!prefersReducedMotion()}
                           type="monotone"
                           dataKey="cpl"
                           name="Cost Per Lead"
@@ -790,18 +791,18 @@ function AnalyticsPageInternal() {
               </div>
 
               {/* Secondary Chart: Daily CPL Efficiency Bar Chart */}
-              <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#EDF0F2]">
+              <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-app-border">
                   <div>
-                    <h2 className="text-base font-bold text-[#1F2937] flex items-center gap-2">
-                      <BarChart3 className="w-4 h-4 text-[#10B981]" />
+                    <h2 className="text-base font-bold text-ink flex items-center gap-2">
+                      <BarChart3 className="w-4 h-4 text-feedback-success" />
                       <span>Cost Per Lead (CPL) Efficiency Over Time</span>
                     </h2>
-                    <p className="text-xs text-[#64748B] mt-0.5">
+                    <p className="text-xs text-ink-muted mt-0.5">
                       Daily acquisition cost consistency vs. ₹3,500 real estate target. Lower values indicate higher advertising efficiency.
                     </p>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#64748B]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
                     <span>Daily CPL (₹)</span>
                   </div>
@@ -840,19 +841,19 @@ function AnalyticsPageInternal() {
                             leads: Number(rawPt.leads || 0),
                           };
                           return (
-                            <div className="rounded-xl bg-white border border-[#EDF0F2] p-3 shadow-md text-xs space-y-1">
-                              <p className="font-bold text-[#1F2937] border-b border-[#EDF0F2] pb-1">
+                            <div className="rounded-xl bg-white border border-app-border p-3 shadow-md text-xs space-y-1">
+                              <p className="font-bold text-ink border-b border-app-border pb-1">
                                 {pt.date}
                               </p>
                               <div className="flex items-center justify-between gap-4">
-                                <span className="text-[#64748B]">Cost Per Lead:</span>
-                                <span className="font-bold text-[#10B981] tabular-nums">
+                                <span className="text-ink-muted">Cost Per Lead:</span>
+                                <span className="font-bold text-feedback-success tabular-nums">
                                   {formatCurrency(pt.cpl)}
                                 </span>
                               </div>
-                              <div className="flex items-center justify-between gap-4 text-slate-500">
+                              <div className="flex items-center justify-between gap-4 text-ink-muted">
                                 <span>Leads Acquired:</span>
-                                <span className="font-semibold text-[#1F2937] tabular-nums">
+                                <span className="font-semibold text-ink tabular-nums">
                                   {pt.leads}
                                 </span>
                               </div>
@@ -860,7 +861,7 @@ function AnalyticsPageInternal() {
                           );
                         }}
                       />
-                      <Bar dataKey="cpl" name="CPL (₹)" fill="#10B981" radius={[6, 6, 0, 0]} />
+                      <Bar animationDuration={300} animationEasing="ease-out" isAnimationActive={!prefersReducedMotion()} dataKey="cpl" name="CPL (₹)" fill="#10B981" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -873,17 +874,17 @@ function AnalyticsPageInternal() {
         {/* TAB 2: CAMPAIGN BREAKDOWN TABLE                                           */}
         {/* ========================================================================= */}
         <TabsContent value="campaigns" className="space-y-4 pt-1">
-          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
-            <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
+          <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+            <div className="flex items-center justify-between pb-4 border-b border-app-border">
               <div>
-                <h2 className="text-base font-bold text-[#1F2937]">Campaign Level Performance</h2>
-                <p className="text-xs text-[#64748B] mt-0.5">
+                <h2 className="text-base font-bold text-ink">Campaign Level Performance</h2>
+                <p className="text-xs text-ink-muted mt-0.5">
                   Detailed breakdown of active and paused Meta Ads campaigns, spend pacing, and CPL metrics.
                 </p>
               </div>
               <Link
                 to="/campaigns"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981] hover:text-[#059669] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-feedback-success hover:text-feedback-success transition-colors"
               >
                 <span>Manage Campaigns</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -892,20 +893,20 @@ function AnalyticsPageInternal() {
 
             <div className="pt-4">
               {isLoadingCampaigns ? (
-                <div className="py-12 text-center text-xs text-[#64748B] space-y-2">
-                  <div className="h-6 w-6 border-2 border-[#10B981] border-t-transparent rounded-full animate-spin mx-auto" />
+                <div className="py-12 text-center text-xs text-ink-muted space-y-2">
+                  <div className="h-6 w-6 border-2 border-feedback-success border-t-transparent rounded-full animate-spin mx-auto" />
                   <p>Loading campaign performance records...</p>
                 </div>
               ) : !Array.isArray(campaignsData) || campaignsData.length === 0 ? (
                 <EmptyState
-                  icon={<BarChart3 className="w-10 h-10 text-[#64748B]" />}
+                  icon={<BarChart3 className="w-10 h-10 text-ink-muted" />}
                   title="No campaign analytics recorded"
                   description="Deploy or connect Meta Ads campaigns to view real-time attribution data."
                   action={
                     <Link to="/campaigns">
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-hover transition-all cursor-pointer"
                       >
                         <span>View Campaigns</span>
                       </button>
@@ -913,10 +914,10 @@ function AnalyticsPageInternal() {
                   }
                 />
               ) : (
-                <div className="border border-[#EDF0F2] rounded-xl overflow-x-auto bg-white">
+                <div className="border border-app-border rounded-xl overflow-x-auto bg-white">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="bg-slate-50/80 border-b border-[#EDF0F2] text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+                      <tr className="bg-app-surface-muted border-b border-app-border text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
                         <th className="p-3.5">Campaign Name</th>
                         <th className="p-3.5">Project</th>
                         <th className="p-3.5">Total Spend</th>
@@ -926,7 +927,7 @@ function AnalyticsPageInternal() {
                         <th className="p-3.5">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#EDF0F2]">
+                    <tbody className="divide-y divide-app-border">
                       {campaignsData.map((c) => {
                         const itemRecord = c as unknown as Record<string, unknown>;
                         const spendVal =
@@ -937,19 +938,19 @@ function AnalyticsPageInternal() {
                               : 0;
                         const cplVal = c.cpl ?? 0;
                         return (
-                          <tr key={c.id} className="hover:bg-slate-50/50 transition-colors h-12">
-                            <td className="p-3.5 font-bold text-[#1F2937]">{c.name}</td>
-                            <td className="p-3.5 text-[#64748B]">{c.projectName}</td>
-                            <td className="p-3.5 font-medium text-[#1F2937] tabular-nums">
+                          <tr key={c.id} className="hover:bg-app-surface-muted transition-colors h-12">
+                            <td className="p-3.5 font-bold text-ink">{c.name}</td>
+                            <td className="p-3.5 text-ink-muted">{c.projectName}</td>
+                            <td className="p-3.5 font-medium text-ink tabular-nums">
                               {formatCurrency(spendVal)}
                             </td>
-                            <td className="p-3.5 font-bold text-[#10B981] tabular-nums">
+                            <td className="p-3.5 font-bold text-feedback-success tabular-nums">
                               {c.leads ?? 0}
                             </td>
-                            <td className="p-3.5 font-medium text-[#1F2937] tabular-nums">
+                            <td className="p-3.5 font-medium text-ink tabular-nums">
                               {formatCurrency(cplVal)}
                             </td>
-                            <td className="p-3.5 text-[#64748B] tabular-nums">{c.ctr ?? '0%'}</td>
+                            <td className="p-3.5 text-ink-muted tabular-nums">{c.ctr ?? '0%'}</td>
                             <td className="p-3.5">
                               <StatusBadge status={c.status} />
                             </td>
@@ -968,17 +969,17 @@ function AnalyticsPageInternal() {
         {/* TAB 3: CREATIVE FORMAT ROI                                                */}
         {/* ========================================================================= */}
         <TabsContent value="content" className="space-y-4 pt-1">
-          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
-            <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
+          <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+            <div className="flex items-center justify-between pb-4 border-b border-app-border">
               <div>
-                <h2 className="text-base font-bold text-[#1F2937]">Creative Format Performance</h2>
-                <p className="text-xs text-[#64748B] mt-0.5">
+                <h2 className="text-base font-bold text-ink">Creative Format Performance</h2>
+                <p className="text-xs text-ink-muted mt-0.5">
                   Compare acquisition efficiency between vertical video reels, image carousels, and single-image ads.
                 </p>
               </div>
               <Link
                 to="/approvals"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981] hover:text-[#059669] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-feedback-success hover:text-feedback-success transition-colors"
               >
                 <span>Approvals Queue</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -987,13 +988,13 @@ function AnalyticsPageInternal() {
 
             <div className="pt-4">
               {isLoadingContent ? (
-                <div className="py-12 text-center text-xs text-[#64748B] space-y-2">
-                  <div className="h-6 w-6 border-2 border-[#10B981] border-t-transparent rounded-full animate-spin mx-auto" />
+                <div className="py-12 text-center text-xs text-ink-muted space-y-2">
+                  <div className="h-6 w-6 border-2 border-feedback-success border-t-transparent rounded-full animate-spin mx-auto" />
                   <p>Loading creative attribution records...</p>
                 </div>
               ) : !Array.isArray(contentData) || contentData.length === 0 ? (
                 <EmptyState
-                  icon={<Layers className="w-10 h-10 text-[#64748B]" />}
+                  icon={<Layers className="w-10 h-10 text-ink-muted" />}
                   title="No format analytics available"
                   description="Publish creatives across multiple formats to generate attribution comparisons."
                 />
@@ -1010,36 +1011,36 @@ function AnalyticsPageInternal() {
                     return (
                       <div
                         key={fmt.format || (fmtRecord.id as string) || idx}
-                        className="rounded-2xl border border-[#EDF0F2] p-5 space-y-3 bg-white shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                        className="rounded-2xl border border-app-border p-5 space-y-3 bg-white shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
                       >
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="text-sm font-bold text-[#1F2937] block truncate">
+                            <span className="text-sm font-bold text-ink block truncate">
                               {fmtLabel}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8F7F1] text-[#10B981]">
+                            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-feedback-success-soft text-feedback-success">
                               {fmtConv} conv
                             </span>
                           </div>
 
-                          <div className="text-2xl font-bold text-[#1F2937] tabular-nums">
+                          <div className="text-2xl font-bold text-ink tabular-nums">
                             {formatCurrency(fmtCpl)}{' '}
-                            <span className="text-xs font-normal text-[#64748B]">CPL</span>
+                            <span className="text-xs font-normal text-ink-muted">CPL</span>
                           </div>
 
-                          <div className="rounded-xl bg-slate-50 p-3 border border-slate-100">
-                            <p className="text-xs font-semibold text-[#1F2937] flex items-center gap-1.5 truncate">
-                              <Sparkles className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+                          <div className="rounded-xl bg-app-surface-muted p-3 border border-app-border">
+                            <p className="text-xs font-semibold text-ink flex items-center gap-1.5 truncate">
+                              <Sparkles className="w-3.5 h-3.5 text-feedback-success shrink-0" />
                               <span className="truncate">{fmtHighlight}</span>
                             </p>
                           </div>
 
-                          <p className="text-xs text-[#64748B] leading-relaxed line-clamp-2">{fmtDesc}</p>
+                          <p className="text-xs text-ink-muted leading-relaxed line-clamp-2">{fmtDesc}</p>
                         </div>
 
-                        <div className="pt-2 border-t border-[#EDF0F2] text-[11px] text-slate-400 flex items-center justify-between">
+                        <div className="pt-2 border-t border-app-border text-[11px] text-ink-subtle flex items-center justify-between">
                           <span>Format Benchmark</span>
-                          <span className="font-semibold text-[#10B981]">Optimized</span>
+                          <span className="font-semibold text-feedback-success">Optimized</span>
                         </div>
                       </div>
                     );
@@ -1055,20 +1056,20 @@ function AnalyticsPageInternal() {
         {/* ========================================================================= */}
         <TabsContent value="leads" className="space-y-6 pt-1">
           {/* Section 4A: Lead Source Attribution */}
-          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
-            <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
+          <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+            <div className="flex items-center justify-between pb-4 border-b border-app-border">
               <div>
-                <h2 className="text-base font-bold text-[#1F2937] flex items-center gap-2">
-                  <PieChart className="w-4 h-4 text-[#10B981]" />
+                <h2 className="text-base font-bold text-ink flex items-center gap-2">
+                  <PieChart className="w-4 h-4 text-feedback-success" />
                   <span>Lead Source Attribution</span>
                 </h2>
-                <p className="text-xs text-[#64748B] mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Origins of verified inbound inquiries across paid digital advertising and organic real estate channels.
                 </p>
               </div>
               <Link
                 to="/leads"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981] hover:text-[#059669] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-feedback-success hover:text-feedback-success transition-colors"
               >
                 <span>View CRM Pipeline</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1077,15 +1078,15 @@ function AnalyticsPageInternal() {
 
             <div className="pt-4">
               {isLoadingLeads ? (
-                <div className="py-12 text-center text-xs text-[#64748B] space-y-2">
-                  <div className="h-6 w-6 border-2 border-[#10B981] border-t-transparent rounded-full animate-spin mx-auto" />
+                <div className="py-12 text-center text-xs text-ink-muted space-y-2">
+                  <div className="h-6 w-6 border-2 border-feedback-success border-t-transparent rounded-full animate-spin mx-auto" />
                   <p>Loading source attribution...</p>
                 </div>
               ) : !leadsData ||
                 !Array.isArray(leadsData.sourceAttribution) ||
                 leadsData.sourceAttribution.length === 0 ? (
                 <EmptyState
-                  icon={<Share2 className="w-10 h-10 text-[#64748B]" />}
+                  icon={<Share2 className="w-10 h-10 text-ink-muted" />}
                   title="No lead origins recorded"
                   description="Inbound lead capture channels will appear here once inquiries arrive."
                 />
@@ -1094,19 +1095,19 @@ function AnalyticsPageInternal() {
                   {leadsData.sourceAttribution.map((src, idx) => (
                     <div
                       key={src.source || idx}
-                      className="rounded-2xl border border-[#EDF0F2] p-4 bg-slate-50/50 space-y-2.5"
+                      className="rounded-2xl border border-app-border p-4 bg-app-surface-muted space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-[#64748B] truncate block">
+                        <span className="text-xs font-semibold text-ink-muted truncate block">
                           {String(src.source || 'Direct').replace(/_/g, ' ')}
                         </span>
-                        <span className="text-xs font-bold text-[#10B981] tabular-nums">
+                        <span className="text-xs font-bold text-feedback-success tabular-nums">
                           {Number(src.percentage || 0)}%
                         </span>
                       </div>
 
-                      <div className="text-2xl font-bold text-[#1F2937] tabular-nums">
-                        {Number(src.leads || 0)} <span className="text-xs font-normal text-[#64748B]">leads</span>
+                      <div className="text-2xl font-bold text-ink tabular-nums">
+                        {Number(src.leads || 0)} <span className="text-xs font-normal text-ink-muted">leads</span>
                       </div>
 
                       {/* Visual Progress Bar */}
@@ -1125,13 +1126,13 @@ function AnalyticsPageInternal() {
 
           {/* Section 4B: Pipeline Conversion Velocity */}
           {leadsData && (
-            <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
-              <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
+            <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+              <div className="flex items-center justify-between pb-4 border-b border-app-border">
                 <div>
-                  <h2 className="text-base font-bold text-[#1F2937]">
+                  <h2 className="text-base font-bold text-ink">
                     Pipeline Conversion Stages &amp; Funnel
                   </h2>
-                  <p className="text-xs text-[#64748B] mt-0.5">
+                  <p className="text-xs text-ink-muted mt-0.5">
                     Lead progression from initial inquiry through qualification, site visits, and final deal closing.
                   </p>
                 </div>
@@ -1171,16 +1172,16 @@ function AnalyticsPageInternal() {
                           key={st.label}
                           className={`rounded-2xl border p-4 text-center space-y-1 ${
                             st.tone === 'emerald'
-                              ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
-                              : 'bg-white border-[#EDF0F2] text-[#1F2937]'
+                              ? 'bg-feedback-success-soft/70 border-app-border text-feedback-success'
+                              : 'bg-white border-app-border text-ink'
                           }`}
                         >
-                          <span className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider block">
+                          <span className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider block">
                             {idx + 1}. {st.label}
                           </span>
                           <span
                             className={`text-2xl font-bold tabular-nums block ${
-                              st.tone === 'emerald' ? 'text-emerald-700' : 'text-[#1F2937]'
+                              st.tone === 'emerald' ? 'text-feedback-success' : 'text-ink'
                             }`}
                           >
                             {st.count}
@@ -1192,11 +1193,11 @@ function AnalyticsPageInternal() {
                 })()}
 
                 {/* Velocity Metric Footer */}
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2 text-xs text-[#64748B]">
-                  <Clock className="w-4 h-4 text-[#10B981] shrink-0" />
+                <div className="p-3.5 rounded-xl bg-app-surface-muted border border-app-border flex items-center gap-2 text-xs text-ink-muted">
+                  <Clock className="w-4 h-4 text-feedback-success shrink-0" />
                   <span>
                     Average lead velocity from initial inquiry to completed site visit:{' '}
-                    <strong className="text-[#1F2937] font-bold">
+                    <strong className="text-ink font-bold">
                       {typeof leadsData.avgVelocityDays === 'number'
                         ? leadsData.avgVelocityDays
                         : (leadsData.avgVelocityDays as { toSiteVisit?: number } | undefined)

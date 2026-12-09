@@ -7,6 +7,7 @@ import { Building2 } from 'lucide-react';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
 import { useAuthStore } from '../store/useAuthStore';
+import { useShallow } from 'zustand/react/shallow';
 import { useToast } from '../components/ui/Toast';
 import axios from 'axios';
 
@@ -25,7 +26,7 @@ type LoginFormData = z.infer<typeof loginSchema>;
 
 export function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { login, googleLogin } = useAuthStore();
+  const { login, googleLogin } = useAuthStore(useShallow((s) => ({ login: s.login, googleLogin: s.googleLogin })));
   const navigate = useNavigate();
   const location = useLocation();
   const { toast } = useToast();
@@ -92,12 +93,12 @@ export function LoginPage() {
       </div>
 
       {/* 2. Heading */}
-      <h1 className="text-[28px] font-bold tracking-[-0.04em] text-[#171717]">
+      <h1 className="text-[28px] font-bold tracking-[-0.04em] text-ink">
         Sign in to your account
       </h1>
 
       {/* 3. Subtitle */}
-      <p className="text-[14px] text-[#525252] mt-1 mb-6">
+      <p className="text-[14px] text-ink-muted mt-1 mb-6">
         Welcome back to your RealCRM workspace
       </p>
 
@@ -120,13 +121,13 @@ export function LoginPage() {
           <div className="flex items-center justify-between mb-1">
             <label
               htmlFor="password"
-              className="block text-[12px] font-medium text-[#525252]"
+              className="block text-[12px] font-medium text-ink-muted"
             >
               Password
             </label>
             <Link
               to="/forgot-password"
-              className="text-[12px] text-[#525252] hover:text-[#0A0A0A] transition-colors"
+              className="text-[12px] text-ink-muted hover:text-ink transition-colors"
             >
               Forgot password?
             </Link>
@@ -159,10 +160,10 @@ export function LoginPage() {
       {/* "or" divider */}
       <div className="relative my-6">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[#E5E5E5]" />
+          <div className="w-full border-t border-app-border" />
         </div>
         <div className="relative flex justify-center text-[12px]">
-          <span className="bg-white px-3 text-[#737373]">or continue with</span>
+          <span className="bg-white px-3 text-ink-subtle">or continue with</span>
         </div>
       </div>
 

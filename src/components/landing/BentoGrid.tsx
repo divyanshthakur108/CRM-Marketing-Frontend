@@ -110,7 +110,7 @@ export function BentoGrid() {
                 } ${
                   isDark
                     ? 'bg-neutral-900 text-white border-neutral-800 shadow-lg'
-                    : 'bg-white text-neutral-900 border-neutral-200/90 shadow-2xs hover:border-neutral-300'
+                    : 'bg-white text-neutral-900 border-neutral-200/90 shadow-xs hover:border-neutral-300'
                 }`}
               >
                 {/* Top Card Bar */}

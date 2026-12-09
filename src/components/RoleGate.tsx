@@ -18,7 +18,7 @@ export const RoleGate: React.FC<RoleGateProps> = ({
   children,
   fallback = null,
 }) => {
-  const { user } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
   const effectiveRole = (role || user?.role || 'OWNER') as UserRole;
 
   if (can(effectiveRole, action)) {

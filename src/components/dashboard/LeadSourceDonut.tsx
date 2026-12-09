@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
 import { PieChart as PieIcon } from 'lucide-react';
+import { prefersReducedMotion } from '../../lib/motion';
 
 export interface LeadSourceDonutProps {
   sourceAttribution?: Array<{
@@ -40,9 +41,9 @@ export function LeadSourceDonut({
 
   if (isLoading) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
-        <div className="h-6 w-36 bg-slate-100 rounded-md animate-pulse" />
-        <div className="h-60 w-full bg-slate-50 rounded-full animate-pulse" />
+      <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
+        <div className="h-6 w-36 bg-app-surface-muted rounded-md animate-pulse" />
+        <div className="h-60 w-full bg-app-surface-muted rounded-full animate-pulse" />
       </div>
     );
   }
@@ -50,17 +51,17 @@ export function LeadSourceDonut({
   const hasData = chartData.length > 0 && totalLeads > 0;
 
   return (
-    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+    <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
       {/* Header */}
-      <div className="pb-4 border-b border-[#EDF0F2]">
+      <div className="pb-4 border-b border-app-border">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-[#1F2937]">Lead Sources</h2>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <h2 className="text-base font-bold text-ink">Lead Sources</h2>
+            <p className="text-xs text-ink-muted mt-0.5">
               Acquisition channels across {totalLeads} buyer leads
             </p>
           </div>
-          <div className="h-8 w-8 rounded-lg bg-emerald-50 text-[#10B981] flex items-center justify-center">
+          <div className="h-8 w-8 rounded-lg bg-emerald-50 text-feedback-success flex items-center justify-center">
             <PieIcon className="w-4 h-4" />
           </div>
         </div>
@@ -70,9 +71,9 @@ export function LeadSourceDonut({
       <div className="pt-4 flex flex-col items-center justify-center">
         {!hasData ? (
           <div className="h-60 flex flex-col items-center justify-center text-center p-4">
-            <PieIcon className="w-10 h-10 text-[#64748B]/40 mb-2" />
-            <p className="text-sm font-semibold text-[#1F2937]">No Lead Attribution Yet</p>
-            <p className="text-xs text-[#64748B] mt-1 max-w-[200px]">
+            <PieIcon className="w-10 h-10 text-ink-muted/40 mb-2" />
+            <p className="text-sm font-semibold text-ink">No Lead Attribution Yet</p>
+            <p className="text-xs text-ink-muted mt-1 max-w-[200px]">
               Channel sources from Meta Ads, WhatsApp, and Web Forms will display once leads are received.
             </p>
           </div>
@@ -85,22 +86,22 @@ export function LeadSourceDonut({
                     if (!active || !payload?.length) return null;
                     const item = payload[0].payload;
                     return (
-                      <div className="rounded-xl bg-white border border-[#EDF0F2] p-2.5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] text-xs space-y-1">
-                        <div className="flex items-center gap-1.5 font-semibold text-[#1F2937]">
+                      <div className="rounded-xl bg-white border border-app-border p-2.5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] text-xs space-y-1">
+                        <div className="flex items-center gap-1.5 font-semibold text-ink">
                           <span
                             className="w-2 h-2 rounded-full"
                             style={{ backgroundColor: item.color }}
                           />
                           <span>{item.name}</span>
                         </div>
-                        <p className="text-[#64748B]">
-                          Leads: <strong className="text-[#1F2937] tabular-nums">{item.leads}</strong> ({item.percentage}%)
+                        <p className="text-ink-muted">
+                          Leads: <strong className="text-ink tabular-nums">{item.leads}</strong> ({item.percentage}%)
                         </p>
                       </div>
                     );
                   }}
                 />
-                <Pie
+                <Pie animationDuration={300} animationEasing="ease-out" isAnimationActive={!prefersReducedMotion()}
                   data={chartData}
                   cx="50%"
                   cy="50%"
@@ -119,10 +120,10 @@ export function LeadSourceDonut({
 
             {/* Metric Inside Center Hole */}
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-2xl font-bold tracking-tight text-[#1F2937] tabular-nums leading-none">
+              <span className="text-2xl font-bold tracking-tight text-ink tabular-nums leading-none">
                 {totalLeads}
               </span>
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#64748B] mt-1">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-ink-muted mt-1">
                 Total Leads
               </span>
             </div>
@@ -132,19 +133,19 @@ export function LeadSourceDonut({
 
       {/* Legend Grid Below */}
       {hasData && (
-        <div className="pt-4 border-t border-[#EDF0F2] grid grid-cols-2 gap-2 text-xs">
+        <div className="pt-4 border-t border-app-border grid grid-cols-2 gap-2 text-xs">
           {chartData.map((item) => (
-            <div key={item.name} className="flex items-center justify-between p-1.5 rounded-lg bg-slate-50/80">
+            <div key={item.name} className="flex items-center justify-between p-1.5 rounded-lg bg-app-surface-muted">
               <div className="flex items-center gap-1.5 min-w-0 pr-1">
                 <span
                   className="w-2 h-2 rounded-full shrink-0"
                   style={{ backgroundColor: item.color }}
                 />
-                <span className="font-medium text-[#1F2937] truncate capitalize">
+                <span className="font-medium text-ink truncate capitalize">
                   {item.name.toLowerCase()}
                 </span>
               </div>
-              <span className="font-semibold text-[#64748B] tabular-nums shrink-0">
+              <span className="font-semibold text-ink-muted tabular-nums shrink-0">
                 {item.percentage}%
               </span>
             </div>

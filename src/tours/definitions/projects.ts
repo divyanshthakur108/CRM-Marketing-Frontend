@@ -1,19 +1,20 @@
-import type { TourDefinition } from '../types';
+import { roleCan } from '../roles';
+import { FIRST_PROJECT_ROUTE, type TourDefinition } from '../types';
 
 export const projectsTour: TourDefinition = {
   id: 'projects',
   group: 'Projects and media',
-  version: 1,
+  version: 2,
   title: 'Property catalog',
-  description: 'Find, filter and open your property developments.',
+  description: 'Find, filter and open your developments.',
   startRoute: '/projects',
   steps: [
     {
       id: 'header',
       route: '/projects',
       selector: '#main-content h1',
-      title: 'Property catalog',
-      description: 'Every development you market lives here, with its status and details.',
+      title: 'Catalog',
+      description: 'Every development you market, with its status.',
       side: 'bottom',
       align: 'start',
     },
@@ -22,15 +23,15 @@ export const projectsTour: TourDefinition = {
       route: '/projects',
       selector: '#main-content input',
       title: 'Search',
-      description: 'Type a name or location to find a development quickly.',
+      description: 'Find a project by name or place.',
       side: 'bottom',
     },
     {
       id: 'filters',
       route: '/projects',
       selector: 'button::text(All Types)',
-      title: 'Filter by type and status',
-      description: 'Narrow the list to residential, commercial or industrial projects, and by status.',
+      title: 'Filters',
+      description: 'Narrow the list by type and status.',
       side: 'bottom',
     },
     {
@@ -38,9 +39,8 @@ export const projectsTour: TourDefinition = {
       route: '/projects',
       selector: 'button::text(Add Development)',
       permission: 'create:project',
-      title: 'Add a development',
-      description: 'Start a new property here. The next tour, "Add a property", explains each section of the form.',
-      nextHint: 'The tour never creates anything for you.',
+      title: 'Add property',
+      description: 'Start a new development here.',
       side: 'left',
     },
   ],
@@ -49,9 +49,9 @@ export const projectsTour: TourDefinition = {
 export const addPropertyTour: TourDefinition = {
   id: 'add-property',
   group: 'Projects and media',
-  version: 1,
+  version: 2,
   title: 'Add a property',
-  description: 'What to fill in when you create a development, step by step.',
+  description: 'What to fill in when you create a development.',
   permission: 'create:project',
   startRoute: '/projects/new',
   steps: [
@@ -59,8 +59,8 @@ export const addPropertyTour: TourDefinition = {
       id: 'form',
       route: '/projects/new',
       selector: '#main-content h1',
-      title: 'New property development',
-      description: 'The form has four sections. Required ones are marked with a star. Nothing is saved until you press a save or finish button.',
+      title: 'New property',
+      description: 'Four sections. Nothing is saved until you press save.',
       side: 'bottom',
       align: 'start',
     },
@@ -68,8 +68,8 @@ export const addPropertyTour: TourDefinition = {
       id: 'identity',
       route: '/projects/new',
       selector: 'h3::text(Identity & Classification)',
-      title: 'Identity and type',
-      description: 'The project name and what kind of property it is. Use the real marketing name.',
+      title: 'Name and type',
+      description: 'Use the real marketing name of the project.',
       side: 'bottom',
     },
     {
@@ -77,39 +77,23 @@ export const addPropertyTour: TourDefinition = {
       route: '/projects/new',
       selector: 'h3::text(Location & Postal Address)',
       title: 'Location',
-      description: 'Where the property is. Maps and nearby places in your marketing use this, so enter it exactly.',
-      side: 'bottom',
-    },
-    {
-      id: 'contact',
-      route: '/projects/new',
-      selector: 'h3::text(Developer & Inquiries Contact)',
-      title: 'Developer and contact',
-      description: 'Who the buyer should contact. This can appear on your marketing material.',
+      description: 'Enter the address exactly; your marketing uses it.',
       side: 'bottom',
     },
     {
       id: 'rera',
       route: '/projects/new',
       selector: 'h3::text(RERA Registration)',
-      title: 'RERA registration',
-      description: 'Enter the real RERA number if the project has one. Never guess or invent it.',
-      side: 'bottom',
-    },
-    {
-      id: 'tabs',
-      route: '/projects/new',
-      selector: '[role="tablist"]',
-      title: 'Specifications and inventory',
-      description: 'Switch between the project details and the tower and unit inventory.',
+      title: 'RERA number',
+      description: 'Enter the real number if there is one. Never guess.',
       side: 'bottom',
     },
     {
       id: 'finish',
       route: '/projects/new',
       selector: 'button::text(Finish & Mark as Ready)',
-      title: 'Finish when ready',
-      description: 'When the four sections are complete, mark the project ready. Until then it stays a draft.',
+      title: 'Finish',
+      description: 'Mark the project ready when all sections are done.',
       side: 'left',
     },
   ],
@@ -118,7 +102,7 @@ export const addPropertyTour: TourDefinition = {
 export const mediaTour: TourDefinition = {
   id: 'media-library',
   group: 'Projects and media',
-  version: 1,
+  version: 2,
   title: 'Media Library',
   description: 'Upload and organize photos, videos and logos.',
   startRoute: '/assets',
@@ -128,7 +112,7 @@ export const mediaTour: TourDefinition = {
       route: '/assets',
       selector: '#main-content h1',
       title: 'Media Library',
-      description: 'All your property photos, videos and brand files, kept apart from other clients.',
+      description: 'All your property photos, videos and brand files.',
       side: 'bottom',
       align: 'start',
     },
@@ -136,26 +120,94 @@ export const mediaTour: TourDefinition = {
       id: 'upload',
       route: '/assets',
       selector: 'button::text(Upload Media)',
-      title: 'Upload files',
-      description: 'Add photos and videos here. Use real property media; enhancements are labelled so nothing is misleading.',
-      nextHint: 'The tour does not upload anything.',
+      title: 'Upload',
+      description: 'Add real property photos and videos here.',
       side: 'left',
     },
     {
       id: 'filters',
       route: '/assets',
       selector: '#main-content input',
-      title: 'Search and filter',
-      description: 'Find files by name or narrow the list by type.',
+      title: 'Search',
+      description: 'Find files by name or narrow by type.',
       side: 'bottom',
     },
+  ],
+};
+
+const countFromPage = (): number | null => {
+  const raw = document.querySelector<HTMLElement>('[data-tour="projects-count"]')?.dataset.count;
+  const n = raw === undefined ? NaN : Number(raw);
+  return Number.isFinite(n) ? n : null;
+};
+
+/**
+ * Detailed, optional walkthrough of the catalog and one project's page. Every step only explains.
+ * The details steps open the first existing project to look at it; nothing is created, edited or saved.
+ */
+export const projectCatalogTour: TourDefinition = {
+  id: 'project-catalog',
+  group: 'Projects and media',
+  version: 2,
+  title: 'Project Catalog',
+  description: 'Properties, project pages and units.',
+  startRoute: '/projects',
+  steps: [
     {
-      id: 'refresh',
-      route: '/assets',
-      selector: 'button::text(Refresh)',
-      title: 'Refresh',
-      description: 'Reload the library if files were added from another device.',
+      id: 'catalog',
+      route: '/projects',
+      // waits until the page has loaded its properties, so the number below is the real one
+      selector: '[data-tour="projects-count"][data-ready="true"]',
+      title: 'Your catalog',
+      description: 'Each property is one development you market.',
+      describe: () => {
+        const n = countFromPage();
+        if (n === null) return undefined;
+        const have = n === 0 ? 'You have no properties yet.' : n === 1 ? 'You have 1 property.' : `You have ${n} properties.`;
+        return `${have} Each one is a development you market.`;
+      },
+      side: 'bottom',
+      align: 'start',
+    },
+    {
+      id: 'card',
+      route: '/projects',
+      selector: '[data-tour="project-card"]',
+      needsProject: true,
+      title: 'Project card',
+      description: 'Cover photo, name, type and status in one card.',
+      side: 'right',
+      align: 'start',
+    },
+    {
+      id: 'add',
+      route: '/projects',
+      selector: 'button::text(Add Development)',
+      // platform admins are not a role in rbac.ts, so they are allowed explicitly
+      when: (ctx) => ctx.isPlatformAdmin || roleCan(ctx.role, 'create:project'),
+      title: 'Add property',
+      description: 'Start a new development here.',
       side: 'left',
+    },
+    {
+      id: 'details',
+      route: FIRST_PROJECT_ROUTE,
+      selector: '[data-tour="project-sections"]',
+      needsProject: true,
+      title: 'Project page',
+      description: 'Location, price, units, amenities and photos live in these sections.',
+      side: 'right',
+      align: 'start',
+    },
+    {
+      id: 'units',
+      route: FIRST_PROJECT_ROUTE,
+      selector: 'button::text(Unit & Tower Inventory)',
+      needsProject: true,
+      title: 'Units',
+      description: 'Mark each unit Available, Blocked or Sold.',
+      side: 'bottom',
+      align: 'start',
     },
   ],
 };

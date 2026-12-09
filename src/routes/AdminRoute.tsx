@@ -1,11 +1,12 @@
 import React from 'react';
 import { Navigate, useLocation, Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
+import { useShallow } from 'zustand/react/shallow';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 
 export const AdminRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
-  const { isAuthenticated, isLoading, user } = useAuthStore();
+  const { isAuthenticated, isLoading, user } = useAuthStore(useShallow((s) => ({ isAuthenticated: s.isAuthenticated, isLoading: s.isLoading, user: s.user })));
   const location = useLocation();
 
   if (isLoading) {

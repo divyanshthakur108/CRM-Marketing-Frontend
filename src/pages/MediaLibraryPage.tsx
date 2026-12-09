@@ -1,3 +1,4 @@
+import { GuideButton } from '../tours/GuideButton';
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
@@ -44,6 +45,7 @@ import {
   Layers,
   RotateCcw,
 } from 'lucide-react';
+import { clickable } from '../lib/a11y';
 
 export function MediaLibraryPage() {
   const { toast } = useToast();
@@ -420,24 +422,25 @@ export function MediaLibraryPage() {
       {/* 1. Header & Navigation */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <nav aria-label="Breadcrumbs" className="flex items-center gap-1.5 text-xs text-[#64748B] mb-1">
-            <Link to="/dashboard" className="hover:text-[#10B981] transition-colors">
+          <nav aria-label="Breadcrumbs" className="flex items-center gap-1.5 text-xs text-ink-muted mb-1">
+            <Link to="/dashboard" className="hover:text-feedback-success transition-colors">
               Dashboard
             </Link>
-            <span className="text-slate-300">/</span>
+            <span className="text-ink-subtle">/</span>
             <span>Library</span>
-            <span className="text-slate-300">/</span>
-            <span className="font-semibold text-[#1F2937]">Media Assets</span>
+            <span className="text-ink-subtle">/</span>
+            <span className="font-semibold text-ink">Media Assets</span>
           </nav>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
+            <h1 className="text-2xl font-bold tracking-tight text-ink">
               Media Library
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E8F7F1] text-[#10B981] border border-[#10B981]/20">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-feedback-success-soft text-feedback-success border border-feedback-success">
               {filteredAssets.length} Assets
             </span>
+            <GuideButton tourId="media-library" />
           </div>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Centralized digital asset management: Rights-consented photography, floor plans, and catalog renders across real estate projects.
           </p>
         </div>
@@ -448,17 +451,17 @@ export function MediaLibraryPage() {
             type="button"
             onClick={() => refetch()}
             disabled={isFetching}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#EDF0F2] bg-white text-xs font-semibold text-[#1F2937] hover:bg-slate-50 shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-app-border bg-white text-xs font-semibold text-ink hover:bg-app-surface-muted shadow-xs transition-all active:scale-[0.98] cursor-pointer"
             title="Refresh assets from server"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#10B981] ${isFetching ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-feedback-success ${isFetching ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsUploadOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-hover shadow-xs transition-all active:scale-[0.98] cursor-pointer"
           >
             <UploadCloud className="w-3.5 h-3.5" />
             <span>Upload Media</span>
@@ -468,77 +471,77 @@ export function MediaLibraryPage() {
 
       {/* 2. Overview Strip Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+        <div className="rounded-2xl bg-white border border-app-border p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
               Total Assets
             </span>
-            <div className="h-8 w-8 rounded-xl bg-slate-100 text-[#1F2937] flex items-center justify-center">
-              <Layers className="w-4 h-4 text-[#10B981]" />
+            <div className="h-8 w-8 rounded-xl bg-app-surface-muted text-ink flex items-center justify-center">
+              <Layers className="w-4 h-4 text-feedback-success" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#1F2937] tabular-nums mt-1">
+          <div className="text-2xl font-bold text-ink tabular-nums mt-1">
             {metrics.total}
           </div>
-          <span className="text-[11px] text-[#64748B]">In tenant vault</span>
+          <span className="text-[11px] text-ink-muted">In tenant vault</span>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+        <div className="rounded-2xl bg-white border border-app-border p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
               Approved for Ads
             </span>
-            <div className="h-8 w-8 rounded-xl bg-[#E8F7F1] text-[#10B981] flex items-center justify-center">
+            <div className="h-8 w-8 rounded-xl bg-feedback-success-soft text-feedback-success flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#10B981] tabular-nums mt-1">
+          <div className="text-2xl font-bold text-feedback-success tabular-nums mt-1">
             {metrics.approved}
           </div>
-          <span className="text-[11px] text-[#64748B]">Rights verified</span>
+          <span className="text-[11px] text-ink-muted">Rights verified</span>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+        <div className="rounded-2xl bg-white border border-app-border p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
               Video &amp; Motion
             </span>
-            <div className="h-8 w-8 rounded-xl bg-[#F5F5F5] text-[#171717] flex items-center justify-center">
+            <div className="h-8 w-8 rounded-xl bg-app-surface-muted text-ink flex items-center justify-center">
               <Video className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#1F2937] tabular-nums mt-1">
+          <div className="text-2xl font-bold text-ink tabular-nums mt-1">
             {metrics.videos}
           </div>
-          <span className="text-[11px] text-[#64748B]">Reels &amp; clips</span>
+          <span className="text-[11px] text-ink-muted">Reels &amp; clips</span>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+        <div className="rounded-2xl bg-white border border-app-border p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
               Projects Active
             </span>
             <div className="h-8 w-8 rounded-xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center">
               <Building2 className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#1F2937] tabular-nums mt-1">
+          <div className="text-2xl font-bold text-ink tabular-nums mt-1">
             {metrics.projectsCount}
           </div>
-          <span className="text-[11px] text-[#64748B]">Catalogs covered</span>
+          <span className="text-[11px] text-ink-muted">Catalogs covered</span>
         </div>
       </div>
 
       {/* 3. Error Banner */}
       {isError && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50/80 p-4 shadow-xs flex items-center justify-between gap-3 text-xs">
+        <div className="rounded-2xl border border-app-border bg-feedback-danger-soft/80 p-4 shadow-xs flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-xl bg-feedback-danger-soft text-feedback-danger flex items-center justify-center shrink-0">
               <AlertCircle className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <p className="font-bold text-rose-900 text-sm">Failed to Retrieve Media Assets</p>
-              <p className="text-rose-800/90 text-xs mt-0.5">
+              <p className="font-bold text-feedback-danger text-sm">Failed to Retrieve Media Assets</p>
+              <p className="text-feedback-danger/90 text-xs mt-0.5">
                 {error instanceof Error ? error.message : 'Could not load tenant media assets from cloud storage.'}
               </p>
             </div>
@@ -546,7 +549,7 @@ export function MediaLibraryPage() {
           <button
             type="button"
             onClick={() => refetch()}
-            className="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white font-semibold hover:bg-rose-700 transition-all cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl bg-feedback-danger text-white font-semibold hover:opacity-90 transition-all cursor-pointer"
           >
             Retry
           </button>
@@ -554,23 +557,23 @@ export function MediaLibraryPage() {
       )}
 
       {/* 4. Search & Multi-Filter Toolbar */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-3">
+      <div className="rounded-2xl bg-white border border-app-border p-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Search Field */}
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle" />
             <input
               type="text"
               placeholder="Search assets by filename, room, or project..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-10 text-xs pl-10 pr-9 rounded-xl border border-[#EDF0F2] bg-slate-50/50 text-[#1F2937] placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#10B981] focus:border-[#10B981] focus:bg-white transition-all"
+              className="w-full h-10 text-xs pl-10 pr-9 rounded-control border border-app-border-control bg-app-surface-muted text-ink placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary focus:bg-app-surface transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#1F2937] p-0.5 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink p-0.5 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -582,7 +585,7 @@ export function MediaLibraryPage() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#10B981] hover:text-[#059669] transition-colors self-start md:self-auto cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-feedback-success hover:text-feedback-success transition-colors self-start md:self-auto cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>
@@ -591,16 +594,16 @@ export function MediaLibraryPage() {
         </div>
 
         {/* Filter Dropdowns Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#EDF0F2]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-app-border">
           {/* Project Filter */}
           <div>
-            <label className="block text-[11px] font-semibold text-[#64748B] uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-1">
               Project
             </label>
             <select
               value={projectFilter}
               onChange={(e) => setProjectFilter(e.target.value)}
-              className="w-full h-9 px-3 text-xs rounded-xl border border-[#EDF0F2] bg-white text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
+              className="w-full h-9 px-3 text-xs rounded-control border border-app-border-control bg-app-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
             >
               <option value="ALL">All Projects ({projects.length})</option>
               {projects.map((p) => (
@@ -613,13 +616,13 @@ export function MediaLibraryPage() {
 
           {/* Category Filter */}
           <div>
-            <label className="block text-[11px] font-semibold text-[#64748B] uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-1">
               Category
             </label>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="w-full h-9 px-3 text-xs rounded-xl border border-[#EDF0F2] bg-white text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
+              className="w-full h-9 px-3 text-xs rounded-control border border-app-border-control bg-app-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
             >
               <option value="ALL">All Categories</option>
               <option value="EXTERIOR">Exterior Architecture</option>
@@ -635,13 +638,13 @@ export function MediaLibraryPage() {
 
           {/* Aspect Ratio Filter */}
           <div>
-            <label className="block text-[11px] font-semibold text-[#64748B] uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-1">
               Aspect Ratio
             </label>
             <select
               value={ratioFilter}
               onChange={(e) => setRatioFilter(e.target.value)}
-              className="w-full h-9 px-3 text-xs rounded-xl border border-[#EDF0F2] bg-white text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
+              className="w-full h-9 px-3 text-xs rounded-control border border-app-border-control bg-app-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
             >
               <option value="ALL">All Formats</option>
               <option value="16:9">16:9 Landscape</option>
@@ -654,13 +657,13 @@ export function MediaLibraryPage() {
 
           {/* Approval Status Filter */}
           <div>
-            <label className="block text-[11px] font-semibold text-[#64748B] uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-1">
               Ad Approval
             </label>
             <select
               value={approvalFilter}
               onChange={(e) => setApprovalFilter(e.target.value)}
-              className="w-full h-9 px-3 text-xs rounded-xl border border-[#EDF0F2] bg-white text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
+              className="w-full h-9 px-3 text-xs rounded-control border border-app-border-control bg-app-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
             >
               <option value="ALL">All Approvals</option>
               <option value="APPROVED">Approved for Ads</option>
@@ -677,17 +680,17 @@ export function MediaLibraryPage() {
           {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
             <div
               key={n}
-              className="rounded-2xl border border-[#EDF0F2] bg-white p-3 space-y-3 animate-pulse shadow-xs"
+              className="rounded-2xl border border-app-border bg-white p-3 space-y-3 animate-pulse shadow-xs"
             >
-              <div className="aspect-[4/3] bg-slate-100 rounded-xl" />
-              <div className="h-4 bg-slate-100 rounded w-3/4" />
-              <div className="h-3 bg-slate-100 rounded w-1/2" />
+              <div className="aspect-[4/3] bg-app-surface-muted rounded-xl" />
+              <div className="h-4 bg-app-surface-muted rounded w-3/4" />
+              <div className="h-3 bg-app-surface-muted rounded w-1/2" />
             </div>
           ))}
         </div>
       ) : filteredAssets.length === 0 ? (
         <EmptyState
-          icon={<ImageIcon className="w-10 h-10 text-slate-400" />}
+          icon={<ImageIcon className="w-10 h-10 text-ink-subtle" />}
           title="No Media Assets Found"
           description={
             assets.length === 0
@@ -708,25 +711,25 @@ export function MediaLibraryPage() {
             return (
               <div
                 key={asset.id}
-                className="rounded-2xl border border-[#EDF0F2] bg-white overflow-hidden shadow-[0_1px_2px_rgba(23,23,23,0.04)] hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between group"
+                className="rounded-2xl border border-app-border bg-white overflow-hidden shadow-[0_1px_2px_rgba(23,23,23,0.04)] hover:shadow-md hover:border-app-border-strong transition-all flex flex-col justify-between group"
               >
                 {/* Media Thumbnail Container */}
-                <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative border-b border-[#EDF0F2]">
+                <div className="aspect-[4/3] bg-app-surface-muted overflow-hidden relative border-b border-app-border">
                   {isPdf ? (
                     <div
-                      onClick={() => setViewingAsset(asset)}
-                      className="w-full h-full flex flex-col items-center justify-center p-4 text-[#64748B] bg-slate-50 cursor-pointer hover:bg-slate-100 transition-colors"
+                      {...clickable(() => setViewingAsset(asset))}
+                      className="w-full h-full flex flex-col items-center justify-center p-4 text-ink-muted bg-app-surface-muted cursor-pointer hover:bg-app-surface-muted transition-colors"
                     >
-                      <FileText className="w-9 h-9 text-rose-500 mb-1" />
-                      <span className="text-sm font-bold text-[#1F2937]">PDF Document</span>
-                      <span className="text-[11px] text-center mt-1 truncate max-w-full text-slate-400">
+                      <FileText className="w-9 h-9 text-feedback-danger mb-1" />
+                      <span className="text-sm font-bold text-ink">PDF Document</span>
+                      <span className="text-[11px] text-center mt-1 truncate max-w-full text-ink-subtle">
                         {asset.fileName}
                       </span>
                     </div>
                   ) : isVideo ? (
                     <div
                       className="w-full h-full relative cursor-pointer group"
-                      onClick={() => setViewingAsset(asset)}
+                      {...clickable(() => setViewingAsset(asset))}
                     >
                       <video
                         src={asset.url}
@@ -735,22 +738,31 @@ export function MediaLibraryPage() {
                         muted
                       />
                       <div className="absolute inset-0 bg-black/25 flex items-center justify-center group-hover:bg-black/40 transition-colors">
-                        <div className="h-10 w-10 rounded-full bg-white/90 text-[#1F2937] flex items-center justify-center shadow-md">
-                          <Video className="w-5 h-5 text-[#10B981]" />
+                        <div className="h-10 w-10 rounded-full bg-white/90 text-ink flex items-center justify-center shadow-md">
+                          <Video className="w-5 h-5 text-feedback-success" />
                         </div>
                       </div>
                     </div>
                   ) : (
                     <div
                       className="w-full h-full relative cursor-pointer"
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`View ${asset.fileName}`}
                       onClick={() => setViewingAsset(asset)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setViewingAsset(asset);
+                        }
+                      }}
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={asset.url}
                         alt={asset.fileName}
                         className={`w-full h-full transition-transform duration-300 ${
                           isFloorPlan
-                            ? 'object-contain p-2 bg-slate-50'
+                            ? 'object-contain p-2 bg-app-surface-muted'
                             : 'object-cover group-hover:scale-105'
                         }`}
                         onError={(e) => {
@@ -759,12 +771,12 @@ export function MediaLibraryPage() {
                           if (fallback) fallback.classList.remove('hidden');
                         }}
                       />
-                      <div className="asset-fallback hidden w-full h-full flex flex-col items-center justify-center p-3 text-slate-400 bg-slate-50 text-center">
-                        <ImageIcon className="w-8 h-8 mb-1 text-slate-300" />
-                        <span className="text-xs truncate max-w-full font-medium text-[#1F2937]">
+                      <div className="asset-fallback hidden w-full h-full flex flex-col items-center justify-center p-3 text-ink-subtle bg-app-surface-muted text-center">
+                        <ImageIcon className="w-8 h-8 mb-1 text-ink-subtle" />
+                        <span className="text-xs truncate max-w-full font-medium text-ink">
                           {asset.fileName}
                         </span>
-                        <span className="text-[10px] text-slate-400">Preview Unavailable</span>
+                        <span className="text-xs text-ink-subtle">Preview Unavailable</span>
                       </div>
                     </div>
                   )}
@@ -775,7 +787,7 @@ export function MediaLibraryPage() {
                       {asset.aspectRatio || '16:9'}
                     </span>
                     {asset.isCover && (
-                      <span className="bg-[#10B981] text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                      <span className="bg-feedback-success text-brand-on-primary text-[10px] font-bold px-2 py-0.5 rounded-md">
                         Cover
                       </span>
                     )}
@@ -792,32 +804,32 @@ export function MediaLibraryPage() {
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <p
-                        className="font-bold text-xs truncate text-[#1F2937]"
+                        className="font-bold text-xs truncate text-ink"
                         title={asset.fileName}
                       >
                         {asset.fileName}
                       </p>
                     </div>
 
-                    <p className="text-[11px] text-[#64748B] flex items-center gap-1.5 truncate">
-                      <Building2 className="w-3 h-3 shrink-0 text-slate-400" />
+                    <p className="text-[11px] text-ink-muted flex items-center gap-1.5 truncate">
+                      <Building2 className="w-3 h-3 shrink-0 text-ink-subtle" />
                       <span className="truncate">{projectName}</span>
                     </p>
 
-                    <p className="text-[11px] text-slate-400 tabular-nums">
+                    <p className="text-[11px] text-ink-subtle tabular-nums">
                       {asset.roomCategory || 'Exterior'} &bull;{' '}
                       {formatFileSize((asset.fileSizeKb || 0) * 1024)}
                     </p>
                   </div>
 
                   {/* Quick Action Footer */}
-                  <div className="pt-2.5 border-t border-[#EDF0F2] flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-[#64748B]">
+                  <div className="pt-2.5 border-t border-app-border flex items-center justify-between">
+                    <div className="flex items-center gap-1 text-ink-muted">
                       {/* Toggle Approval Button */}
                       <button
                         type="button"
                         onClick={() => toggleApproval(asset)}
-                        className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 hover:bg-app-surface-muted rounded-lg transition-colors cursor-pointer"
                         title={
                           asset.approvalStatus === 'APPROVED'
                             ? 'Mark as Rejected'
@@ -825,9 +837,9 @@ export function MediaLibraryPage() {
                         }
                       >
                         {asset.approvalStatus === 'APPROVED' ? (
-                          <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
+                          <CheckCircle2 className="w-4 h-4 text-feedback-success" />
                         ) : (
-                          <XCircle className="w-4 h-4 text-slate-400" />
+                          <XCircle className="w-4 h-4 text-ink-subtle" />
                         )}
                       </button>
 
@@ -835,7 +847,7 @@ export function MediaLibraryPage() {
                       <button
                         type="button"
                         onClick={() => setViewingAsset(asset)}
-                        className="p-1.5 hover:bg-slate-100 rounded-lg hover:text-[#1F2937] transition-colors cursor-pointer"
+                        className="p-1.5 hover:bg-app-surface-muted rounded-lg hover:text-ink transition-colors cursor-pointer"
                         title="View Full Resolution Preview"
                       >
                         <Eye className="w-4 h-4" />
@@ -845,11 +857,11 @@ export function MediaLibraryPage() {
                       <button
                         type="button"
                         onClick={() => handleCopyUrl(asset.url, asset.id)}
-                        className="p-1.5 hover:bg-slate-100 rounded-lg hover:text-[#1F2937] transition-colors cursor-pointer"
+                        className="p-1.5 hover:bg-app-surface-muted rounded-lg hover:text-ink transition-colors cursor-pointer"
                         title="Copy Asset URL"
                       >
                         {copiedId === asset.id ? (
-                          <Check className="w-4 h-4 text-[#10B981]" />
+                          <Check className="w-4 h-4 text-feedback-success" />
                         ) : (
                           <Copy className="w-4 h-4" />
                         )}
@@ -861,7 +873,7 @@ export function MediaLibraryPage() {
                         download={asset.fileName}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-1.5 hover:bg-slate-100 rounded-lg hover:text-[#1F2937] transition-colors cursor-pointer"
+                        className="p-1.5 hover:bg-app-surface-muted rounded-lg hover:text-ink transition-colors cursor-pointer"
                         title="Download Original Asset"
                       >
                         <Download className="w-4 h-4" />
@@ -873,10 +885,10 @@ export function MediaLibraryPage() {
                       <button
                         type="button"
                         onClick={() => handleOpenTagModal(asset)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#EDF0F2] bg-slate-50 text-[11px] font-semibold text-[#1F2937] hover:bg-slate-100 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-app-border bg-app-surface-muted text-[11px] font-semibold text-ink hover:bg-app-surface-muted transition-all cursor-pointer"
                         title="Edit space tags and approval status"
                       >
-                        <Tag className="w-3 h-3 text-slate-400" />
+                        <Tag className="w-3 h-3 text-ink-subtle" />
                         <span>Tags</span>
                       </button>
 
@@ -884,7 +896,7 @@ export function MediaLibraryPage() {
                       <button
                         type="button"
                         onClick={() => handleRequestDelete(asset.id, asset.fileName)}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 text-ink-subtle hover:text-feedback-danger hover:bg-feedback-danger-soft rounded-lg transition-colors cursor-pointer"
                         title="Delete asset from vault"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -902,10 +914,10 @@ export function MediaLibraryPage() {
       <Modal open={isUploadOpen} onOpenChange={setIsUploadOpen}>
         <ModalContent className="max-w-lg rounded-2xl bg-white p-6 shadow-xl">
           <ModalHeader>
-            <ModalTitle className="text-lg font-bold text-[#1F2937]">
+            <ModalTitle className="text-lg font-bold text-ink">
               Upload Media Asset
             </ModalTitle>
-            <ModalDescription className="text-xs text-[#64748B]">
+            <ModalDescription className="text-xs text-ink-muted">
               Ingest high-resolution real estate photography, video tours, or PDF floor plans into your tenant asset vault.
             </ModalDescription>
           </ModalHeader>
@@ -913,20 +925,20 @@ export function MediaLibraryPage() {
           <div className="space-y-4 py-2">
             {/* File Selection Dropzone or Selected File Card */}
             {selectedFile ? (
-              <div className="border border-[#EDF0F2] p-4 bg-slate-50 rounded-2xl space-y-3">
+              <div className="border border-app-border p-4 bg-app-surface-muted rounded-2xl space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#E8F7F1] text-[#10B981]">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-feedback-success-soft text-feedback-success">
                       Ready for Ingestion
                     </span>
-                    <span className="text-xs text-[#64748B] tabular-nums font-semibold">
+                    <span className="text-xs text-ink-muted tabular-nums font-semibold">
                       {formatFileSize(selectedFile.size)}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={handleClearSelectedFile}
-                    className="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
+                    className="text-ink-subtle hover:text-feedback-danger p-1 cursor-pointer"
                     title="Remove File"
                   >
                     <X className="w-4 h-4" />
@@ -934,27 +946,27 @@ export function MediaLibraryPage() {
                 </div>
 
                 {previewUrl ? (
-                  <div className="aspect-video w-full max-h-48 overflow-hidden rounded-xl border border-[#EDF0F2] bg-white flex items-center justify-center">
-                    <img src={previewUrl} alt="Preview" className="w-full h-full object-contain" />
+                  <div className="aspect-video w-full max-h-48 overflow-hidden rounded-xl border border-app-border bg-white flex items-center justify-center">
+                    <img loading="lazy" decoding="async" src={previewUrl} alt="Preview" className="w-full h-full object-contain" />
                   </div>
                 ) : (
-                  <div className="p-4 bg-white border border-[#EDF0F2] rounded-xl flex items-center space-x-3">
-                    <FileText className="w-8 h-8 text-[#10B981] shrink-0" />
+                  <div className="p-4 bg-white border border-app-border rounded-xl flex items-center space-x-3">
+                    <FileText className="w-8 h-8 text-feedback-success shrink-0" />
                     <div className="truncate flex-1">
-                      <p className="text-xs font-bold truncate text-[#1F2937]">{selectedFile.name}</p>
-                      <p className="text-[11px] text-[#64748B]">{selectedFile.type || 'Document File'}</p>
+                      <p className="text-xs font-bold truncate text-ink">{selectedFile.name}</p>
+                      <p className="text-[11px] text-ink-muted">{selectedFile.type || 'Document File'}</p>
                     </div>
                   </div>
                 )}
 
                 <div className="flex items-center justify-between pt-1 text-xs">
-                  <span className="font-semibold truncate text-[#1F2937] max-w-[280px]" title={selectedFile.name}>
+                  <span className="font-semibold truncate text-ink max-w-[280px]" title={selectedFile.name}>
                     {selectedFile.name}
                   </span>
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="underline text-[#10B981] hover:text-[#059669] font-semibold cursor-pointer"
+                    className="underline text-feedback-success hover:text-feedback-success font-semibold cursor-pointer"
                   >
                     Change File
                   </button>
@@ -962,23 +974,23 @@ export function MediaLibraryPage() {
               </div>
             ) : (
               <div
-                onClick={() => fileInputRef.current?.click()}
+                {...clickable(() => fileInputRef.current?.click())}
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
                 onDrop={handleDrop}
                 className={`border-2 border-dashed rounded-2xl p-7 text-center transition-all cursor-pointer ${
                   isDragging
-                    ? 'border-[#10B981] bg-emerald-50/50'
-                    : 'border-[#EDF0F2] bg-slate-50/50 hover:border-[#10B981] hover:bg-slate-50'
+                    ? 'border-feedback-success bg-feedback-success-soft'
+                    : 'border-app-border bg-app-surface-muted hover:border-app-border-strong hover:bg-app-surface-muted'
                 }`}
               >
-                <div className="h-12 w-12 rounded-2xl bg-white text-[#10B981] flex items-center justify-center mx-auto mb-3 shadow-xs border border-slate-100">
+                <div className="h-12 w-12 rounded-2xl bg-white text-feedback-success flex items-center justify-center mx-auto mb-3 shadow-xs border border-app-border">
                   <UploadCloud className="w-6 h-6 stroke-[2.2]" />
                 </div>
-                <p className="text-sm font-bold text-[#1F2937]">
+                <p className="text-sm font-bold text-ink">
                   {isDragging ? 'Drop file here to upload' : 'Click or Drag high-res photography / PDF here'}
                 </p>
-                <p className="text-xs text-[#64748B] mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   Images (JPEG, PNG, WebP, SVG), Videos (MP4, WebM) or PDF blueprints up to 50MB
                 </p>
               </div>
@@ -995,13 +1007,13 @@ export function MediaLibraryPage() {
             {/* Project & Room Assignment */}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937] mb-1">
+                <label className="block text-xs font-semibold text-ink mb-1">
                   Assign Project
                 </label>
                 <select
                   value={uploadProject}
                   onChange={(e) => setUploadProject(e.target.value)}
-                  className="w-full h-10 px-3 text-xs rounded-xl border border-[#EDF0F2] bg-white text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
+                  className="w-full h-10 px-3 text-xs rounded-control border border-app-border-control bg-app-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
                 >
                   <option value="">General (No Project)</option>
                   {projects.map((p) => (
@@ -1013,13 +1025,13 @@ export function MediaLibraryPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937] mb-1">
+                <label className="block text-xs font-semibold text-ink mb-1">
                   Room / Space Tag *
                 </label>
                 <select
                   value={uploadRoom}
                   onChange={(e) => setUploadRoom(e.target.value)}
-                  className="w-full h-10 px-3 text-xs rounded-xl border border-[#EDF0F2] bg-white text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
+                  className="w-full h-10 px-3 text-xs rounded-control border border-app-border-control bg-app-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
                 >
                   <option value="Façade">Façade / Exterior</option>
                   <option value="Living Room">Living Room</option>
@@ -1034,13 +1046,13 @@ export function MediaLibraryPage() {
 
             {/* Aspect Ratio */}
             <div>
-              <label className="block text-xs font-semibold text-[#1F2937] mb-1">
+              <label className="block text-xs font-semibold text-ink mb-1">
                 Aspect Classification
               </label>
               <select
                 value={uploadRatio}
                 onChange={(e) => setUploadRatio(e.target.value as MediaAspectRatio)}
-                className="w-full h-10 px-3 text-xs rounded-xl border border-[#EDF0F2] bg-white text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
+                className="w-full h-10 px-3 text-xs rounded-control border border-app-border-control bg-app-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
               >
                 <option value="16:9">16:9 Landscape</option>
                 <option value="4:5">4:5 Feed Portrait</option>
@@ -1051,28 +1063,28 @@ export function MediaLibraryPage() {
             </div>
 
             {/* Rights-Consent Checkbox */}
-            <div className="border border-[#EDF0F2] p-3.5 rounded-2xl bg-slate-50 flex items-start gap-3">
+            <div className="border border-app-border p-3.5 rounded-2xl bg-app-surface-muted flex items-start gap-3">
               <input
                 type="checkbox"
                 id="rightsConsent"
                 checked={rightsConsent}
                 onChange={(e) => setRightsConsent(e.target.checked)}
-                className="w-4 h-4 mt-0.5 rounded border-[#EDF0F2] text-[#10B981] focus:ring-[#10B981] cursor-pointer"
+                className="w-4 h-4 mt-0.5 rounded border-app-border text-feedback-success focus:ring-brand-primary cursor-pointer"
               />
               <label
                 htmlFor="rightsConsent"
-                className="text-xs font-medium text-[#1F2937] select-none cursor-pointer leading-relaxed"
+                className="text-xs font-medium text-ink select-none cursor-pointer leading-relaxed"
               >
                 I confirm this organization holds commercial marketing rights, copyright permissions, and advertising release authorizations for this property visual asset.
               </label>
             </div>
           </div>
 
-          <ModalFooter className="border-t border-[#EDF0F2] pt-4">
+          <ModalFooter className="border-t border-app-border pt-4">
             <button
               type="button"
               onClick={() => setIsUploadOpen(false)}
-              className="px-4 py-2 rounded-xl border border-[#EDF0F2] bg-white text-xs font-semibold text-[#1F2937] hover:bg-slate-50 transition-all cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-app-border bg-white text-xs font-semibold text-ink hover:bg-app-surface-muted transition-all cursor-pointer"
             >
               Cancel
             </button>
@@ -1080,7 +1092,7 @@ export function MediaLibraryPage() {
               type="button"
               disabled={!rightsConsent || !selectedFile || uploadMutation.isPending}
               onClick={handleUploadSubmit}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-hover shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <UploadCloud className={`w-3.5 h-3.5 ${uploadMutation.isPending ? 'animate-spin' : ''}`} />
               <span>{uploadMutation.isPending ? 'Uploading...' : 'Upload Asset'}</span>
@@ -1093,28 +1105,28 @@ export function MediaLibraryPage() {
       <Modal open={Boolean(editingAsset)} onOpenChange={(open) => !open && setEditingAsset(null)}>
         <ModalContent className="max-w-md rounded-2xl bg-white p-6 shadow-xl">
           <ModalHeader>
-            <ModalTitle className="text-lg font-bold text-[#1F2937]">
+            <ModalTitle className="text-lg font-bold text-ink">
               Edit Asset Metadata Tags
             </ModalTitle>
-            <ModalDescription className="text-xs text-[#64748B]">
+            <ModalDescription className="text-xs text-ink-muted">
               Assign space categories, room classifications, and marketing approval status.
             </ModalDescription>
           </ModalHeader>
 
           <div className="space-y-4 py-2">
-            <div className="text-xs bg-slate-50 border border-[#EDF0F2] p-3 rounded-xl text-[#64748B]">
-              File: <strong className="text-[#1F2937] font-bold">{editingAsset?.fileName}</strong>
+            <div className="text-xs bg-app-surface-muted border border-app-border p-3 rounded-xl text-ink-muted">
+              File: <strong className="text-ink font-bold">{editingAsset?.fileName}</strong>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937] mb-1">
+                <label className="block text-xs font-semibold text-ink mb-1">
                   Room / Space
                 </label>
                 <select
                   value={tagRoom}
                   onChange={(e) => setTagRoom(e.target.value)}
-                  className="w-full h-10 px-3 text-xs rounded-xl border border-[#EDF0F2] bg-white text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
+                  className="w-full h-10 px-3 text-xs rounded-control border border-app-border-control bg-app-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
                 >
                   <option value="Façade">Façade / Exterior</option>
                   <option value="Living Room">Living Room</option>
@@ -1127,13 +1139,13 @@ export function MediaLibraryPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#1F2937] mb-1">
+                <label className="block text-xs font-semibold text-ink mb-1">
                   Approval Status
                 </label>
                 <select
                   value={tagStatus}
                   onChange={(e) => setTagStatus(e.target.value as MediaApprovalStatus)}
-                  className="w-full h-10 px-3 text-xs rounded-xl border border-[#EDF0F2] bg-white text-[#1F2937] focus:outline-none focus:ring-1 focus:ring-[#10B981] cursor-pointer"
+                  className="w-full h-10 px-3 text-xs rounded-control border border-app-border-control bg-app-surface text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
                 >
                   <option value="APPROVED">Approved</option>
                   <option value="PENDING">Pending Review</option>
@@ -1143,11 +1155,11 @@ export function MediaLibraryPage() {
             </div>
           </div>
 
-          <ModalFooter className="border-t border-[#EDF0F2] pt-4">
+          <ModalFooter className="border-t border-app-border pt-4">
             <button
               type="button"
               onClick={() => setEditingAsset(null)}
-              className="px-4 py-2 rounded-xl border border-[#EDF0F2] bg-white text-xs font-semibold text-[#1F2937] hover:bg-slate-50 transition-all cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-app-border bg-white text-xs font-semibold text-ink hover:bg-app-surface-muted transition-all cursor-pointer"
             >
               Cancel
             </button>
@@ -1155,7 +1167,7 @@ export function MediaLibraryPage() {
               type="button"
               disabled={patchMutation.isPending}
               onClick={handleSaveTags}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 shadow-xs transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-hover shadow-xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Check className={`w-3.5 h-3.5 ${patchMutation.isPending ? 'animate-spin' : ''}`} />
               <span>{patchMutation.isPending ? 'Saving...' : 'Save Metadata'}</span>
@@ -1169,14 +1181,14 @@ export function MediaLibraryPage() {
         <ModalContent className="max-w-3xl rounded-2xl bg-white p-6 shadow-xl">
           <ModalHeader>
             <div className="flex items-center justify-between gap-3">
-              <ModalTitle className="text-lg font-bold text-[#1F2937] truncate">
+              <ModalTitle className="text-lg font-bold text-ink truncate">
                 {viewingAsset?.fileName}
               </ModalTitle>
-              <span className="text-xs text-[#64748B] tabular-nums shrink-0">
+              <span className="text-xs text-ink-muted tabular-nums shrink-0">
                 {viewingAsset && formatFileSize((viewingAsset.fileSizeKb || 0) * 1024)}
               </span>
             </div>
-            <ModalDescription className="text-xs text-[#64748B] flex items-center gap-2">
+            <ModalDescription className="text-xs text-ink-muted flex items-center gap-2">
               <span>{viewingAsset?.roomCategory || 'Exterior'}</span>
               <span>&bull;</span>
               <span>Aspect: {viewingAsset?.aspectRatio || '16:9'}</span>
@@ -1189,9 +1201,9 @@ export function MediaLibraryPage() {
           <div className="py-2 flex items-center justify-center bg-slate-950 rounded-2xl overflow-hidden max-h-[65vh]">
             {viewingAsset?.mimetype?.includes('pdf') || viewingAsset?.type === 'DOCUMENT' ? (
               <div className="p-12 text-center text-white space-y-3">
-                <FileText className="w-16 h-16 mx-auto text-rose-500" />
+                <FileText className="w-16 h-16 mx-auto text-feedback-danger" />
                 <p className="text-sm font-bold">{viewingAsset.fileName}</p>
-                <p className="text-xs text-slate-400">PDF Architectural Blueprint Document</p>
+                <p className="text-xs text-ink-subtle">PDF Architectural Blueprint Document</p>
               </div>
             ) : viewingAsset?.mimetype?.includes('video') || viewingAsset?.type === 'VIDEO' ? (
               <video
@@ -1201,7 +1213,7 @@ export function MediaLibraryPage() {
                 autoPlay
               />
             ) : viewingAsset ? (
-              <img
+              <img loading="lazy" decoding="async"
                 src={viewingAsset.url}
                 alt={viewingAsset.fileName}
                 className="max-h-[60vh] w-auto object-contain mx-auto"
@@ -1209,9 +1221,9 @@ export function MediaLibraryPage() {
             ) : null}
           </div>
 
-          <ModalFooter className="border-t border-[#EDF0F2] pt-4">
+          <ModalFooter className="border-t border-app-border pt-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-3">
-              <span className="text-xs text-[#64748B] tabular-nums">
+              <span className="text-xs text-ink-muted tabular-nums">
                 Uploaded: {viewingAsset?.uploadedAt ? formatDisplayDate(viewingAsset.uploadedAt) : 'Recent'}
               </span>
               <div className="flex items-center gap-2">
@@ -1220,9 +1232,9 @@ export function MediaLibraryPage() {
                     <button
                       type="button"
                       onClick={() => handleCopyUrl(viewingAsset.url, viewingAsset.id)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#EDF0F2] bg-white text-xs font-semibold text-[#1F2937] hover:bg-slate-50 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-app-border bg-white text-xs font-semibold text-ink hover:bg-app-surface-muted transition-all cursor-pointer"
                     >
-                      <Copy className="w-3.5 h-3.5 text-slate-400" />
+                      <Copy className="w-3.5 h-3.5 text-ink-subtle" />
                       <span>Copy Link</span>
                     </button>
                     <a
@@ -1230,9 +1242,9 @@ export function MediaLibraryPage() {
                       download={viewingAsset.fileName}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#EDF0F2] bg-white text-xs font-semibold text-[#1F2937] hover:bg-slate-50 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-app-border bg-white text-xs font-semibold text-ink hover:bg-app-surface-muted transition-all cursor-pointer"
                     >
-                      <Download className="w-3.5 h-3.5 text-slate-400" />
+                      <Download className="w-3.5 h-3.5 text-ink-subtle" />
                       <span>Download</span>
                     </a>
                   </>
@@ -1240,7 +1252,7 @@ export function MediaLibraryPage() {
                 <button
                   type="button"
                   onClick={() => setViewingAsset(null)}
-                  className="px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-zinc-700 transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-brand-primary text-white text-xs font-semibold hover:bg-brand-primary-hover transition-all cursor-pointer"
                 >
                   Close
                 </button>
@@ -1255,36 +1267,36 @@ export function MediaLibraryPage() {
         <ModalContent className="max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4">
           <ModalHeader>
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-feedback-danger-soft text-feedback-danger flex items-center justify-center shrink-0">
                 <Trash2 className="w-5 h-5 stroke-[2.2]" />
               </div>
               <div>
-                <ModalTitle className="text-base font-bold text-[#1F2937]">
+                <ModalTitle className="text-base font-bold text-ink">
                   Delete Media Asset
                 </ModalTitle>
-                <ModalDescription className="text-xs text-[#64748B]">
+                <ModalDescription className="text-xs text-ink-muted">
                   Permanent vault removal confirmation
                 </ModalDescription>
               </div>
             </div>
           </ModalHeader>
 
-          <div className="p-3.5 rounded-xl bg-rose-50/50 border border-rose-200 text-xs text-rose-800 space-y-1.5">
+          <div className="p-3.5 rounded-xl bg-feedback-danger-soft/50 border border-app-border text-xs text-feedback-danger space-y-1.5">
             <p>
               Are you sure you want to permanently delete{' '}
-              <strong className="text-rose-950 font-bold break-all">"{assetToDelete?.fileName}"</strong>?
+              <strong className="text-feedback-danger font-bold break-all">"{assetToDelete?.fileName}"</strong>?
             </p>
-            <p className="text-[11px] text-rose-700">
+            <p className="text-[11px] text-feedback-danger">
               This action cannot be undone. Any active ad campaigns referencing this storage asset will require updated creative visuals.
             </p>
           </div>
 
-          <ModalFooter className="border-t border-[#EDF0F2] pt-4">
+          <ModalFooter className="border-t border-app-border pt-4">
             <button
               type="button"
               disabled={deleteMutation.isPending}
               onClick={() => setAssetToDelete(null)}
-              className="px-4 py-2 rounded-xl border border-[#EDF0F2] bg-white text-xs font-semibold text-[#1F2937] hover:bg-slate-50 transition-all cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-app-border bg-white text-xs font-semibold text-ink hover:bg-app-surface-muted transition-all cursor-pointer"
             >
               Cancel
             </button>
@@ -1292,7 +1304,7 @@ export function MediaLibraryPage() {
               type="button"
               disabled={deleteMutation.isPending}
               onClick={handleConfirmDelete}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-feedback-danger hover:opacity-90 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer disabled:opacity-50"
             >
               <Trash2 className={`w-3.5 h-3.5 ${deleteMutation.isPending ? 'animate-spin' : ''}`} />
               <span>{deleteMutation.isPending ? 'Deleting...' : 'Permanently Delete'}</span>

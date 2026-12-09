@@ -2,6 +2,7 @@ import React from 'react';
 import { cn } from '../../lib/utils';
 import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { Skeleton } from './Skeleton';
+import { clickable } from '../../lib/a11y';
 
 export interface Column<T> {
   key: string;
@@ -104,7 +105,7 @@ export function DataTable<T>({
           <tbody className="divide-y divide-app-border/70 text-ink">
             {isLoading ? (
               Array.from({ length: skeletonRowCount }).map((_, rIdx) => (
-                <tr key={`skeleton-${rIdx}`} className="animate-pulse">
+                <tr key={`skeleton-${rIdx}`}>
                   {columns.map((col) => (
                     <td key={col.key} className="px-4 py-3.5">
                       <Skeleton className="h-4 w-3/4 rounded-control" />
@@ -126,7 +127,7 @@ export function DataTable<T>({
                 return (
                   <tr
                     key={key}
-                    onClick={() => isClickable && onRowClick?.(item)}
+                    {...(onRowClick ? clickable(() => onRowClick(item)) : {})}
                     className={cn(
                       'transition-colors duration-150',
                       isClickable && 'cursor-pointer hover:bg-app-surface-muted/50',

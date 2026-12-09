@@ -45,7 +45,7 @@ export interface BackendCreativeItem {
   extensionType?: 'NONE' | 'AI_CONTINUATION';
   stylePreset?: 'HERITAGE_LUXURY' | 'HIGH_GROWTH_ROI';
   isPresenterWalkthrough?: boolean;
-  presenterScript?: any;
+  presenterScript?: unknown;
   cost?: number;
   errorMessage?: string;
   renderedAssetUrl?: string;

@@ -12,6 +12,8 @@ import { WelcomeModal } from './WelcomeModal';
 // The welcome message is stored like a tour (same keys, separate id) so it is per client and per user too.
 const WELCOME_ID = 'welcome';
 const WELCOME_VERSION = 1;
+// The short tour that starts by itself on a user's first dashboard visit.
+const AUTO_TOUR_ID = 'welcome-tour';
 
 export function TourProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
@@ -22,6 +24,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
   const [revision, setRevision] = useState(0);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
   const handle = useRef<TourHandle | null>(null);
+  const autoStartedFor = useRef('');
   // the engine reads these when it needs them, so they are always current
   const pathRef = useRef(location.pathname);
   const userRef = useRef(user);
@@ -34,6 +37,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
     setActiveTourId(null);
   }, []);
 
+  const startTourRef = useRef<(tourId: string) => void>(() => undefined);
   const startTour = useCallback(
     (tourId: string) => {
       const current = userRef.current;
@@ -59,6 +63,10 @@ export function TourProvider({ children }: { children: ReactNode }) {
         },
         navigate: (path) => navigate(path),
         getPath: () => pathRef.current,
+        onSwitch: (nextId) => {
+          // the second button of a step: this tour has just ended, so start the other one
+          if (getTour(nextId)) window.setTimeout(() => startTourRef.current(nextId), 0);
+        },
         onEnd: (status: TourStatus) => {
           // saved under the client and user that STARTED the tour
           writeTourRecord(orgId, userId, tour.id, tour.version, status);
@@ -70,6 +78,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
     },
     [navigate]
   );
+  startTourRef.current = startTour;
 
   // Switching client, switching user or logging out ends any running tour without saving it.
   const identity = user ? `${user.organizationId}:${user.id}` : '';
@@ -80,14 +89,6 @@ export function TourProvider({ children }: { children: ReactNode }) {
       setActiveTourId(null);
     };
   }, [identity]);
-
-  // First visit to the dashboard: show the welcome message once per client + user.
-  useEffect(() => {
-    if (!user || location.pathname !== '/dashboard' || activeTourId) return;
-    if (readTourRecord(user.organizationId, user.id, WELCOME_ID, WELCOME_VERSION)) return;
-    const timer = window.setTimeout(() => setWelcomeOpen(true), 700);
-    return () => window.clearTimeout(timer);
-  }, [user, location.pathname, activeTourId]);
 
   // A different client or user must never inherit an open welcome message.
   useEffect(() => {
@@ -116,6 +117,24 @@ export function TourProvider({ children }: { children: ReactNode }) {
     [user]
   );
 
+  // Every time the website is opened and the dashboard shows, the welcome tour starts by itself (product
+  // decision: not limited to a first visit). Finishing or skipping is still saved, so the ? menu shows it, but
+  // it does not stop the next visit from starting the tour again.
+  const welcomeAvailable = tours.some((tour) => tour.id === AUTO_TOUR_ID);
+  useEffect(() => {
+    if (!user || !welcomeAvailable || location.pathname !== '/dashboard' || activeTourId) return;
+    if (!getTour(AUTO_TOUR_ID)) return;
+    // at most one automatic start per page load, so skipping it and returning to the dashboard in the same
+    // visit does not bring it back
+    if (autoStartedFor.current === identity) return;
+    const timer = window.setTimeout(() => {
+      if (pathRef.current !== '/dashboard') return;
+      autoStartedFor.current = identity;
+      startTour(AUTO_TOUR_ID);
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [user, identity, welcomeAvailable, location.pathname, activeTourId, startTour]);
+
   const getRecord = useCallback(
     (tourId: string) => {
       const tour = getTour(tourId);
@@ -133,7 +152,8 @@ export function TourProvider({ children }: { children: ReactNode }) {
   );
 
   const firstName = user?.name?.trim().split(/\s+/)[0];
-  const mainTour = tours[0];
+  // the welcome message's button starts the full overview (the short welcome tour starts by itself)
+  const mainTour = tours.find((tour) => tour.id === 'platform-overview') ?? tours[0];
 
   return (
     <TourContextValue.Provider value={value}>

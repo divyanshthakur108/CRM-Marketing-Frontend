@@ -34,7 +34,7 @@ export function Sidebar({
   onLogout,
 }: SidebarProps) {
   const location = useLocation();
-  const { user } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
   const visibleGroups = getVisibleNavGroups(user);
   const isPlatformAdmin = Boolean(user?.isPlatformAdmin || user?.role === 'platform_admin');
 
@@ -177,7 +177,7 @@ export function Sidebar({
         }}
       >
         {visibleGroups.map((group) => (
-          <Box key={group.label} sx={{ mb: 2.5 }}>
+          <Box key={group.label} data-tour-group={group.label} sx={{ mb: 2.5 }}>
             {/* Section Header */}
             {!isCollapsed ? (
               <Typography
@@ -220,8 +220,9 @@ export function Sidebar({
                       justifyContent: isCollapsed ? 'center' : 'initial',
                       backgroundColor: active ? realCrmColors.activeNavigation : 'transparent',
                       color: active ? realCrmColors.primaryText : realCrmColors.secondaryText,
-                      transition: 'background-color 150ms ease-in-out, color 150ms ease-in-out',
+                      transition: 'background-color 150ms ease-in-out, color 150ms ease-in-out, transform 150ms ease-out',
                       position: 'relative',
+                      '&:active': { transform: 'scale(0.98)' },
                       '&:hover': {
                         backgroundColor: active
                           ? realCrmColors.activeNavigation

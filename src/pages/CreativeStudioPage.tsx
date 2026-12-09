@@ -1,3 +1,4 @@
+import { GuideButton } from '../tours/GuideButton';
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
@@ -62,6 +63,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { AiStudioWorkflowView } from '../components/studio/AiStudioWorkflowView';
+import { clickable } from '../lib/a11y';
 
 export function CreativeStudioPage() {
   const { toast } = useToast();
@@ -713,15 +715,16 @@ export function CreativeStudioPage() {
           {/* Title & Subtitle */}
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-xl font-bold text-ink tracking-tight">
                 Create Marketing Content
               </h1>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-feedback-success-soft text-feedback-success border border-app-border">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 <span>{studioTab === 'AI_STUDIO' ? 'Guided 6-Step Workflow' : 'Review & Compliance'}</span>
               </span>
+              <GuideButton tourId="creation-studio" />
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Turn your property photos into professional marketing images and reels.
             </p>
           </div>
@@ -729,13 +732,13 @@ export function CreativeStudioPage() {
           {/* Controls: Property Selector & Actions */}
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             {/* Property Selector */}
-            <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-control px-3 py-1.5 text-xs shadow-2xs">
-              <Building2 className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-              <span className="text-slate-500 font-medium">Property:</span>
+            <div className="flex items-center gap-2 bg-app-surface-muted border border-app-border rounded-control px-3 py-1.5 text-xs shadow-xs">
+              <Building2 className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+              <span className="text-ink-muted font-medium">Property:</span>
               <select
                 value={selectedProjectId || projectIdStr || ''}
                 onChange={(e) => setSelectedProjectId(e.target.value)}
-                className="bg-transparent font-semibold text-slate-900 focus:outline-none cursor-pointer max-w-[200px] truncate"
+                className="bg-transparent font-semibold text-ink focus:outline-none cursor-pointer max-w-[200px] truncate"
               >
                 {allProjects.map((p) => {
                   const id = p._id || p.id || '';
@@ -755,7 +758,7 @@ export function CreativeStudioPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setIsAdvancedToolsOpen(!isAdvancedToolsOpen)}
-                leftIcon={<SlidersHorizontal className="w-3.5 h-3.5 text-slate-600" />}
+                leftIcon={<SlidersHorizontal className="w-3.5 h-3.5 text-ink-muted" />}
                 rightIcon={
                   <ChevronDown
                     className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
@@ -763,13 +766,13 @@ export function CreativeStudioPage() {
                     }`}
                   />
                 }
-                className="h-9 text-xs font-medium bg-white hover:bg-slate-50"
+                className="h-9 text-xs font-medium bg-white hover:bg-app-surface-muted"
               >
                 Advanced Tools
               </Button>
 
               {isAdvancedToolsOpen && (
-                <div className="absolute right-0 top-full mt-1.5 w-64 bg-white rounded-xl shadow-lg border border-slate-200 p-1.5 z-30 space-y-0.5">
+                <div className="absolute right-0 top-full mt-1.5 w-64 bg-white rounded-xl shadow-lg border border-app-border p-1.5 z-30 space-y-0.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -779,12 +782,12 @@ export function CreativeStudioPage() {
                       setIsExtendModalOpen(true);
                       setIsAdvancedToolsOpen(false);
                     }}
-                    className="w-full px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 text-left text-xs font-medium text-ink hover:bg-app-surface-muted rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
                   >
-                    <Video className="w-4 h-4 text-slate-500" />
+                    <Video className="w-4 h-4 text-ink-muted" />
                     <div>
-                      <div className="font-semibold text-slate-900">Extend Video</div>
-                      <div className="text-[10px] text-slate-500">Camera panning motion extensions</div>
+                      <div className="font-semibold text-ink">Extend Video</div>
+                      <div className="text-[10px] text-ink-muted">Camera panning motion extensions</div>
                     </div>
                   </button>
 
@@ -794,12 +797,12 @@ export function CreativeStudioPage() {
                       setIsPresenterModalOpen(true);
                       setIsAdvancedToolsOpen(false);
                     }}
-                    className="w-full px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 text-left text-xs font-medium text-ink hover:bg-app-surface-muted rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
                   >
                     <UserCheck className="w-4 h-4 text-purple-600" />
                     <div>
-                      <div className="font-semibold text-slate-900">Presenter Walkthrough</div>
-                      <div className="text-[10px] text-slate-500">4-Act avatar video with voiceover</div>
+                      <div className="font-semibold text-ink">Presenter Walkthrough</div>
+                      <div className="text-[10px] text-ink-muted">4-Act avatar video with voiceover</div>
                     </div>
                   </button>
 
@@ -809,12 +812,12 @@ export function CreativeStudioPage() {
                       setIsCaptionModalOpen(true);
                       setIsAdvancedToolsOpen(false);
                     }}
-                    className="w-full px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 text-left text-xs font-medium text-ink hover:bg-app-surface-muted rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
                   >
                     <FileText className="w-4 h-4 text-blue-600" />
                     <div>
-                      <div className="font-semibold text-slate-900">Advanced Captions</div>
-                      <div className="text-[10px] text-slate-500">Platform-optimized ad copy</div>
+                      <div className="font-semibold text-ink">Advanced Captions</div>
+                      <div className="text-[10px] text-ink-muted">Platform-optimized ad copy</div>
                     </div>
                   </button>
 
@@ -824,21 +827,21 @@ export function CreativeStudioPage() {
                       setIsOccasionModalOpen(true);
                       setIsAdvancedToolsOpen(false);
                     }}
-                    className="w-full px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 text-left text-xs font-medium text-ink hover:bg-app-surface-muted rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4 text-amber-500" />
                     <div>
-                      <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+                      <div className="font-semibold text-ink flex items-center gap-1.5">
                         <span>Occasions</span>
-                        <span className="text-[9px] px-1 rounded bg-amber-100 text-amber-800 font-bold">
+                        <span className="text-[9px] px-1 rounded bg-feedback-warning-soft text-feedback-warning font-bold">
                           Phase 2
                         </span>
                       </div>
-                      <div className="text-[10px] text-slate-500">Festival & seasonal campaigns</div>
+                      <div className="text-[10px] text-ink-muted">Festival & seasonal campaigns</div>
                     </div>
                   </button>
 
-                  <div className="border-t border-slate-100 my-1" />
+                  <div className="border-t border-app-border my-1" />
 
                   <button
                     type="button"
@@ -846,12 +849,12 @@ export function CreativeStudioPage() {
                       handleOpenGenerateModal();
                       setIsAdvancedToolsOpen(false);
                     }}
-                    className="w-full px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 text-left text-xs font-medium text-ink hover:bg-app-surface-muted rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4 text-amber-600" />
                     <div>
-                      <div className="font-semibold text-slate-900">Generate Catalog Creatives</div>
-                      <div className="text-[10px] text-slate-500">Render posters & catalog sets</div>
+                      <div className="font-semibold text-ink">Generate Catalog Creatives</div>
+                      <div className="text-[10px] text-ink-muted">Render posters & catalog sets</div>
                     </div>
                   </button>
                 </div>
@@ -867,7 +870,7 @@ export function CreativeStudioPage() {
                   size="sm"
                   onClick={() => setIsRegenerateModalOpen(true)}
                   leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-                  className="h-9 text-xs font-semibold hover:bg-slate-50"
+                  className="h-9 text-xs font-semibold hover:bg-app-surface-muted"
                 >
                   Regenerate
                 </Button>
@@ -878,7 +881,7 @@ export function CreativeStudioPage() {
                   onClick={handleDownload}
                   leftIcon={<Download className="w-3.5 h-3.5" />}
                   disabled={!activeFile || isFailed || isGenerating}
-                  className="h-9 text-xs font-semibold hover:bg-slate-50"
+                  className="h-9 text-xs font-semibold hover:bg-app-surface-muted"
                 >
                   Download
                 </Button>
@@ -890,14 +893,14 @@ export function CreativeStudioPage() {
 
       {/* Mode Switcher: Image & Video Creator vs Creative Reviews */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-2 rounded-xl border border-app-border shadow-xs">
-        <div className="flex items-center p-1 bg-slate-100 rounded-lg border border-slate-200/80">
+        <div className="flex items-center p-1 bg-app-surface-muted rounded-lg border border-app-border/80">
           <button
             type="button"
             onClick={() => setStudioTab('AI_STUDIO')}
             className={`h-8.5 px-4 rounded-md text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
               studioTab === 'AI_STUDIO'
-                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
+                ? 'bg-white text-ink shadow-xs border border-app-border/80 font-bold'
+                : 'text-ink-muted hover:text-ink hover:bg-slate-200/50'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5 text-brand-primary" />
@@ -909,30 +912,30 @@ export function CreativeStudioPage() {
             onClick={() => setStudioTab('CATALOG_CREATIVES')}
             className={`h-8.5 px-4 rounded-md text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
               studioTab === 'CATALOG_CREATIVES'
-                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
+                ? 'bg-white text-ink shadow-xs border border-app-border/80 font-bold'
+                : 'text-ink-muted hover:text-ink hover:bg-slate-200/50'
             }`}
           >
-            <Layers className="w-3.5 h-3.5 text-slate-700" />
+            <Layers className="w-3.5 h-3.5 text-ink" />
             <span>Creative Reviews</span>
-            <span className="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-200 text-slate-800 font-bold">
+            <span className="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-200 text-ink font-bold">
               {serverCreatives.length}
             </span>
           </button>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-500 px-2">
+        <div className="flex items-center gap-2 text-xs text-ink-muted px-2">
           {studioTab === 'AI_STUDIO' ? (
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="font-medium text-slate-700">
+              <span className="font-medium text-ink">
                 Guided 6-Step Workflow: Upload Photos &bull; Analyze &bull; Generate &bull; Select &bull; Create Reel &bull; Preview
               </span>
             </div>
           ) : (
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-slate-700" />
-              <span className="font-medium text-slate-700">
+              <span className="font-medium text-ink">
                 6-Fact Verification &amp; Client Compliance Review Workspace
               </span>
             </div>
@@ -964,10 +967,10 @@ export function CreativeStudioPage() {
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <div className="flex items-center gap-2">
                   <h2 className="text-sm font-bold text-text-primary uppercase tracking-wider flex items-center gap-1.5">
-                    <Layers className="w-4 h-4 text-neutral-600" />
+                    <Layers className="w-4 h-4 text-ink-muted" />
                     <span>Creative Sets</span>
                   </h2>
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-neutral-100 text-neutral-800 border border-neutral-300">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-app-surface-muted text-ink border border-app-border-control">
                     {serverCreatives.length}
                   </span>
                 </div>
@@ -983,12 +986,12 @@ export function CreativeStudioPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search sets by project..."
-                    className="w-full text-xs pl-8 pr-2.5 py-1.5 rounded-md border border-border bg-neutral-50/70 focus:bg-white focus:outline-none focus:ring-1 focus:ring-neutral-900 focus:border-neutral-900 transition-all"
+                    className="w-full text-xs pl-8 pr-2.5 py-1.5 rounded-md border border-border bg-app-surface-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900 focus:border-neutral-900 transition-all"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery('')}
-                      className="absolute right-2 top-2 text-neutral-400 hover:text-neutral-700"
+                      className="absolute right-2 top-2 text-neutral-400 hover:text-ink"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -1004,7 +1007,7 @@ export function CreativeStudioPage() {
                   className={`flex-1 py-1 text-[11px] font-medium rounded transition-all text-center ${
                     creativeFilter === 'ALL'
                       ? 'bg-neutral-900 text-white shadow-xs'
-                      : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200/70'
+                      : 'bg-app-surface-muted text-ink-muted hover:bg-neutral-200/70'
                   }`}
                 >
                   All ({serverCreatives.length})
@@ -1015,7 +1018,7 @@ export function CreativeStudioPage() {
                   className={`flex-1 py-1 text-[11px] font-medium rounded transition-all text-center ${
                     creativeFilter === 'REEL'
                       ? 'bg-neutral-900 text-white shadow-xs'
-                      : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200/70'
+                      : 'bg-app-surface-muted text-ink-muted hover:bg-neutral-200/70'
                   }`}
                 >
                   Reels ({serverCreatives.filter((c) => c.type === 'REEL').length})
@@ -1026,7 +1029,7 @@ export function CreativeStudioPage() {
                   className={`flex-1 py-1 text-[11px] font-medium rounded transition-all text-center ${
                     creativeFilter === 'POSTER'
                       ? 'bg-neutral-900 text-white shadow-xs'
-                      : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200/70'
+                      : 'bg-app-surface-muted text-ink-muted hover:bg-neutral-200/70'
                   }`}
                 >
                   Posters ({serverCreatives.filter((c) => c.type !== 'REEL').length})
@@ -1038,7 +1041,7 @@ export function CreativeStudioPage() {
                 {isLoadingCreatives ? (
                   // Loading Skeletons
                   Array.from({ length: 4 }).map((_, i) => (
-                    <div key={i} className="p-3 rounded-lg border border-border bg-neutral-50/50 space-y-2">
+                    <div key={i} className="p-3 rounded-lg border border-border bg-app-surface-muted space-y-2">
                       <div className="flex items-center gap-2.5">
                         <Skeleton className="w-12 h-14 rounded-md" />
                         <div className="flex-1 space-y-1.5">
@@ -1066,11 +1069,11 @@ export function CreativeStudioPage() {
                     return (
                       <div
                         key={item._id}
-                        onClick={() => handleSelectCreative(item)}
+                        {...clickable(() => handleSelectCreative(item))}
                         className={`group relative p-2.5 rounded-lg transition-all duration-150 cursor-pointer text-left select-none ${
                           isSelected
                             ? 'bg-white border-2 border-neutral-900 shadow-sm ring-1 ring-neutral-900/10'
-                            : 'bg-white border border-border hover:border-neutral-400 hover:bg-neutral-50/80 hover:shadow-xs'
+                            : 'bg-white border border-border hover:border-neutral-400 hover:bg-app-surface-muted hover:shadow-xs'
                         }`}
                       >
                         {/* Active Selection Left Bar Indicator */}
@@ -1080,9 +1083,9 @@ export function CreativeStudioPage() {
 
                         <div className="flex items-start gap-2.5 pl-1">
                           {/* Prominent Framed Thumbnail */}
-                          <div className="w-12 h-16 sm:w-14 sm:h-16 rounded-md bg-neutral-950 border border-neutral-300 overflow-hidden shrink-0 flex items-center justify-center relative group-hover:scale-[1.02] transition-transform">
+                          <div className="w-12 h-16 sm:w-14 sm:h-16 rounded-md bg-neutral-950 border border-app-border-control overflow-hidden shrink-0 flex items-center justify-center relative group-hover:scale-[1.02] transition-transform">
                             {thumbUrl ? (
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={thumbUrl}
                                 alt=""
                                 className="w-full h-full object-cover"
@@ -1105,15 +1108,15 @@ export function CreativeStudioPage() {
                           {/* Card Content & Metadata */}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1 mb-0.5">
-                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-wider uppercase text-neutral-500">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-wider uppercase text-ink-muted">
                                 {isReel ? (
                                   <>
-                                    <Film className="w-3 h-3 text-neutral-700" />
+                                    <Film className="w-3 h-3 text-ink" />
                                     <span>Reel</span>
                                   </>
                                 ) : (
                                   <>
-                                    <ImageIcon className="w-3 h-3 text-neutral-700" />
+                                    <ImageIcon className="w-3 h-3 text-ink" />
                                     <span>Poster</span>
                                   </>
                                 )}
@@ -1131,7 +1134,7 @@ export function CreativeStudioPage() {
                             <div className="mt-1.5 flex items-center justify-between gap-1 flex-wrap">
                               <StatusBadge status={item.approvalStatus || item.status} />
                               {item.generatedBy === 'ai' && (
-                                <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-neutral-100 text-neutral-800 border border-neutral-300">
+                                <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-app-surface-muted text-ink border border-app-border-control">
                                   AI
                                 </span>
                               )}
@@ -1157,7 +1160,7 @@ export function CreativeStudioPage() {
                       {activeCreative ? getCreativeCleanTitle(activeCreative) : 'Creative Preview'}
                     </h2>
                     {activeCreative?.generatedBy === 'ai' && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-neutral-100 text-neutral-800 border border-neutral-300">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-app-surface-muted text-ink border border-app-border-control">
                         AI-animated · Illustrative
                       </span>
                     )}
@@ -1173,7 +1176,7 @@ export function CreativeStudioPage() {
                 <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
                   {/* Ratio Segmented Control */}
                   {activeCreative?.type !== 'REEL' ? (
-                    <div className="inline-flex items-center p-0.5 rounded-lg bg-neutral-100 border border-neutral-200">
+                    <div className="inline-flex items-center p-0.5 rounded-lg bg-app-surface-muted border border-app-border">
                       {(['4:5', '1:1', '9:16'] as const).map((ratio) => (
                         <button
                           key={ratio}
@@ -1190,7 +1193,7 @@ export function CreativeStudioPage() {
                       ))}
                     </div>
                   ) : (
-                    <span className="text-xs font-semibold text-neutral-700 px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 inline-flex items-center gap-1.5">
+                    <span className="text-xs font-semibold text-ink px-2.5 py-1 rounded-md bg-app-surface-muted border border-app-border inline-flex items-center gap-1.5">
                       <Film className="w-3.5 h-3.5" />
                       9:16 Reel
                     </span>
@@ -1206,7 +1209,7 @@ export function CreativeStudioPage() {
                           setIsZoomModalOpen(true);
                         }}
                         title="Zoom & Inspect Poster"
-                        className="p-1.5 rounded-md hover:bg-neutral-100 text-neutral-700 transition-colors border border-transparent hover:border-neutral-200"
+                        className="p-1.5 rounded-md hover:bg-app-surface-muted text-ink transition-colors border border-transparent hover:border-app-border"
                       >
                         <ZoomIn className="w-4 h-4" />
                       </button>
@@ -1217,7 +1220,7 @@ export function CreativeStudioPage() {
                         type="button"
                         onClick={() => setIsFullscreenOpen(true)}
                         title="Cinema Fullscreen View"
-                        className="p-1.5 rounded-md hover:bg-neutral-100 text-neutral-700 transition-colors border border-transparent hover:border-neutral-200"
+                        className="p-1.5 rounded-md hover:bg-app-surface-muted text-ink transition-colors border border-transparent hover:border-app-border"
                       >
                         <Maximize2 className="w-4 h-4" />
                       </button>
@@ -1228,7 +1231,7 @@ export function CreativeStudioPage() {
                         type="button"
                         onClick={handleDownload}
                         title="Download Creative Asset"
-                        className="p-1.5 rounded-md hover:bg-neutral-100 text-neutral-700 transition-colors border border-transparent hover:border-neutral-200"
+                        className="p-1.5 rounded-md hover:bg-app-surface-muted text-ink transition-colors border border-transparent hover:border-app-border"
                       >
                         <Download className="w-4 h-4" />
                       </button>
@@ -1266,7 +1269,7 @@ export function CreativeStudioPage() {
                       variant="outline"
                       onClick={() => setIsRegenerateModalOpen(true)}
                       leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-                      className="bg-white text-neutral-900 hover:bg-neutral-100 border-none font-semibold text-xs"
+                      className="bg-white text-ink hover:bg-app-surface-muted border-none font-semibold text-xs"
                     >
                       Retry Render
                     </Button>
@@ -1312,7 +1315,7 @@ export function CreativeStudioPage() {
                           onClick={togglePlay}
                           className="absolute inset-0 bg-black/30 backdrop-blur-[2px] flex items-center justify-center cursor-pointer transition-opacity"
                         >
-                          <div className="w-14 h-14 rounded-full bg-white/95 text-neutral-900 flex items-center justify-center shadow-2xl hover:scale-105 transition-transform pl-1">
+                          <div className="w-14 h-14 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-2xl hover:scale-105 transition-transform pl-1">
                             <Play className="w-7 h-7 fill-current" />
                           </div>
                         </div>
@@ -1381,7 +1384,7 @@ export function CreativeStudioPage() {
                         variant="outline"
                         onClick={() => setIsRegenerateModalOpen(true)}
                         leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-                        className="bg-white text-neutral-900 hover:bg-neutral-100 border-none font-semibold text-xs"
+                        className="bg-white text-ink hover:bg-app-surface-muted border-none font-semibold text-xs"
                       >
                         Retry Render
                       </Button>
@@ -1398,9 +1401,9 @@ export function CreativeStudioPage() {
                           ? 'w-full max-w-[320px] aspect-[4/5]'
                           : 'w-full max-w-[270px] aspect-[9/16]'
                       }`}
-                      onClick={() => setIsZoomModalOpen(true)}
+                      {...clickable(() => setIsZoomModalOpen(true))}
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={activeFile}
                         alt="Creative poster preview"
                         className="w-full h-full object-contain"
@@ -1411,7 +1414,7 @@ export function CreativeStudioPage() {
 
                       {/* Click to Zoom Hover Overlay */}
                       <div className="absolute inset-0 bg-black/40 backdrop-blur-2xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <div className="px-3 py-1.5 rounded-full bg-white text-neutral-900 text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                        <div className="px-3 py-1.5 rounded-full bg-white text-ink text-xs font-semibold flex items-center gap-1.5 shadow-lg">
                           <ZoomIn className="w-3.5 h-3.5" />
                           <span>Click to Inspect / Zoom</span>
                         </div>
@@ -1430,7 +1433,7 @@ export function CreativeStudioPage() {
                         variant="outline"
                         onClick={() => setIsRegenerateModalOpen(true)}
                         leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-                        className="bg-white text-neutral-900 hover:bg-neutral-100 border-none font-semibold text-xs"
+                        className="bg-white text-ink hover:bg-app-surface-muted border-none font-semibold text-xs"
                       >
                         Retry Render
                       </Button>
@@ -1443,7 +1446,7 @@ export function CreativeStudioPage() {
               <div className="pt-5 mt-5 border-t border-border">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                    <ShieldCheck className="w-4 h-4 text-feedback-success" />
                     <span>Catalog Verified Facts Snapshot</span>
                   </h3>
                   {projectIdStr && (
@@ -1460,7 +1463,7 @@ export function CreativeStudioPage() {
                 {activeCreative?.factsSnapshot ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                     {/* Project Name */}
-                    <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200/80 flex items-center justify-between">
+                    <div className="p-2.5 rounded-lg bg-app-surface-muted border border-app-border/80 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] font-semibold uppercase text-neutral-400 tracking-wider block">
                           Project Name
@@ -1472,15 +1475,15 @@ export function CreativeStudioPage() {
                       <button
                         type="button"
                         onClick={() => handleCopyFact('projectName', String(activeCreative.factsSnapshot?.projectName || ''))}
-                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60"
+                        className="p-1 rounded text-neutral-400 hover:text-ink hover:bg-neutral-200/60"
                         title="Copy project name"
                       >
-                        {copiedFactKey === 'projectName' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedFactKey === 'projectName' ? <Check className="w-3.5 h-3.5 text-feedback-success" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
 
                     {/* Unit Type / Configuration */}
-                    <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200/80 flex items-center justify-between">
+                    <div className="p-2.5 rounded-lg bg-app-surface-muted border border-app-border/80 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] font-semibold uppercase text-neutral-400 tracking-wider block">
                           Unit Configuration
@@ -1496,15 +1499,15 @@ export function CreativeStudioPage() {
                       <button
                         type="button"
                         onClick={() => handleCopyFact('unitType', String(activeCreative.factsSnapshot?.unitType || 'Project-wide'))}
-                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60"
+                        className="p-1 rounded text-neutral-400 hover:text-ink hover:bg-neutral-200/60"
                         title="Copy unit type"
                       >
-                        {copiedFactKey === 'unitType' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedFactKey === 'unitType' ? <Check className="w-3.5 h-3.5 text-feedback-success" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
 
                     {/* Price */}
-                    <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200/80 flex items-center justify-between">
+                    <div className="p-2.5 rounded-lg bg-app-surface-muted border border-app-border/80 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] font-semibold uppercase text-neutral-400 tracking-wider block">
                           Price Claim
@@ -1516,15 +1519,15 @@ export function CreativeStudioPage() {
                       <button
                         type="button"
                         onClick={() => handleCopyFact('price', String(activeCreative.factsSnapshot?.price || ''))}
-                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60"
+                        className="p-1 rounded text-neutral-400 hover:text-ink hover:bg-neutral-200/60"
                         title="Copy price claim"
                       >
-                        {copiedFactKey === 'price' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedFactKey === 'price' ? <Check className="w-3.5 h-3.5 text-feedback-success" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
 
                     {/* Location */}
-                    <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200/80 flex items-center justify-between">
+                    <div className="p-2.5 rounded-lg bg-app-surface-muted border border-app-border/80 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] font-semibold uppercase text-neutral-400 tracking-wider block">
                           Micro-Market Location
@@ -1536,15 +1539,15 @@ export function CreativeStudioPage() {
                       <button
                         type="button"
                         onClick={() => handleCopyFact('location', String(activeCreative.factsSnapshot?.location || ''))}
-                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60"
+                        className="p-1 rounded text-neutral-400 hover:text-ink hover:bg-neutral-200/60"
                         title="Copy location"
                       >
-                        {copiedFactKey === 'location' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedFactKey === 'location' ? <Check className="w-3.5 h-3.5 text-feedback-success" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
 
                     {/* Contact & CTA */}
-                    <div className="sm:col-span-2 p-2.5 rounded-lg bg-neutral-50 border border-neutral-200/80 flex items-center justify-between">
+                    <div className="sm:col-span-2 p-2.5 rounded-lg bg-app-surface-muted border border-app-border/80 flex items-center justify-between">
                       <div>
                         <span className="text-[10px] font-semibold uppercase text-neutral-400 tracking-wider block">
                           Official Contact &amp; Call To Action
@@ -1556,15 +1559,15 @@ export function CreativeStudioPage() {
                       <button
                         type="button"
                         onClick={() => handleCopyFact('contact', `${String(activeCreative.factsSnapshot?.contactPhone || '')} - ${String(activeCreative.factsSnapshot?.cta || '')}`)}
-                        className="p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60"
+                        className="p-1 rounded text-neutral-400 hover:text-ink hover:bg-neutral-200/60"
                         title="Copy contact & CTA"
                       >
-                        {copiedFactKey === 'contact' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedFactKey === 'contact' ? <Check className="w-3.5 h-3.5 text-feedback-success" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-xs text-text-muted italic bg-neutral-50 p-3 rounded-lg border border-border">
+                  <p className="text-xs text-text-muted italic bg-app-surface-muted p-3 rounded-lg border border-border">
                     No facts snapshot recorded for this creative.
                   </p>
                 )}
@@ -1612,7 +1615,7 @@ export function CreativeStudioPage() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
-                        <CheckCheck className="w-4 h-4 text-neutral-700" />
+                        <CheckCheck className="w-4 h-4 text-ink" />
                         <span className="text-xs font-bold text-text-primary">
                           Fact Verification
                         </span>
@@ -1622,8 +1625,8 @@ export function CreativeStudioPage() {
                       <span
                         className={`px-2 py-0.5 rounded-full text-[11px] font-bold border transition-colors ${
                           isChecklistComplete
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                            : 'bg-amber-50 text-amber-800 border-amber-300'
+                            ? 'bg-feedback-success-soft text-feedback-success border-app-border'
+                            : 'bg-feedback-warning-soft text-feedback-warning border-app-border'
                         }`}
                       >
                         {verifiedCount}/6 Verified
@@ -1631,7 +1634,7 @@ export function CreativeStudioPage() {
                     </div>
 
                     {/* Smooth Progress Bar */}
-                    <div className="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden border border-neutral-200">
+                    <div className="w-full h-1.5 bg-app-surface-muted rounded-full overflow-hidden border border-app-border">
                       <div
                         className={`h-full transition-all duration-300 ease-out ${
                           isChecklistComplete ? 'bg-emerald-600' : 'bg-neutral-900'
@@ -1640,12 +1643,12 @@ export function CreativeStudioPage() {
                       />
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-neutral-500 pt-0.5">
+                    <div className="flex items-center justify-between text-[11px] text-ink-muted pt-0.5">
                       <span>Verify every fact against catalog data</span>
                       <button
                         type="button"
                         onClick={handleToggleAllChecklist}
-                        className="font-medium text-neutral-800 hover:underline cursor-pointer"
+                        className="font-medium text-ink hover:underline cursor-pointer"
                       >
                         {isChecklistComplete ? 'Uncheck All' : 'Verify All'}
                       </button>
@@ -1667,18 +1670,18 @@ export function CreativeStudioPage() {
                       return (
                         <div
                           key={key}
-                          onClick={() => handleToggleChecklist(k)}
+                          {...clickable(() => handleToggleChecklist(k))}
                           className={`flex items-start gap-2.5 p-2 rounded-lg border transition-all cursor-pointer select-none ${
                             checked
-                              ? 'bg-emerald-50/50 border-emerald-200 text-emerald-950 font-medium'
-                              : 'bg-white border-neutral-200/70 hover:border-neutral-300 hover:bg-neutral-50 text-text-secondary'
+                              ? 'bg-feedback-success-soft/50 border-app-border text-emerald-950 font-medium'
+                              : 'bg-white border-app-border/70 hover:border-app-border-control hover:bg-app-surface-muted text-text-secondary'
                           }`}
                         >
                           <div
                             className={`w-4 h-4 rounded mt-0.5 shrink-0 flex items-center justify-center transition-colors border ${
                               checked
                                 ? 'bg-emerald-600 border-emerald-600 text-white'
-                                : 'border-neutral-300 bg-white'
+                                : 'border-app-border-control bg-white'
                             }`}
                           >
                             {checked && <Check className="w-3 h-3 stroke-[3]" />}
@@ -1702,7 +1705,7 @@ export function CreativeStudioPage() {
                       className={`w-full font-bold text-xs h-10 transition-all ${
                         canApprove
                           ? 'bg-neutral-900 text-white hover:bg-black shadow-md cursor-pointer'
-                          : 'bg-neutral-200 text-neutral-400 border-neutral-300 cursor-not-allowed'
+                          : 'bg-neutral-200 text-neutral-400 border-app-border-control cursor-not-allowed'
                       }`}
                       leftIcon={<CheckCircle2 className={`w-4 h-4 ${canApprove ? 'text-emerald-400' : 'text-neutral-400'}`} />}
                     >
@@ -1710,7 +1713,7 @@ export function CreativeStudioPage() {
                     </Button>
 
                     {!canApprove && !isFailed && !isGenerating && (
-                      <p className="text-[11px] text-neutral-500 text-center leading-tight">
+                      <p className="text-[11px] text-ink-muted text-center leading-tight">
                         {isApproved
                           ? 'This creative has already been approved for distribution.'
                           : !activeFile
@@ -1727,7 +1730,7 @@ export function CreativeStudioPage() {
                         size="sm"
                         onClick={() => setIsChangesModalOpen(true)}
                         leftIcon={<MessageSquare className="w-3.5 h-3.5" />}
-                        className="text-xs font-semibold h-8 hover:bg-neutral-100"
+                        className="text-xs font-semibold h-8 hover:bg-app-surface-muted"
                       >
                         Request Changes
                       </Button>
@@ -1737,7 +1740,7 @@ export function CreativeStudioPage() {
                         size="sm"
                         onClick={() => setIsRejectModalOpen(true)}
                         leftIcon={<XCircle className="w-3.5 h-3.5" />}
-                        className="text-xs font-semibold h-8 bg-red-50 text-red-700 border-red-200 hover:bg-red-100"
+                        className="text-xs font-semibold h-8 bg-feedback-danger-soft text-feedback-danger border-app-border hover:bg-feedback-danger-soft"
                       >
                         Reject
                       </Button>
@@ -1748,8 +1751,8 @@ export function CreativeStudioPage() {
             </Card>
 
             {/* 2. Compliance Note: Clean, Muted Real Estate Regulatory Badge */}
-            <div className="p-3 rounded-lg bg-neutral-50 border border-neutral-200 text-xs text-text-secondary flex items-start gap-2 shadow-2xs">
-              <ShieldCheck className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-lg bg-app-surface-muted border border-app-border text-xs text-text-secondary flex items-start gap-2 shadow-xs">
+              <ShieldCheck className="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
               <div className="leading-relaxed">
                 <span className="font-semibold text-text-primary">Compliance note: </span>
                 Verify all pricing claims, floor layouts, and regulatory approvals before distribution.
@@ -1760,14 +1763,14 @@ export function CreativeStudioPage() {
             <Card className="p-4 border border-border shadow-xs bg-white rounded-card">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-xs font-bold text-text-primary uppercase tracking-wider flex items-center gap-1.5">
-                  <ImageIcon className="w-3.5 h-3.5 text-neutral-600" />
+                  <ImageIcon className="w-3.5 h-3.5 text-ink-muted" />
                   <span>Source Media ({sourceMediaItems.length})</span>
                 </h3>
                 {sourceMediaItems.length > 8 && (
                   <button
                     type="button"
                     onClick={() => setIsViewAllMediaOpen(true)}
-                    className="text-xs text-neutral-600 hover:text-text-primary font-medium underline underline-offset-2"
+                    className="text-xs text-ink-muted hover:text-text-primary font-medium underline underline-offset-2"
                   >
                     View all ({sourceMediaItems.length})
                   </button>
@@ -1775,7 +1778,7 @@ export function CreativeStudioPage() {
               </div>
 
               {sourceMediaItems.length === 0 ? (
-                <p className="text-xs text-text-muted italic bg-neutral-50 p-2.5 rounded border border-border">
+                <p className="text-xs text-text-muted italic bg-app-surface-muted p-2.5 rounded border border-border">
                   No verified source photos linked to this creative.
                 </p>
               ) : (
@@ -1783,9 +1786,9 @@ export function CreativeStudioPage() {
                   {sourceMediaItems.slice(0, 8).map((m) => (
                     <div
                       key={m.id || m._id}
-                      className="relative group aspect-square rounded-md bg-neutral-100 overflow-hidden border border-border hover:border-neutral-400 transition-colors"
+                      className="relative group aspect-square rounded-md bg-app-surface-muted overflow-hidden border border-border hover:border-neutral-400 transition-colors"
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={m.fileUrl || m.url}
                         alt={m.fileName || m.filename || 'source media'}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -1818,7 +1821,7 @@ export function CreativeStudioPage() {
               <div className="space-y-2.5">
                 {/* Active Version */}
                 {activeCreative && (
-                  <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-300 space-y-1">
+                  <div className="p-2.5 rounded-lg bg-app-surface-muted border border-app-border-control space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-text-primary">
                         Version v{activeCreative.version}
@@ -1830,7 +1833,7 @@ export function CreativeStudioPage() {
                     <p className="text-[11px] text-text-secondary leading-snug">
                       {activeCreative.revisionNotes || 'Verified render generated from catalog media.'}
                     </p>
-                    <div className="pt-1.5 border-t border-neutral-200/80 flex items-center justify-between text-[10px] text-text-muted tabular-nums">
+                    <div className="pt-1.5 border-t border-app-border/80 flex items-center justify-between text-[10px] text-text-muted tabular-nums">
                       <span>System Render</span>
                       <span>
                         {activeCreative.updatedAt
@@ -1914,7 +1917,7 @@ export function CreativeStudioPage() {
               </div>
             ) : (
               <div className="max-h-[82vh] max-w-4xl flex items-center justify-center">
-                <img
+                <img loading="lazy" decoding="async"
                   src={activeFile}
                   alt="Fullscreen poster"
                   className="max-h-[82vh] w-auto object-contain rounded-xl shadow-2xl border border-neutral-800"
@@ -1984,7 +1987,7 @@ export function CreativeStudioPage() {
           {/* Scaled Image Viewport */}
           <div className="flex-1 flex items-center justify-center p-4 overflow-auto">
             <div className="transition-transform duration-150 ease-out origin-center">
-              <img
+              <img loading="lazy" decoding="async"
                 src={activeFile}
                 alt="Zoomed Poster"
                 style={{ transform: `scale(${zoomScale})` }}
@@ -2052,7 +2055,7 @@ export function CreativeStudioPage() {
               value={rejectReason}
               onChange={(e) => setRejectReason(e.target.value)}
               placeholder="Specify why this creative is being rejected..."
-              className="w-full h-20 p-2.5 text-xs rounded-lg border border-border focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              className="w-full h-20 p-2.5 text-xs rounded-control border border-border focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
@@ -2123,9 +2126,9 @@ export function CreativeStudioPage() {
             {sourceMediaItems.map((m) => (
               <div
                 key={m.id || m._id}
-                className="aspect-square rounded-[8px] bg-neutral-100 overflow-hidden border border-border"
+                className="aspect-square rounded-[8px] bg-app-surface-muted overflow-hidden border border-border"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={m.fileUrl || m.url}
                   alt={m.fileName || m.filename || 'source media'}
                   className="w-full h-full object-cover"
@@ -2159,10 +2162,10 @@ export function CreativeStudioPage() {
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div
-                onClick={() => !isGeneratingReel && setSelectedStylePreset('HERITAGE_LUXURY')}
+                {...clickable(() => !isGeneratingReel && setSelectedStylePreset('HERITAGE_LUXURY'))}
                 className={`p-3.5 rounded-[10px] border cursor-pointer transition-all ${
                   selectedStylePreset === 'HERITAGE_LUXURY'
-                    ? 'border-amber-500 bg-amber-50/60 ring-1 ring-amber-500'
+                    ? 'border-amber-500 bg-feedback-warning-soft/60 ring-1 ring-amber-500'
                     : 'border-border bg-white hover:border-text-secondary/40'
                 }`}
               >
@@ -2171,7 +2174,7 @@ export function CreativeStudioPage() {
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
                     Heritage Luxury (GDPL Style)
                   </span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold border border-amber-300">
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-feedback-warning-soft text-feedback-warning font-bold border border-app-border">
                     Aspirational
                   </span>
                 </div>
@@ -2181,7 +2184,7 @@ export function CreativeStudioPage() {
               </div>
 
               <div
-                onClick={() => !isGeneratingReel && setSelectedStylePreset('HIGH_GROWTH_ROI')}
+                {...clickable(() => !isGeneratingReel && setSelectedStylePreset('HIGH_GROWTH_ROI'))}
                 className={`p-3.5 rounded-[10px] border cursor-pointer transition-all ${
                   selectedStylePreset === 'HIGH_GROWTH_ROI'
                     ? 'border-cyan-500 bg-cyan-50/60 ring-1 ring-cyan-500'
@@ -2208,7 +2211,7 @@ export function CreativeStudioPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Mode A: Template Reel (Default, Free) */}
             <div
-              onClick={() => !isGeneratingReel && setGenerateMode('template')}
+              {...clickable(() => !isGeneratingReel && setGenerateMode('template'))}
               className={`p-4 rounded-[10px] border cursor-pointer transition-all ${
                 generateMode === 'template'
                   ? 'border-brand-primary bg-brand-primary/5 ring-1 ring-brand-primary'
@@ -2217,7 +2220,7 @@ export function CreativeStudioPage() {
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="font-semibold text-text-primary text-sm">Template Reel</span>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 text-emerald-800">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-feedback-success-soft text-feedback-success">
                   Free · Default
                 </span>
               </div>
@@ -2235,7 +2238,7 @@ export function CreativeStudioPage() {
               }}
               className={`p-4 rounded-[10px] border transition-all ${
                 !aiHealth?.configured
-                  ? 'border-border/60 bg-neutral-50 opacity-60 cursor-not-allowed'
+                  ? 'border-border/60 bg-app-surface-muted opacity-60 cursor-not-allowed'
                   : generateMode === 'ai_motion'
                   ? 'border-brand-primary bg-brand-primary/5 ring-1 ring-brand-primary cursor-pointer'
                   : 'border-border bg-white hover:border-text-secondary/40 cursor-pointer'
@@ -2254,7 +2257,7 @@ export function CreativeStudioPage() {
                 Slow cinematic camera motion clips generated from real photos as first frames, assembled with text overlays.
               </p>
               {!aiHealth?.configured && (
-                <div className="mt-2 text-[11px] text-amber-700 bg-amber-50 rounded p-1.5 flex items-center gap-1">
+                <div className="mt-2 text-[11px] text-feedback-warning bg-feedback-warning-soft rounded p-1.5 flex items-center gap-1">
                   <AlertCircle className="w-3 h-3 flex-shrink-0" />
                   <span>AI enhancement not configured (missing key)</span>
                 </div>
@@ -2306,7 +2309,7 @@ export function CreativeStudioPage() {
 
           {/* Job Progress Steps */}
           {jobProgressStep !== 'idle' && (
-            <div className="p-4 rounded-[10px] border border-border bg-neutral-50 space-y-3">
+            <div className="p-4 rounded-[10px] border border-border bg-app-surface-muted space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase text-text-secondary">Synthesis Progress</span>
                 <span className="text-xs font-medium text-brand-primary capitalize flex items-center gap-1.5">
@@ -2322,8 +2325,8 @@ export function CreativeStudioPage() {
                     jobProgressStep === 'queued'
                       ? 'bg-neutral-900 text-white'
                       : ['generating', 'downloading', 'assembling', 'ready'].includes(jobProgressStep)
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-neutral-200 text-neutral-600'
+                      ? 'bg-feedback-success-soft text-feedback-success'
+                      : 'bg-neutral-200 text-ink-muted'
                   }`}
                 >
                   1. Queued
@@ -2333,8 +2336,8 @@ export function CreativeStudioPage() {
                     jobProgressStep === 'generating'
                       ? 'bg-neutral-900 text-white'
                       : ['downloading', 'assembling', 'ready'].includes(jobProgressStep)
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-neutral-200 text-neutral-600'
+                      ? 'bg-feedback-success-soft text-feedback-success'
+                      : 'bg-neutral-200 text-ink-muted'
                   }`}
                 >
                   2. AI Clips
@@ -2344,8 +2347,8 @@ export function CreativeStudioPage() {
                     jobProgressStep === 'downloading'
                       ? 'bg-neutral-900 text-white'
                       : ['assembling', 'ready'].includes(jobProgressStep)
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-neutral-200 text-neutral-600'
+                      ? 'bg-feedback-success-soft text-feedback-success'
+                      : 'bg-neutral-200 text-ink-muted'
                   }`}
                 >
                   3. Download
@@ -2355,8 +2358,8 @@ export function CreativeStudioPage() {
                     jobProgressStep === 'assembling'
                       ? 'bg-neutral-900 text-white'
                       : jobProgressStep === 'ready'
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : 'bg-neutral-200 text-neutral-600'
+                      ? 'bg-feedback-success-soft text-feedback-success'
+                      : 'bg-neutral-200 text-ink-muted'
                   }`}
                 >
                   4. Assemble
@@ -2367,8 +2370,8 @@ export function CreativeStudioPage() {
                 <div
                   className={`p-2.5 rounded text-xs ${
                     jobProgressStep === 'blocked'
-                      ? 'bg-amber-100 text-amber-900 border border-amber-200'
-                      : 'bg-red-100 text-red-900 border border-red-200'
+                      ? 'bg-feedback-warning-soft text-feedback-warning border border-app-border'
+                      : 'bg-feedback-danger-soft text-feedback-danger border border-app-border'
                   }`}
                 >
                   <strong>{jobProgressStep === 'blocked' ? 'Blocked by provider: ' : 'Error: '}</strong>
@@ -2428,7 +2431,7 @@ export function CreativeStudioPage() {
             <p className="text-xs text-text-secondary">
               Subtle lighting &amp; color cleanup only. The original photo is strictly preserved.
             </p>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-800 border border-amber-200">
+            <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-feedback-warning-soft text-feedback-warning border border-app-border">
               Illustrative
             </span>
           </div>
@@ -2437,8 +2440,8 @@ export function CreativeStudioPage() {
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <span className="text-xs font-semibold text-text-secondary uppercase">Original Real Photo</span>
-                <div className="aspect-[4/3] rounded-[8px] bg-neutral-100 overflow-hidden border border-border">
-                  <img
+                <div className="aspect-[4/3] rounded-[8px] bg-app-surface-muted overflow-hidden border border-border">
+                  <img loading="lazy" decoding="async"
                     src={enhancedResult.originalUrl}
                     alt="Original Real Photo"
                     className="w-full h-full object-cover"
@@ -2452,8 +2455,8 @@ export function CreativeStudioPage() {
                   <Sparkles className="w-3.5 h-3.5" />
                   AI-Enhanced (Lighting)
                 </span>
-                <div className="aspect-[4/3] rounded-[8px] bg-neutral-100 overflow-hidden border border-brand-primary/50 relative">
-                  <img
+                <div className="aspect-[4/3] rounded-[8px] bg-app-surface-muted overflow-hidden border border-brand-primary/50 relative">
+                  <img loading="lazy" decoding="async"
                     src={enhancedResult.enhancedUrl}
                     alt="AI Enhanced Photo"
                     className="w-full h-full object-cover"
@@ -2534,11 +2537,11 @@ export function CreativeStudioPage() {
                   return (
                     <div
                       key={vid._id || vid.id}
-                      onClick={() => setSelectedVideoAssetId(vid._id || vid.id || '')}
+                      {...clickable(() => setSelectedVideoAssetId(vid._id || vid.id || ''))}
                       className={`p-2.5 rounded-card border cursor-pointer transition-all flex items-center gap-2.5 ${
                         isSelected
                           ? 'border-primary bg-primary/5 ring-1 ring-primary'
-                          : 'border-border bg-surface hover:border-neutral-300'
+                          : 'border-border bg-surface hover:border-app-border-control'
                       }`}
                     >
                       <div className="w-10 h-10 rounded bg-neutral-900 flex items-center justify-center shrink-0 text-white">
@@ -2567,7 +2570,7 @@ export function CreativeStudioPage() {
               value={videoExtendPrompt}
               onChange={(e) => setVideoExtendPrompt(e.target.value)}
               rows={2}
-              className="w-full text-xs p-2.5 rounded-lg border border-border bg-surface focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full text-xs p-2.5 rounded-control border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="e.g. Continue camera panning steadily through the property interior with seamless architectural lighting..."
             />
             <p className="text-[11px] text-text-muted">
@@ -2575,9 +2578,9 @@ export function CreativeStudioPage() {
             </p>
           </div>
 
-          <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+          <div className="p-3 rounded-lg bg-feedback-success-soft border border-app-border text-feedback-success text-xs space-y-1">
             <p className="font-semibold">Automated Post Preparation &amp; Notification (Condition 4)</p>
-            <p className="text-[11px] text-emerald-800">
+            <p className="text-[11px] text-feedback-success">
               Upon generation, the extended video is automatically staged into the upcoming social media schedule and a review notification is dispatched to the client.
             </p>
           </div>
@@ -2616,15 +2619,15 @@ export function CreativeStudioPage() {
         className="max-w-xl"
       >
         <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-sm text-amber-900">
+          <div className="p-4 rounded-xl bg-feedback-warning-soft border border-app-border text-feedback-warning space-y-2">
+            <div className="flex items-center gap-2 font-bold text-sm text-feedback-warning">
               <AlertCircle className="w-5 h-5 text-amber-600" />
               Feature On Hold for Phase 2 Rollout
             </div>
-            <p className="text-xs text-amber-800 leading-relaxed">
+            <p className="text-xs text-feedback-warning leading-relaxed">
               Per instructions, Festival &amp; Occasion campaign generation has been placed on hold to prioritize core AI Walkthrough Videos, Dual-Style Property Posters, and 5-Step AI Captions.
             </p>
-            <p className="text-xs text-amber-800 leading-relaxed">
+            <p className="text-xs text-feedback-warning leading-relaxed">
               The underlying Occasion Engine has been modularized and decoupled, allowing festive creative suites to be unlocked in Phase 2 without structural changes.
             </p>
           </div>
@@ -2709,7 +2712,7 @@ export function CreativeStudioPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs p-2.5 bg-neutral-50 rounded border border-border">
+          <div className="flex items-center justify-between text-xs p-2.5 bg-app-surface-muted rounded border border-border">
             <span className="text-text-secondary flex items-center gap-1.5">
               <Volume2 className="w-4 h-4 text-brand-primary" /> Spoken Voiceover + Verified Badge + Dynamic Lower-Thirds
             </span>
@@ -2786,7 +2789,7 @@ export function CreativeStudioPage() {
           {generatedCaptionsData && (
             <div className="space-y-3 max-h-[55vh] overflow-y-auto pr-1">
               {generatedCaptionsData.variants.map((v, idx) => (
-                <div key={idx} className="p-3.5 bg-neutral-50 rounded-[10px] border border-border space-y-2">
+                <div key={idx} className="p-3.5 bg-app-surface-muted rounded-[10px] border border-border space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-text-primary flex items-center gap-1.5">
                       <span
@@ -2807,17 +2810,17 @@ export function CreativeStudioPage() {
                         setCopiedIndex(idx);
                         setTimeout(() => setCopiedIndex(null), 2000);
                       }}
-                      className="px-2 py-1 text-[11px] font-semibold bg-white border border-border rounded hover:bg-neutral-100 flex items-center gap-1 cursor-pointer"
+                      className="px-2 py-1 text-[11px] font-semibold bg-white border border-border rounded hover:bg-app-surface-muted flex items-center gap-1 cursor-pointer"
                     >
                       {copiedIndex === idx ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
+                        <Check className="w-3.5 h-3.5 text-feedback-success" />
                       ) : (
                         <Copy className="w-3.5 h-3.5 text-text-secondary" />
                       )}
                       {copiedIndex === idx ? 'Copied!' : 'Copy Ad Copy'}
                     </button>
                   </div>
-                  <pre className="text-xs text-text-secondary font-sans whitespace-pre-wrap bg-white p-2.5 rounded border border-neutral-200 leading-relaxed max-h-48 overflow-y-auto">
+                  <pre className="text-xs text-text-secondary font-sans whitespace-pre-wrap bg-white p-2.5 rounded border border-app-border leading-relaxed max-h-48 overflow-y-auto">
                     {v.fullCopy}
                   </pre>
                 </div>

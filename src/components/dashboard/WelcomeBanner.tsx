@@ -18,7 +18,7 @@ export function WelcomeBanner({ user }: WelcomeBannerProps) {
   const orgName = user?.organizationName?.trim() || 'RealCRM Workspace';
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-[#171717] text-white border border-zinc-800">
+    <div className="relative overflow-hidden rounded-2xl bg-brand-primary text-white border border-zinc-800">
       <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{backgroundImage:"linear-gradient(to right,#fff 1px,transparent 1px),linear-gradient(to bottom,#fff 1px,transparent 1px)",backgroundSize:"40px 40px"}} aria-hidden="true" />
       {/* Decorative ambient background glows */}
       <div

@@ -292,7 +292,7 @@ function isPlausibleReraNumber(rera: string): boolean {
   const trimmed = rera.trim();
   if (!trimmed) return true;
   if (trimmed.length < 6) return false;
-  return /^[A-Za-z0-9\/-]+$/.test(trimmed) && /[A-Za-z]/.test(trimmed) && /[0-9]/.test(trimmed);
+  return /^[A-Za-z0-9/-]+$/.test(trimmed) && /[A-Za-z]/.test(trimmed) && /[0-9]/.test(trimmed);
 }
 
 export function AdminVideoLabPage() {
@@ -620,8 +620,8 @@ export function AdminVideoLabPage() {
             <span
               className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${
                 usageQuery.data.totalCount >= usageQuery.data.limit
-                  ? 'bg-amber-50 text-amber-800 border-amber-300'
-                  : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                  ? 'bg-feedback-warning-soft text-feedback-warning border-app-border'
+                  : 'bg-feedback-success-soft text-feedback-success border-app-border'
               }`}
             >
               Gemini today: {usageQuery.data.totalCount} / {usageQuery.data.limit}
@@ -633,22 +633,22 @@ export function AdminVideoLabPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 1. Files */}
         <Card>
-          <CardHeader className="border-b border-[#E5E5E5] pb-3">
+          <CardHeader className="border-b border-app-border pb-3">
             <CardTitle className="text-[15px] font-semibold">1. Upload files</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 pt-4">
             {/* Collapsible Shooting Guide */}
-            <div className="border border-amber-200 bg-amber-50/60 rounded-[8px] overflow-hidden text-[12px]">
+            <div className="border border-app-border bg-feedback-warning-soft/60 rounded-[8px] overflow-hidden text-[12px]">
               <button
                 type="button"
                 onClick={() => setShootingGuideOpen(!shootingGuideOpen)}
-                className="w-full flex items-center justify-between px-3 py-2 text-amber-950 font-medium hover:bg-amber-100/50 cursor-pointer text-left"
+                className="w-full flex items-center justify-between px-3 py-2 text-amber-950 font-medium hover:bg-feedback-warning-soft/50 cursor-pointer text-left"
               >
                 <span>💡 Shooting guide: how to get the best reels</span>
-                <span className="text-[11px] text-amber-800">{shootingGuideOpen ? 'Hide' : 'Show tips'}</span>
+                <span className="text-[11px] text-feedback-warning">{shootingGuideOpen ? 'Hide' : 'Show tips'}</span>
               </button>
               {shootingGuideOpen && (
-                <div className="px-3 pb-2.5 pt-1 text-amber-900 border-t border-amber-200/60 space-y-1 text-[11px]">
+                <div className="px-3 pb-2.5 pt-1 text-feedback-warning border-t border-app-border/60 space-y-1 text-[11px]">
                   <p>• <strong>Shoot vertical (9:16):</strong> Hold your phone upright for clean vertical output without black bars.</p>
                   <p>• <strong>Original file from phone:</strong> Avoid sending files over WhatsApp (which compresses and lowers short-side resolution below 720px).</p>
                   <p>• <strong>Shoot in daylight:</strong> Bright, natural daylight produces crisp, luxury architectural clarity.</p>
@@ -660,7 +660,7 @@ export function AdminVideoLabPage() {
 
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-[#0A0A0A]">Raw clips (1–5) *</span>
+                <span className="text-[13px] font-medium text-ink">Raw clips (1–5) *</span>
                 <Button
                   type="button"
                   size="sm"
@@ -687,14 +687,14 @@ export function AdminVideoLabPage() {
                 {clips.map((c, i) => {
                   const warnings = getClipUploadWarnings(c);
                   return (
-                    <li key={c.key} className="text-[12px] bg-[#FAFAFA] border border-[#E5E5E5] rounded-[8px] px-3 py-2 space-y-1">
+                    <li key={c.key} className="text-[12px] bg-app-bg border border-app-border rounded-[8px] px-3 py-2 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-2 min-w-0">
-                          <Film className="w-3.5 h-3.5 text-[#737373] shrink-0" />
+                          <Film className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
                           <span className="truncate font-medium">
                             {i + 1}. {c.filename}
                           </span>
-                          <span className="text-[#737373] shrink-0">
+                          <span className="text-ink-subtle shrink-0">
                             {c.durationSeconds ? `${c.durationSeconds}s · ` : ''}
                             {c.width && c.height ? `${c.width}×${c.height} · ` : ''}
                             {c.hasAudio === false ? 'no sound · ' : ''}
@@ -702,23 +702,23 @@ export function AdminVideoLabPage() {
                           </span>
                         </span>
                         <button type="button" aria-label="Remove clip" onClick={() => setClips((p) => p.filter((x) => x.key !== c.key))}>
-                          <Trash2 className="w-3.5 h-3.5 text-[#737373] hover:text-[#B91C1C]" />
+                          <Trash2 className="w-3.5 h-3.5 text-ink-subtle hover:text-[#B91C1C]" />
                         </button>
                       </div>
                       {warnings.map((w, wi) => (
-                        <div key={wi} className="text-[11px] text-amber-800 bg-amber-50/80 border border-amber-200/60 rounded px-2 py-0.5 font-medium">
+                        <div key={wi} className="text-[11px] text-feedback-warning bg-feedback-warning-soft/80 border border-app-border/60 rounded px-2 py-0.5 font-medium">
                           ⚠ {w}
                         </div>
                       ))}
                     </li>
                   );
                 })}
-                {clips.length === 0 && <li className="text-[12px] text-[#737373]">No clips yet. MP4, MOV or WebM.</li>}
+                {clips.length === 0 && <li className="text-[12px] text-ink-subtle">No clips yet. MP4, MOV or WebM.</li>}
               </ul>
             </div>
 
             <FileRow
-              icon={<ImageIcon className="w-3.5 h-3.5 text-[#737373]" />}
+              icon={<ImageIcon className="w-3.5 h-3.5 text-ink-subtle" />}
               label="Logo (optional; otherwise the org name is used as the watermark)"
               asset={logo}
               onPick={() => logoInput.current?.click()}
@@ -728,7 +728,7 @@ export function AdminVideoLabPage() {
             <input ref={logoInput} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => { handleFiles(e.target.files, 'logo'); e.target.value = ''; }} />
 
             <FileRow
-              icon={<Music className="w-3.5 h-3.5 text-[#737373]" />}
+              icon={<Music className="w-3.5 h-3.5 text-ink-subtle" />}
               label="Background music (optional; use licensed/royalty-free tracks)"
               asset={music}
               onPick={() => musicInput.current?.click()}
@@ -738,14 +738,14 @@ export function AdminVideoLabPage() {
             <input ref={musicInput} type="file" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/wav" className="hidden" onChange={(e) => { handleFiles(e.target.files, 'music'); e.target.value = ''; }} />
 
             {/* Library B-roll (photos & past clips) */}
-            <div className="border-t border-[#E5E5E5] pt-3 space-y-2">
+            <div className="border-t border-app-border pt-3 space-y-2">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <span className="text-[13px] font-medium text-[#0A0A0A] flex items-center gap-1.5">
-                    <Images className="w-3.5 h-3.5 text-[#737373]" />
+                  <span className="text-[13px] font-medium text-ink flex items-center gap-1.5">
+                    <Images className="w-3.5 h-3.5 text-ink-subtle" />
                     Library B-roll (photos &amp; past clips, optional)
                   </span>
-                  <p className="text-[11px] text-[#737373]">
+                  <p className="text-[11px] text-ink-subtle">
                     Upload property photos (PNG/JPG/WebP) or past clips to use as cutaways when dialogue mentions a room.
                   </p>
                 </div>
@@ -791,28 +791,28 @@ export function AdminVideoLabPage() {
                   {libraryItems.map((item, idx) => (
                     <li
                       key={item.asset.key}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] bg-[#FAFAFA] border border-[#E5E5E5] rounded-[8px] px-3 py-2"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] bg-app-bg border border-app-border rounded-[8px] px-3 py-2"
                     >
                       <span className="flex items-center gap-2 min-w-0">
                         {item.asset.kind === 'image' ? (
-                          <ImageIcon className="w-3.5 h-3.5 text-[#737373] shrink-0" />
+                          <ImageIcon className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
                         ) : (
-                          <Film className="w-3.5 h-3.5 text-[#737373] shrink-0" />
+                          <Film className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
                         )}
                         <span className="truncate font-medium">{item.asset.filename}</span>
-                        <span className="text-[#737373] shrink-0">
+                        <span className="text-ink-subtle shrink-0">
                           {item.asset.kind === 'image' ? 'photo · ' : `${item.asset.durationSeconds || ''}s video · `}
                           {formatSize(item.asset.sizeBytes)}
                         </span>
                         {item.analyzed && (
-                          <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-medium bg-feedback-success-soft text-feedback-success border border-app-border">
                             Saved in Memory
                           </span>
                         )}
                       </span>
 
                       <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
-                        <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-[#525252] select-none">
+                        <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-ink-muted select-none">
                           <input
                             type="checkbox"
                             checked={item.isIllustrative}
@@ -822,7 +822,7 @@ export function AdminVideoLabPage() {
                                 prev.map((it, i) => (i === idx ? { ...it, isIllustrative: checked, analyzed: false } : it))
                               );
                             }}
-                            className="rounded border-[#D4D4D4] text-[#0A0A0A] focus:ring-0 w-3.5 h-3.5"
+                            className="rounded border-[#D4D4D4] text-ink focus:ring-0 w-3.5 h-3.5"
                           />
                           <span>Illustrative (render, not real photo)</span>
                         </label>
@@ -832,7 +832,7 @@ export function AdminVideoLabPage() {
                           aria-label="Remove library item"
                           onClick={() => setLibraryItems((prev) => prev.filter((_, i) => i !== idx))}
                         >
-                          <Trash2 className="w-3.5 h-3.5 text-[#737373] hover:text-[#B91C1C]" />
+                          <Trash2 className="w-3.5 h-3.5 text-ink-subtle hover:text-[#B91C1C]" />
                         </button>
                       </div>
                     </li>
@@ -841,13 +841,13 @@ export function AdminVideoLabPage() {
               )}
             </div>
 
-            {uploading && <p className="text-[12px] text-[#525252]">Uploading {uploading}…</p>}
+            {uploading && <p className="text-[12px] text-ink-muted">Uploading {uploading}…</p>}
           </CardContent>
         </Card>
 
         {/* 2. Details */}
         <Card>
-          <CardHeader className="border-b border-[#E5E5E5] pb-3">
+          <CardHeader className="border-b border-app-border pb-3">
             <CardTitle className="text-[15px] font-semibold">2. Details &amp; captions</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 pt-4">
@@ -858,7 +858,7 @@ export function AdminVideoLabPage() {
               <div>
                 <Input label="RERA number (optional)" value={rera} onChange={(e) => setRera(e.target.value)} placeholder="Shown on the end card only if filled" />
                 {rera.trim() && !isPlausibleReraNumber(rera) && (
-                  <p className="text-[11px] text-amber-700 mt-1 font-medium">
+                  <p className="text-[11px] text-feedback-warning mt-1 font-medium">
                     Hint: That doesn&apos;t look like a standard RERA registration number (e.g. PRM/KA/RERA/... or P518000...). It will still be shown as entered.
                   </p>
                 )}
@@ -919,8 +919,8 @@ export function AdminVideoLabPage() {
             </div>
 
             {/* Caption preset picker per variant */}
-            <div className="border border-[#E5E5E5] rounded-[8px] p-3 space-y-2 bg-[#FAFAFA]">
-              <div className="text-[12px] font-medium text-[#0A0A0A]">
+            <div className="border border-app-border rounded-[8px] p-3 space-y-2 bg-app-bg">
+              <div className="text-[12px] font-medium text-ink">
                 Caption style presets per variant
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -949,52 +949,52 @@ export function AdminVideoLabPage() {
             </div>
 
             {/* Creator-style editing toggles (R4 & R3) */}
-            <div className="border border-[#E5E5E5] rounded-[8px] p-3 space-y-2 bg-[#FAFAFA]">
-              <div className="text-[12px] font-medium text-[#0A0A0A] flex items-center gap-1.5">
+            <div className="border border-app-border rounded-[8px] p-3 space-y-2 bg-app-bg">
+              <div className="text-[12px] font-medium text-ink flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-primary-600" />
                 <span>Creator-style editing &amp; footage enhancement (R3/R4)</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[12px]">
-                <label className="flex items-center gap-2 cursor-pointer font-medium text-[#374151]">
+                <label className="flex items-center gap-2 cursor-pointer font-medium text-ink">
                   <input
                     type="checkbox"
                     checked={hookTextEnabled}
                     onChange={(e) => setHookTextEnabled(e.target.checked)}
-                    className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-4 h-4 cursor-pointer"
+                    className="rounded border-app-border-control text-primary-600 focus:ring-primary-500 w-4 h-4 cursor-pointer"
                   />
                   <span>Text hook (large animated title in first 2.5s)</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer font-medium text-[#374151]">
+                <label className="flex items-center gap-2 cursor-pointer font-medium text-ink">
                   <input
                     type="checkbox"
                     checked={punchInZoomEnabled}
                     onChange={(e) => setPunchInZoomEnabled(e.target.checked)}
-                    className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-4 h-4 cursor-pointer"
+                    className="rounded border-app-border-control text-primary-600 focus:ring-primary-500 w-4 h-4 cursor-pointer"
                   />
                   <span>Punch-in zoom (presenter zoom on longer stretches)</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer font-medium text-[#374151]">
+                <label className="flex items-center gap-2 cursor-pointer font-medium text-ink">
                   <input
                     type="checkbox"
                     checked={stabilizeShakyEnabled}
                     onChange={(e) => setStabilizeShakyEnabled(e.target.checked)}
-                    className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-4 h-4 cursor-pointer"
+                    className="rounded border-app-border-control text-primary-600 focus:ring-primary-500 w-4 h-4 cursor-pointer"
                   />
                   <span>Stabilize shaky clips (smoothing 10 via libvidstab)</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer font-medium text-[#374151]">
+                <label className="flex items-center gap-2 cursor-pointer font-medium text-ink">
                   <input
                     type="checkbox"
                     checked={matchColoursEnabled}
                     onChange={(e) => setMatchColoursEnabled(e.target.checked)}
-                    className="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-4 h-4 cursor-pointer"
+                    className="rounded border-app-border-control text-primary-600 focus:ring-primary-500 w-4 h-4 cursor-pointer"
                   />
                   <span>Match colours between clips (brightness normalization)</span>
                 </label>
               </div>
             </div>
 
-            <p className="text-[12px] text-[#737373]">
+            <p className="text-[12px] text-ink-subtle">
               Variants change only the presentation; facts stay the same. Smart cut: A = property-tour order, B = best shot
               first, C = fast cuts. Each also has its own caption style, end-card design and music level.
             </p>
@@ -1004,7 +1004,7 @@ export function AdminVideoLabPage() {
 
       {/* 3. Understand clips */}
       <Card>
-        <CardHeader className="border-b border-[#E5E5E5] pb-3">
+        <CardHeader className="border-b border-app-border pb-3">
           <CardTitle className="text-[15px] font-semibold">3. Understand clips (where to cut)</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 pt-4">
@@ -1060,7 +1060,7 @@ export function AdminVideoLabPage() {
           </div>
           {editing === 'smart' ? (
             <>
-              <p className="text-[12px] text-[#525252]">
+              <p className="text-[12px] text-ink-muted">
                 ffmpeg finds the exact cuts and pauses; Gemini watches each clip and describes every shot (room, quality,
                 problems, speech, best part). Untick a shot to leave it out. Generate uses the ticked shots in property-tour
                 order (drone → exterior → entrance → rooms → amenities), never cutting in the middle of a sentence.
@@ -1075,20 +1075,20 @@ export function AdminVideoLabPage() {
                   onToggle={(shotIndex) => toggleKeep(clip.key, shotIndex)}
                 />
               ))}
-              {clips.length === 0 && <p className="text-[12px] text-[#737373]">Upload clips first.</p>}
+              {clips.length === 0 && <p className="text-[12px] text-ink-subtle">Upload clips first.</p>}
             </>
           ) : (
-            <p className="text-[12px] text-[#525252]">Each clip is used from the start (up to 25 s), in the order uploaded.</p>
+            <p className="text-[12px] text-ink-muted">Each clip is used from the start (up to 25 s), in the order uploaded.</p>
           )}
         </CardContent>
       </Card>
 
       {/* 4. Results */}
       <div className="space-y-3">
-        <h2 className="text-[15px] font-semibold text-[#0A0A0A] flex items-center gap-2">
+        <h2 className="text-[15px] font-semibold text-ink flex items-center gap-2">
           <Clapperboard className="w-4 h-4" /> Generated videos
         </h2>
-        {renders.length === 0 && <p className="text-[13px] text-[#737373]">Nothing generated yet.</p>}
+        {renders.length === 0 && <p className="text-[13px] text-ink-subtle">Nothing generated yet.</p>}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {renders.map((r) => (
             <RenderCard key={r._id} render={r} />
@@ -1102,16 +1102,16 @@ export function AdminVideoLabPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <CardTitle className="text-[15px] font-semibold flex items-center gap-2">
-                <Film className="w-4 h-4 text-neutral-700" /> Content memory (past shots &amp; clips)
+                <Film className="w-4 h-4 text-ink" /> Content memory (past shots &amp; clips)
               </CardTitle>
-              <p className="text-[12px] text-[#525252] mt-0.5">
+              <p className="text-[12px] text-ink-muted mt-0.5">
                 Every analyzed shot is indexed once and remembered. Search across past footage without re-uploading or re-analyzing.
               </p>
             </div>
             {memoryStats && (
-              <div className="flex items-center gap-2 text-[11px] text-[#737373] bg-neutral-100 px-2.5 py-1 rounded-[6px] self-start sm:self-auto">
-                <span className="font-semibold text-neutral-800">{memoryStats.shotCount}</span> shots indexed across{' '}
-                <span className="font-semibold text-neutral-800">{memoryStats.itemCount}</span> items
+              <div className="flex items-center gap-2 text-[11px] text-ink-subtle bg-app-surface-muted px-2.5 py-1 rounded-[6px] self-start sm:self-auto">
+                <span className="font-semibold text-ink">{memoryStats.shotCount}</span> shots indexed across{' '}
+                <span className="font-semibold text-ink">{memoryStats.itemCount}</span> items
               </div>
             )}
           </div>
@@ -1151,9 +1151,9 @@ export function AdminVideoLabPage() {
           </div>
 
           {loadingMemoryShots ? (
-            <p className="text-[12px] text-[#737373]">Loading content memory…</p>
+            <p className="text-[12px] text-ink-subtle">Loading content memory…</p>
           ) : memoryShots.length === 0 ? (
-            <div className="border border-dashed border-[#E5E5E5] rounded-[8px] p-6 text-center text-[12px] text-[#737373]">
+            <div className="border border-dashed border-app-border rounded-[8px] p-6 text-center text-[12px] text-ink-subtle">
               No saved shots found matching the filters. Understand clips or render reels to populate content memory.
             </div>
           ) : (
@@ -1161,17 +1161,17 @@ export function AdminVideoLabPage() {
               {memoryShots.map((shot) => (
                 <div
                   key={shot._id}
-                  className="border border-[#E5E5E5] rounded-[8px] overflow-hidden bg-white flex flex-col text-[11px]"
+                  className="border border-app-border rounded-[8px] overflow-hidden bg-white flex flex-col text-[11px]"
                 >
                   <div className="aspect-video bg-neutral-900 relative flex items-center justify-center overflow-hidden">
                     {shot.thumbnailUrl ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={shot.thumbnailUrl}
                         alt={shot.room}
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <Film className="w-6 h-6 text-neutral-600" />
+                      <Film className="w-6 h-6 text-ink-muted" />
                     )}
                     <span className="absolute bottom-1 right-1 bg-black/75 text-white text-[9px] px-1 py-0.5 rounded font-mono">
                       {shot.start.toFixed(1)}s–{shot.end.toFixed(1)}s
@@ -1179,7 +1179,7 @@ export function AdminVideoLabPage() {
                     <span className="absolute top-1 left-1 bg-black/60 text-white text-[9px] px-1 py-0.5 rounded font-medium">
                       {shot.room}
                     </span>
-                    {(shot.itemId as any)?.analysisSource === 'heuristic' && (
+                    {(shot.itemId as { analysisSource?: string } | null | undefined)?.analysisSource === 'heuristic' && (
                       <span className="absolute top-1 right-1 bg-amber-600/90 text-white text-[9px] px-1.5 py-0.5 rounded font-medium">
                         unverified
                       </span>
@@ -1188,25 +1188,25 @@ export function AdminVideoLabPage() {
                   <div className="p-2 space-y-1.5 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between text-[10px]">
-                        <span className="font-semibold text-neutral-700">Quality: {shot.quality}/5</span>
+                        <span className="font-semibold text-ink">Quality: {shot.quality}/5</span>
                         <span
                           className={`px-1 py-0.5 rounded text-[9px] font-medium ${
                             shot.usedIn?.length
-                              ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                              : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              ? 'bg-feedback-warning-soft text-feedback-warning border border-app-border'
+                              : 'bg-feedback-success-soft text-feedback-success border border-app-border'
                           }`}
                         >
                           {shot.usedIn?.length ? `Used ${shot.usedIn.length}x` : 'Unused'}
                         </span>
                       </div>
                       {shot.features?.length > 0 && (
-                        <p className="text-[#525252] truncate mt-1" title={shot.features.join(', ')}>
+                        <p className="text-ink-muted truncate mt-1" title={shot.features.join(', ')}>
                           {shot.features.join(', ')}
                         </p>
                       )}
                     </div>
                     {shot.itemId?.actualOrIllustrative && (
-                      <span className="text-[9px] text-[#737373]">
+                      <span className="text-[9px] text-ink-subtle">
                         {shot.itemId.actualOrIllustrative === 'ILLUSTRATIVE' ? 'Illustrative' : 'Actual'}
                       </span>
                     )}
@@ -1226,9 +1226,9 @@ function ClipShots(props: { index: number; clip: LabAsset; state?: AnalysisState
   const data = state?.data;
   const kept = data?.shots.filter((s) => s.keep) || [];
   return (
-    <div className="border border-[#E5E5E5] rounded-[8px] p-3 text-[12px]">
+    <div className="border border-app-border rounded-[8px] p-3 text-[12px]">
       <div className="flex justify-between gap-2">
-        <span className="font-medium text-[#0A0A0A] truncate">
+        <span className="font-medium text-ink truncate">
           {index + 1}. {clip.filename}
         </span>
         <div className="flex items-center gap-2 shrink-0">
@@ -1237,7 +1237,7 @@ function ClipShots(props: { index: number; clip: LabAsset; state?: AnalysisState
               from cache
             </span>
           )}
-          <span className="text-[#737373]">
+          <span className="text-ink-subtle">
             {!state
               ? 'Not understood yet'
               : state.status === 'loading'
@@ -1251,9 +1251,9 @@ function ClipShots(props: { index: number; clip: LabAsset; state?: AnalysisState
       {state?.status === 'error' && <p className="mt-1 text-[#B91C1C]">{state.error}</p>}
       {data && (
         <>
-          {data.summary && <p className="mt-1 text-[#525252]">{data.summary}</p>}
+          {data.summary && <p className="mt-1 text-ink-muted">{data.summary}</p>}
           {summarizeClipIssues(data.shots) && (
-            <p className="mt-1 text-[11px] text-amber-800 font-medium">
+            <p className="mt-1 text-[11px] text-feedback-warning font-medium">
               ⚠ {summarizeClipIssues(data.shots)}
             </p>
           )}
@@ -1264,22 +1264,22 @@ function ClipShots(props: { index: number; clip: LabAsset; state?: AnalysisState
             {data.shots.map((shot, si) => (
               <li
                 key={si}
-                className={`flex gap-2 border rounded-[6px] p-2 ${shot.keep ? 'border-[#E5E5E5]' : 'border-[#FECACA] bg-[#FEF2F2] opacity-75'}`}
+                className={`flex gap-2 border rounded-[6px] p-2 ${shot.keep ? 'border-app-border' : 'border-[#FECACA] bg-[#FEF2F2] opacity-75'}`}
               >
                 {shot.thumbnail ? (
-                  <img src={shot.thumbnail} alt="" className="w-20 h-14 object-cover rounded shrink-0 bg-[#F5F5F5]" />
+                  <img loading="lazy" decoding="async" src={shot.thumbnail} alt="" className="w-20 h-14 object-cover rounded shrink-0 bg-[#F5F5F5]" />
                 ) : (
                   <div className="w-20 h-14 rounded shrink-0 bg-[#F5F5F5]" />
                 )}
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-medium text-[#0A0A0A]">{shot.label}</span>
+                    <span className="font-medium text-ink">{shot.label}</span>
                     <label className="flex items-center gap-1 shrink-0 cursor-pointer">
                       <input type="checkbox" checked={shot.keep} onChange={() => onToggle(si)} />
                       Keep
                     </label>
                   </div>
-                  <div className="text-[#525252] flex flex-wrap gap-x-2">
+                  <div className="text-ink-muted flex flex-wrap gap-x-2">
                     <span className="tabular-nums">
                       {formatTime(shot.start)}–{formatTime(shot.end)}
                     </span>
@@ -1297,7 +1297,7 @@ function ClipShots(props: { index: number; clip: LabAsset; state?: AnalysisState
                     )}
                   </div>
                   {shot.issues.length > 0 && <div className="text-[#92400E]">{shot.issues.map((i) => i.replace(/_/g, ' ')).join(', ')}</div>}
-                  {shot.reason && <div className="text-[#737373]">{shot.reason}</div>}
+                  {shot.reason && <div className="text-ink-subtle">{shot.reason}</div>}
                 </div>
               </li>
             ))}
@@ -1320,7 +1320,7 @@ function SpeechCaptions(props: {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[12px] text-[#525252]">
+        <p className="text-[12px] text-ink-muted">
           Gemini listens to each clip and writes timed captions in the chosen language. Check and fix the text before
           generating. If you skip this, Generate does it automatically.
         </p>
@@ -1339,8 +1339,8 @@ function SpeechCaptions(props: {
       {clips.map((clip, i) => {
         const t = transcripts[transcriptKey(clip.key, language)];
         return (
-          <div key={clip.key} className="border border-[#E5E5E5] rounded-[8px] p-2 text-[12px]">
-            <div className="flex justify-between gap-2 font-medium text-[#0A0A0A]">
+          <div key={clip.key} className="border border-app-border rounded-[8px] p-2 text-[12px]">
+            <div className="flex justify-between gap-2 font-medium text-ink">
               <span className="truncate">
                 {i + 1}. {clip.filename}
               </span>
@@ -1350,7 +1350,7 @@ function SpeechCaptions(props: {
                     from cache
                   </span>
                 )}
-                <span className="text-[#737373] font-normal">
+                <span className="text-ink-subtle font-normal">
                   {clip.hasAudio === false
                     ? 'No sound: no captions'
                     : !t
@@ -1370,13 +1370,13 @@ function SpeechCaptions(props: {
               <ul className="mt-2 space-y-1">
                 {t.cues.map((cue, ci) => (
                   <li key={ci} className="flex items-center gap-2">
-                    <span className="text-[#737373] tabular-nums shrink-0 w-[92px]">
+                    <span className="text-ink-subtle tabular-nums shrink-0 w-[92px]">
                       {formatTime(cue.start)}–{formatTime(cue.end)}
                     </span>
                     <input
                       value={cue.text}
                       onChange={(e) => onEditCue(clip.key, ci, e.target.value)}
-                      className="flex-1 min-w-0 border border-[#E5E5E5] rounded-[6px] px-2 py-1 text-[13px] focus:outline-none focus:border-[#0A0A0A]"
+                      className="flex-1 min-w-0 border border-app-border rounded-[6px] px-2 py-1 text-[13px] focus:outline-none focus:border-[#0A0A0A]"
                     />
                   </li>
                 ))}
@@ -1385,7 +1385,7 @@ function SpeechCaptions(props: {
           </div>
         );
       })}
-      {clips.length === 0 && <p className="text-[12px] text-[#737373]">Upload clips first.</p>}
+      {clips.length === 0 && <p className="text-[12px] text-ink-subtle">Upload clips first.</p>}
     </div>
   );
 }
@@ -1402,14 +1402,14 @@ function FileRow(props: {
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="min-w-0">
-        <span className="text-[13px] font-medium text-[#0A0A0A] block">{label}</span>
+        <span className="text-[13px] font-medium text-ink block">{label}</span>
         {asset ? (
-          <span className="flex items-center gap-2 text-[12px] text-[#525252] mt-1">
+          <span className="flex items-center gap-2 text-[12px] text-ink-muted mt-1">
             {icon}
             <span className="truncate">{asset.filename}</span>
-            <span className="text-[#737373]">{formatSize(asset.sizeBytes)}</span>
+            <span className="text-ink-subtle">{formatSize(asset.sizeBytes)}</span>
             <button type="button" aria-label="Remove" onClick={onRemove}>
-              <Trash2 className="w-3.5 h-3.5 text-[#737373] hover:text-[#B91C1C]" />
+              <Trash2 className="w-3.5 h-3.5 text-ink-subtle hover:text-[#B91C1C]" />
             </button>
           </span>
         ) : null}
@@ -1432,8 +1432,8 @@ function RenderCard({ render }: { render: LabRender }) {
       <CardContent className="p-4 space-y-3 flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold text-[#0A0A0A] truncate">{render.input.facts.projectName}</p>
-            <p className="text-[12px] text-[#525252]">{render.recipe.variant.label}</p>
+            <p className="text-[13px] font-semibold text-ink truncate">{render.input.facts.projectName}</p>
+            <p className="text-[12px] text-ink-muted">{render.recipe.variant.label}</p>
           </div>
           <div className="flex flex-col items-end gap-1 shrink-0">
             <StatusBadge status={badge.status} label={badge.label} />
@@ -1441,10 +1441,10 @@ function RenderCard({ render }: { render: LabRender }) {
               <span
                 className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
                   hasFailed
-                    ? 'bg-red-50 text-red-700 border-red-300'
+                    ? 'bg-feedback-danger-soft text-feedback-danger border-app-border'
                     : warnCount > 0
-                      ? 'bg-amber-50 text-amber-700 border-amber-300'
-                      : 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                      ? 'bg-feedback-warning-soft text-feedback-warning border-app-border'
+                      : 'bg-feedback-success-soft text-feedback-success border-app-border'
                 }`}
               >
                 {hasFailed ? 'Needs review' : warnCount > 0 ? `Check: ${warnCount} ${warnCount === 1 ? 'warning' : 'warnings'}` : 'Quality OK'}
@@ -1467,7 +1467,7 @@ function RenderCard({ render }: { render: LabRender }) {
             className="w-full aspect-[9/16] bg-black rounded-[8px] object-contain"
           />
         ) : (
-          <div className="w-full aspect-[9/16] bg-[#F5F5F5] rounded-[8px] flex items-center justify-center text-[12px] text-[#737373] text-center p-4">
+          <div className="w-full aspect-[9/16] bg-[#F5F5F5] rounded-[8px] flex items-center justify-center text-[12px] text-ink-subtle text-center p-4">
             {render.status === 'FAILED'
               ? render.error || 'Render failed'
               : render.steps.length
@@ -1476,13 +1476,13 @@ function RenderCard({ render }: { render: LabRender }) {
           </div>
         )}
 
-        <div className="flex items-center justify-between text-[12px] text-[#525252]">
+        <div className="flex items-center justify-between text-[12px] text-ink-muted">
           <span>
             {render.durationSeconds ? `${render.durationSeconds}s video` : ''}
             {render.renderMs ? ` · made in ${(render.renderMs / 1000).toFixed(1)}s` : ''}
           </span>
           {render.status === 'DONE' && render.outputUrl && (
-            <a href={downloadUrl(render.outputUrl)} className="flex items-center gap-1 font-medium text-[#0A0A0A] hover:underline">
+            <a href={downloadUrl(render.outputUrl)} className="flex items-center gap-1 font-medium text-ink hover:underline">
               <Download className="w-3.5 h-3.5" /> Download
             </a>
           )}
@@ -1492,8 +1492,8 @@ function RenderCard({ render }: { render: LabRender }) {
         <BrollTimeline render={render} />
 
         {render.qualityCheck && (
-          <details className="text-[12px] border border-[#E5E5E5] rounded-[6px] p-2 bg-[#FAFAFA]">
-            <summary className="cursor-pointer font-medium text-[#0A0A0A] flex items-center justify-between">
+          <details className="text-[12px] border border-app-border rounded-[6px] p-2 bg-app-bg">
+            <summary className="cursor-pointer font-medium text-ink flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <span
                   className={`w-2 h-2 rounded-full ${
@@ -1502,27 +1502,27 @@ function RenderCard({ render }: { render: LabRender }) {
                 />
                 <span>Quality checks ({render.qualityCheck.checks.length})</span>
               </span>
-              <span className="text-[11px] text-[#737373]">
+              <span className="text-[11px] text-ink-subtle">
                 {hasFailed ? 'Needs review' : warnCount > 0 ? `${warnCount} warning${warnCount === 1 ? '' : 's'}` : 'All passed'}
               </span>
             </summary>
             <div className="mt-2 space-y-1.5">
               {render.qualityCheck.reviewReason && (
-                <div className="p-1.5 rounded bg-red-50 text-red-700 border border-red-200 text-[11px] font-medium">
+                <div className="p-1.5 rounded bg-feedback-danger-soft text-feedback-danger border border-app-border text-[11px] font-medium">
                   {render.qualityCheck.reviewReason}
                 </div>
               )}
               {render.qualityCheck.checks.map((chk, i) => (
-                <div key={i} className="flex items-start justify-between gap-2 text-[11px] bg-white p-1.5 rounded border border-[#E5E5E5]">
+                <div key={i} className="flex items-start justify-between gap-2 text-[11px] bg-white p-1.5 rounded border border-app-border">
                   <div className="flex items-center gap-1.5 min-w-0 shrink-0">
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
                         chk.status === 'fail' ? 'bg-red-500' : chk.status === 'warn' ? 'bg-amber-500' : 'bg-emerald-500'
                       }`}
                     />
-                    <span className="font-medium text-[#0A0A0A]">{chk.name}</span>
+                    <span className="font-medium text-ink">{chk.name}</span>
                   </div>
-                  <span className="text-[#525252] text-right break-words">{chk.detail}</span>
+                  <span className="text-ink-muted text-right break-words">{chk.detail}</span>
                 </div>
               ))}
             </div>
@@ -1530,32 +1530,32 @@ function RenderCard({ render }: { render: LabRender }) {
         )}
 
         <details className="text-[12px]">
-          <summary className="cursor-pointer font-medium text-[#0A0A0A]">How this video was made</summary>
+          <summary className="cursor-pointer font-medium text-ink">How this video was made</summary>
           <div className="mt-2 space-y-3">
             <BrollTimeline render={render} />
 
             <ol className="space-y-1.5">
               {render.steps.map((s, i) => (
-                <li key={i} className="border border-[#E5E5E5] rounded-[6px] p-2">
+                <li key={i} className="border border-app-border rounded-[6px] p-2">
                   <div className="flex justify-between gap-2">
                     <span>
                       {i + 1}. {s.name}
                     </span>
-                    <span className="text-[#737373] shrink-0">{(s.ms / 1000).toFixed(1)}s</span>
+                    <span className="text-ink-subtle shrink-0">{(s.ms / 1000).toFixed(1)}s</span>
                   </div>
                   {s.command && (
                     <details className="mt-1">
-                      <summary className="cursor-pointer text-[#737373]">ffmpeg command</summary>
-                      <pre className="mt-1 whitespace-pre-wrap break-all text-[10px] bg-[#FAFAFA] p-2 rounded">{s.command}</pre>
+                      <summary className="cursor-pointer text-ink-subtle">ffmpeg command</summary>
+                      <pre className="mt-1 whitespace-pre-wrap break-all text-[10px] bg-app-bg p-2 rounded">{s.command}</pre>
                     </details>
                   )}
                 </li>
               ))}
             </ol>
-            {totalStepMs > 0 && <p className="mt-2 text-[#737373]">Total processing: {(totalStepMs / 1000).toFixed(1)}s</p>}
+            {totalStepMs > 0 && <p className="mt-2 text-ink-subtle">Total processing: {(totalStepMs / 1000).toFixed(1)}s</p>}
             <details className="mt-2">
-              <summary className="cursor-pointer text-[#737373]">Edit recipe (JSON)</summary>
-              <pre className="mt-1 whitespace-pre-wrap break-all text-[10px] bg-[#FAFAFA] p-2 rounded">
+              <summary className="cursor-pointer text-ink-subtle">Edit recipe (JSON)</summary>
+              <pre className="mt-1 whitespace-pre-wrap break-all text-[10px] bg-app-bg p-2 rounded">
                 {JSON.stringify(render.recipe, null, 2)}
               </pre>
             </details>
@@ -1577,15 +1577,15 @@ function BrollTimeline({ render }: { render: LabRender }) {
 
   if (!overlays.length && !hook && !zooms.length) {
     return (
-      <div className="border border-[#E5E5E5] rounded-[8px] p-2.5 bg-[#FAFAFA] text-[12px] space-y-1">
+      <div className="border border-app-border rounded-[8px] p-2.5 bg-app-bg text-[12px] space-y-1">
         <div className="flex items-center justify-between">
-          <span className="font-medium text-[#525252] flex items-center gap-1.5">
-            <Film className="w-3.5 h-3.5 text-[#737373]" />
+          <span className="font-medium text-ink-muted flex items-center gap-1.5">
+            <Film className="w-3.5 h-3.5 text-ink-subtle" />
             Timeline Preview
           </span>
-          <span className="text-[11px] text-[#737373]">Continuous Presenter</span>
+          <span className="text-[11px] text-ink-subtle">Continuous Presenter</span>
         </div>
-        <p className="text-[#737373] text-[11px]">
+        <p className="text-ink-subtle text-[11px]">
           Presenter continuous A-roll narration (no B-roll overlays or creator effects).
         </p>
       </div>
@@ -1613,13 +1613,13 @@ function BrollTimeline({ render }: { render: LabRender }) {
   }
 
   return (
-    <div className="border border-[#E5E5E5] rounded-[8px] p-2.5 bg-[#FAFAFA] text-[12px] space-y-2">
+    <div className="border border-app-border rounded-[8px] p-2.5 bg-app-bg text-[12px] space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-medium text-[#0A0A0A] flex items-center gap-1.5">
-          <Film className="w-3.5 h-3.5 text-[#525252]" />
+        <span className="font-medium text-ink flex items-center gap-1.5">
+          <Film className="w-3.5 h-3.5 text-ink-muted" />
           <span>Timeline Preview ({overlays.length} overlay{overlays.length === 1 ? '' : 's'}{hook ? ' · text hook' : ''}{zooms.length ? ` · ${zooms.length} zoom(s)` : ''})</span>
         </span>
-        <span className="text-[11px] text-[#737373]">{duration.toFixed(1)}s total</span>
+        <span className="text-[11px] text-ink-subtle">{duration.toFixed(1)}s total</span>
       </div>
 
       {/* Horizontal timeline bar */}
@@ -1702,14 +1702,14 @@ function BrollTimeline({ render }: { render: LabRender }) {
       {(hook || zooms.length > 0) && (
         <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px]">
           {hook && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-amber-50 text-amber-900 border border-amber-200">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-feedback-warning-soft text-feedback-warning border border-app-border">
               <span className="font-semibold">Text hook:</span> "{hook.text}" ({hook.startSeconds}s–{hook.endSeconds}s)
             </span>
           )}
           {zooms.map((z, zi) => (
             <span
               key={zi}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-emerald-50 text-emerald-900 border border-emerald-200"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-feedback-success-soft text-feedback-success border border-app-border"
             >
               <span className="font-semibold">Zoom {zi + 1}:</span> {z.from.toFixed(2)}x → {z.to.toFixed(2)}x ({z.start.toFixed(1)}s–{z.end.toFixed(1)}s)
             </span>
@@ -1729,28 +1729,28 @@ function BrollTimeline({ render }: { render: LabRender }) {
           return (
             <div
               key={oi}
-              className="bg-white border border-[#E5E5E5] rounded-[6px] p-2 flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 text-[11px]"
+              className="bg-white border border-app-border rounded-[6px] p-2 flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 text-[11px]"
             >
               <div className="min-w-0 space-y-0.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-semibold text-[#0A0A0A]">{ov.label || 'B-roll'}</span>
-                  <span className="text-[#737373] tabular-nums">
+                  <span className="font-semibold text-ink">{ov.label || 'B-roll'}</span>
+                  <span className="text-ink-subtle tabular-nums">
                     {ov.start.toFixed(1)}s – {ov.end.toFixed(1)}s ({(ov.end - ov.start).toFixed(1)}s)
                   </span>
                   <span className="text-[#A3A3A3]">·</span>
-                  <span className="text-[#525252] truncate" title={ov.source?.key}>
+                  <span className="text-ink-muted truncate" title={ov.source?.key}>
                     src: {srcName}
                   </span>
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-medium bg-gray-100 text-gray-700 border border-gray-200">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-medium bg-app-surface-muted text-ink border border-app-border">
                     {originLabel}
                   </span>
                   {ov.isIllustrative && (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-red-100 text-red-700 border border-red-200">
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-feedback-danger-soft text-feedback-danger border border-app-border">
                       Artist's impression
                     </span>
                   )}
                 </div>
-                {ov.reason && <p className="text-[#525252]">{ov.reason}</p>}
+                {ov.reason && <p className="text-ink-muted">{ov.reason}</p>}
               </div>
 
               <div className="shrink-0 flex items-center gap-1.5 self-start sm:self-center">
@@ -1759,7 +1759,7 @@ function BrollTimeline({ render }: { render: LabRender }) {
                     <Sparkles className="w-2.5 h-2.5" /> AI Director
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-feedback-warning-soft text-feedback-warning border border-app-border">
                     Keyword Rules
                   </span>
                 )}

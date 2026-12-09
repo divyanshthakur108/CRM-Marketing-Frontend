@@ -98,7 +98,8 @@ export function WaysToUse({ onLearnMore }: WaysToUseProps) {
             {/* Right Visual Card */}
             <div className="lg:col-span-6">
               <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-md space-y-4">
-                <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Sample data · illustrative only</p>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
                   <div className="flex items-center gap-2">
                     <Building className="w-5 h-5 text-neutral-800" />
                     <span className="font-bold text-sm text-[#0A0A0A]">The Grand Mirage • Phase II Launch</span>
@@ -181,7 +182,8 @@ export function WaysToUse({ onLearnMore }: WaysToUseProps) {
             {/* Right Visual Card */}
             <div className="lg:col-span-6">
               <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-md space-y-4">
-                <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">Sample data · illustrative only</p>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
                   <div className="flex items-center gap-2">
                     <Users className="w-5 h-5 text-neutral-800" />
                     <span className="font-bold text-sm text-[#0A0A0A]">Top Performer Broker Leaderboard</span>

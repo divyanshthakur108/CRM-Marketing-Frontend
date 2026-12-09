@@ -499,6 +499,10 @@ export const realCrmTheme = createTheme({
       },
     },
 
+    // Motion: popovers/menus open with a short scale+fade (transform/opacity only)
+    MuiMenu: { defaultProps: { transitionDuration: 160 } },
+    MuiPopover: { defaultProps: { transitionDuration: 160 } },
+
     // 15. MuiTooltip: #1F2937 background, 8px radius
     MuiTooltip: {
       styleOverrides: {

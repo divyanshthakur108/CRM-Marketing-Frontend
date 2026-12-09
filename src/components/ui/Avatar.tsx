@@ -79,7 +79,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
           )}
         >
           {showImage ? (
-            <img
+            <img loading="lazy" decoding="async"
               src={src}
               alt={alt || name || 'Avatar'}
               className="w-full h-full object-cover"

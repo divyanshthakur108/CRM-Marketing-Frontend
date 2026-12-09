@@ -1382,7 +1382,7 @@ export function ProjectEditorPage() {
         {/* ================= TAB 1: 4-SECTION PROJECT SPECIFICATIONS FORM ================= */}
         <TabsContent value="details" className="pt-4">
           {/* MOBILE STEPPER (Visible only on small screens) */}
-          <div className="md:hidden mb-6 bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm">
+          <div data-tour="project-sections" className="md:hidden mb-6 bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm">
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
               {FORM_SECTIONS.map((sec) => {
                 const isActive = currentSection === sec.id;
@@ -1441,7 +1441,7 @@ export function ProjectEditorPage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             {/* DESKTOP STICKY LEFT STEP LIST */}
             <div className="hidden md:block md:col-span-4 lg:col-span-3 sticky top-24 space-y-4">
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-4 shadow-sm">
+              <div data-tour="project-sections" className="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-4 shadow-sm">
                 {/* Header & Progress Summary */}
                 <div className="space-y-2 border-b border-slate-100 pb-3">
                   <span className="text-[11px] font-semibold tracking-wider uppercase text-slate-400">

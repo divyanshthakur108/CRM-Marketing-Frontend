@@ -18,6 +18,7 @@ import {
   Target,
   Info,
 } from 'lucide-react';
+import { clickable } from '../lib/a11y';
 
 const MONTH_OPTIONS = [
   'October 2026',
@@ -310,7 +311,7 @@ export function BudgetPage() {
                 </div>
               ) : (
                 <div
-                  onClick={() => setIsEditingCap(true)}
+                  {...clickable(() => setIsEditingCap(true))}
                   className="text-[26px] font-bold tracking-tight text-[#1F2937] tabular-nums leading-none mt-1.5 cursor-pointer hover:text-[#10B981] transition-colors flex items-center gap-1.5"
                   title="Click to edit budget cap"
                 >

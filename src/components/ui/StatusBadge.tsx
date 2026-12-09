@@ -32,6 +32,7 @@ export interface StatusVisualConfig {
   variant: BadgeVariant;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function getStatusConfig(rawStatus?: string | null): StatusVisualConfig {
   const normalized = (rawStatus || '').toLowerCase().trim();
 

@@ -25,7 +25,7 @@ type SignupFormData = z.infer<typeof signupSchema>;
 
 export function SignupPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { signup } = useAuthStore();
+  const signup = useAuthStore((s) => s.signup);
   const navigate = useNavigate();
   const { toast } = useToast();
 

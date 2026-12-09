@@ -26,21 +26,21 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-pill transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer';
+      'inline-flex items-center justify-center font-medium rounded-pill transition-[transform,opacity] duration-150 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none cursor-pointer';
 
     const variants = {
       primary:
-        'bg-[#171717] text-white hover:bg-zinc-700 active:bg-zinc-950 border border-[#171717]',
+        'bg-brand-primary text-brand-on-primary hover:bg-brand-primary-hover border border-brand-primary',
       secondary:
-        'bg-white text-zinc-900 border border-zinc-200 hover:bg-zinc-50 hover:border-zinc-300 active:bg-zinc-100 shadow-xs',
+        'bg-app-surface text-ink border border-app-border hover:bg-app-surface-muted hover:border-app-border-strong shadow-xs',
       outline:
-        'bg-transparent text-zinc-900 border border-zinc-200 hover:bg-zinc-50 hover:border-zinc-300 shadow-xs',
+        'bg-transparent text-ink border border-app-border hover:bg-app-surface-muted hover:border-app-border-strong shadow-xs',
       ghost:
-        'bg-transparent text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 active:bg-zinc-200/60',
+        'bg-transparent text-ink-muted hover:text-ink hover:bg-app-surface-muted',
       destructive:
-        'bg-red-600 text-white hover:bg-red-700 active:bg-red-800 border border-transparent shadow-xs',
+        'bg-feedback-danger text-brand-on-primary hover:opacity-90 border border-transparent shadow-xs',
       link:
-        'text-zinc-900 underline-offset-4 hover:underline p-0 h-auto font-normal',
+        'text-ink underline-offset-4 hover:underline p-0 h-auto font-normal',
     };
 
     const sizes = {

@@ -1627,7 +1627,7 @@ export function CaptionStudioPage() {
                 {/* Media Banner */}
                 {activeProject?.coverImageUrl ? (
                   <div className="h-44 w-full relative overflow-hidden bg-slate-900">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={activeProject.coverImageUrl}
                       alt={activeItem?.projectName}
                       className="w-full h-full object-cover"

@@ -1,3 +1,4 @@
+import { GuideButton } from '../tours/GuideButton';
 import { useState, useMemo } from 'react';
 import { Button } from '../components/ui/Button';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -152,23 +153,24 @@ export function PublishingLogPage() {
       {/* 1. Header & Breadcrumbs */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-[#64748B] mb-1 font-medium">
+          <div className="flex items-center gap-2 text-xs text-ink-muted mb-1 font-medium">
             <span>Dashboard</span>
             <span>/</span>
             <span>Marketing</span>
             <span>/</span>
-            <span className="text-[#10B981] font-semibold">Publishing Logs</span>
+            <span className="text-feedback-success font-semibold">Publishing Logs</span>
           </div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
+            <h1 className="text-2xl font-bold tracking-tight text-ink">
               Publishing Logs &amp; Dispatch Records
             </h1>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E8F7F1] text-[#10B981] border border-[#10B981]/20">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-feedback-success-soft text-feedback-success border border-feedback-success">
               <Radio className="w-3.5 h-3.5" />
               {totalLogs} Dispatched Records
             </span>
+            <GuideButton tourId="publishing-log" />
           </div>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-ink-muted mt-1">
             Real-time delivery log of organic social broadcasts, paid ad deployments, and Meta Marketing API events.
           </p>
         </div>
@@ -179,10 +181,10 @@ export function PublishingLogPage() {
             type="button"
             onClick={() => refetch()}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#EDF0F2] bg-white text-xs font-semibold text-[#1F2937] hover:bg-slate-50 shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-app-border bg-white text-xs font-semibold text-ink hover:bg-app-surface-muted shadow-xs transition-all active:scale-[0.98] cursor-pointer"
             title="Refresh publishing logs from server"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#10B981] ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-feedback-success ${isLoading ? 'animate-spin' : ''}`} />
             <span>Sync Records</span>
           </button>
         </div>
@@ -190,16 +192,16 @@ export function PublishingLogPage() {
 
       {/* 2. Attention Alert Banner for Failures */}
       {failedCount > 0 && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50/80 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="rounded-2xl border border-app-border bg-feedback-danger-soft/80 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-start sm:items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-xl bg-feedback-danger-soft text-feedback-danger flex items-center justify-center shrink-0">
               <AlertTriangle className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <p className="font-bold text-rose-900 text-sm">
+              <p className="font-bold text-feedback-danger text-sm">
                 {failedCount} Dispatch Failure{failedCount === 1 ? '' : 's'} Detected
               </p>
-              <p className="text-rose-800/90 text-xs mt-0.5">
+              <p className="text-feedback-danger/90 text-xs mt-0.5">
                 Meta Marketing API rejected one or more payloads. Expand the error diagnostics below to inspect error codes and safely retry.
               </p>
             </div>
@@ -207,7 +209,7 @@ export function PublishingLogPage() {
           <button
             type="button"
             onClick={() => setStatusFilter('FAILED')}
-            className="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white font-semibold hover:bg-rose-700 transition-colors shadow-2xs self-start sm:self-auto cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl bg-feedback-danger text-white font-semibold hover:opacity-90 transition-colors shadow-xs self-start sm:self-auto cursor-pointer"
           >
             Filter Failed Dispatches
           </button>
@@ -217,9 +219,9 @@ export function PublishingLogPage() {
       {/* 3. Top KPI Cards (Authentic API Data) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Total Dispatched */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
+            <p className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
               Total Dispatched
             </p>
             <div className="h-10 w-10 rounded-xl bg-[#EFF6FF] text-[#3B82F6] flex items-center justify-center shrink-0">
@@ -227,50 +229,50 @@ export function PublishingLogPage() {
             </div>
           </div>
           <div className="mt-2">
-            <div className="text-[28px] font-bold tracking-tight text-[#1F2937] tabular-nums leading-none">
+            <div className="text-[28px] font-bold tracking-tight text-ink tabular-nums leading-none">
               {totalLogs}
             </div>
-            <p className="text-xs text-[#64748B] mt-2 pt-2 border-t border-[#EDF0F2]">
+            <p className="text-xs text-ink-muted mt-2 pt-2 border-t border-app-border">
               Across Facebook &amp; Instagram feeds
             </p>
           </div>
         </div>
 
         {/* KPI 2: Successfully Published */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
+            <p className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
               Successfully Published
             </p>
-            <div className="h-10 w-10 rounded-xl bg-[#E8F7F1] text-[#10B981] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-feedback-success-soft text-feedback-success flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
           <div className="mt-2">
-            <div className="text-[28px] font-bold tracking-tight text-[#1F2937] tabular-nums leading-none">
+            <div className="text-[28px] font-bold tracking-tight text-ink tabular-nums leading-none">
               {publishedCount}
             </div>
-            <p className="text-xs text-[#64748B] mt-2 pt-2 border-t border-[#EDF0F2]">
+            <p className="text-xs text-ink-muted mt-2 pt-2 border-t border-app-border">
               Confirmed published on platform
             </p>
           </div>
         </div>
 
         {/* KPI 3: Dispatch Success Rate */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
+            <p className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
               Success Rate
             </p>
-            <div className="h-10 w-10 rounded-xl bg-[#F5F3FF] text-[#171717] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#F5F3FF] text-ink flex items-center justify-center shrink-0">
               <TrendingUp className="w-5 h-5 stroke-[2.2]" />
             </div>
           </div>
           <div className="mt-2">
-            <div className="text-[28px] font-bold tracking-tight text-[#1F2937] tabular-nums leading-none">
+            <div className="text-[28px] font-bold tracking-tight text-ink tabular-nums leading-none">
               {totalLogs > 0 ? `${successRate}%` : '—'}
             </div>
-            <p className="text-xs text-[#64748B] mt-2 pt-2 border-t border-[#EDF0F2]">
+            <p className="text-xs text-ink-muted mt-2 pt-2 border-t border-app-border">
               {totalLogs > 0
                 ? `${publishedCount} of ${totalLogs} deliverable${totalLogs === 1 ? '' : 's'} succeeded`
                 : 'No records dispatched yet'}
@@ -279,16 +281,16 @@ export function PublishingLogPage() {
         </div>
 
         {/* KPI 4: Failed / Action Required */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#64748B]">
+            <p className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
               Action Required
             </p>
             <div
               className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${
                 failedCount > 0
-                  ? 'bg-rose-100 text-rose-600'
-                  : 'bg-slate-100 text-slate-400'
+                  ? 'bg-feedback-danger-soft text-feedback-danger'
+                  : 'bg-app-surface-muted text-ink-subtle'
               }`}
             >
               <AlertTriangle className="w-5 h-5 stroke-[2.2]" />
@@ -297,12 +299,12 @@ export function PublishingLogPage() {
           <div className="mt-2">
             <div
               className={`text-[28px] font-bold tracking-tight tabular-nums leading-none ${
-                failedCount > 0 ? 'text-rose-600' : 'text-[#1F2937]'
+                failedCount > 0 ? 'text-feedback-danger' : 'text-ink'
               }`}
             >
               {failedCount}
             </div>
-            <p className="text-xs text-[#64748B] mt-2 pt-2 border-t border-[#EDF0F2]">
+            <p className="text-xs text-ink-muted mt-2 pt-2 border-t border-app-border">
               {failedCount === 0 ? 'All dispatches operational' : 'Review diagnostics below'}
             </p>
           </div>
@@ -310,22 +312,22 @@ export function PublishingLogPage() {
       </div>
 
       {/* 4. Filter Toolbar & Search Bar */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-white border border-app-border p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search caption, project, or Post ID..."
-            className="w-full pl-10 pr-9 py-2 rounded-xl text-xs border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#10B981] focus:border-transparent transition-all placeholder:text-slate-400"
+            className="w-full pl-10 pr-9 py-2 rounded-xl text-xs border border-app-border focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent transition-all placeholder:text-ink-subtle"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink-muted"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -335,14 +337,14 @@ export function PublishingLogPage() {
         {/* Segmented Controls (Platform + Status) */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Platform Segmented Switch */}
-          <div className="flex items-center p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 text-xs font-semibold">
+          <div className="flex items-center p-1 rounded-xl bg-app-surface-muted border border-app-border/80 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setPlatformFilter('ALL')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                 platformFilter === 'ALL'
-                  ? 'bg-white text-[#1F2937] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#1F2937]'
+                  ? 'bg-white text-ink shadow-xs'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               All Channels
@@ -353,7 +355,7 @@ export function PublishingLogPage() {
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                 platformFilter === 'FACEBOOK'
                   ? 'bg-white text-[#1877F2] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#1877F2]'
+                  : 'text-ink-muted hover:text-[#1877F2]'
               }`}
             >
               <Share2 className="w-3.5 h-3.5 text-[#1877F2]" />
@@ -365,7 +367,7 @@ export function PublishingLogPage() {
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                 platformFilter === 'INSTAGRAM'
                   ? 'bg-white text-[#E4405F] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#E4405F]'
+                  : 'text-ink-muted hover:text-[#E4405F]'
               }`}
             >
               <InstagramIcon className="w-3.5 h-3.5 text-[#E4405F]" />
@@ -374,14 +376,14 @@ export function PublishingLogPage() {
           </div>
 
           {/* Status Segmented Switch */}
-          <div className="flex items-center p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 text-xs font-semibold">
+          <div className="flex items-center p-1 rounded-xl bg-app-surface-muted border border-app-border/80 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setStatusFilter('ALL')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                 statusFilter === 'ALL'
-                  ? 'bg-white text-[#1F2937] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#1F2937]'
+                  ? 'bg-white text-ink shadow-xs'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               All Status
@@ -391,8 +393,8 @@ export function PublishingLogPage() {
               onClick={() => setStatusFilter('PUBLISHED')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                 statusFilter === 'PUBLISHED'
-                  ? 'bg-white text-[#10B981] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#10B981]'
+                  ? 'bg-white text-feedback-success shadow-xs'
+                  : 'text-ink-muted hover:text-feedback-success'
               }`}
             >
               Published
@@ -402,15 +404,15 @@ export function PublishingLogPage() {
               onClick={() => setStatusFilter('FAILED')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                 statusFilter === 'FAILED'
-                  ? 'bg-white text-rose-600 shadow-xs'
-                  : 'text-[#64748B] hover:text-rose-600'
+                  ? 'bg-white text-feedback-danger shadow-xs'
+                  : 'text-ink-muted hover:text-feedback-danger'
               }`}
             >
               Failed
             </button>
           </div>
 
-          <span className="text-xs text-[#64748B] pl-1 tabular-nums">
+          <span className="text-xs text-ink-muted pl-1 tabular-nums">
             Showing <strong>{filteredLogs.length}</strong> record{filteredLogs.length === 1 ? '' : 's'}
           </span>
         </div>
@@ -418,17 +420,17 @@ export function PublishingLogPage() {
 
       {/* Loading & Error States */}
       {isLoading && (
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-16 text-center flex flex-col items-center justify-center space-y-3 shadow-xs">
-          <div className="h-9 w-9 border-2 border-[#10B981] border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-semibold text-[#1F2937]">Loading Dispatch Logs...</p>
-          <p className="text-xs text-[#64748B]">Querying delivery history from Meta Graph API</p>
+        <div className="rounded-2xl bg-white border border-app-border p-16 text-center flex flex-col items-center justify-center space-y-3 shadow-xs">
+          <div className="h-9 w-9 border-2 border-feedback-success border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs font-semibold text-ink">Loading Dispatch Logs...</p>
+          <p className="text-xs text-ink-muted">Querying delivery history from Meta Graph API</p>
         </div>
       )}
 
       {isError && !isLoading && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-6 text-center text-rose-700 space-y-2 max-w-xl mx-auto shadow-xs">
+        <div className="rounded-2xl border border-app-border bg-feedback-danger-soft/60 p-6 text-center text-feedback-danger space-y-2 max-w-xl mx-auto shadow-xs">
           <p className="font-semibold text-sm">Failed to load dispatch records from server.</p>
-          <p className="text-xs text-rose-600">Please verify API connection or retry your session.</p>
+          <p className="text-xs text-feedback-danger">Please verify API connection or retry your session.</p>
           <Button
             variant="outline"
             size="sm"
@@ -443,11 +445,11 @@ export function PublishingLogPage() {
 
       {/* 5. DESKTOP DATA TABLE VIEW (Hidden on mobile <640px) */}
       {!isLoading && !isError && (
-        <div className="hidden sm:block rounded-2xl bg-white border border-[#EDF0F2] overflow-hidden shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+        <div className="hidden sm:block rounded-2xl bg-white border border-app-border overflow-hidden shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-[#EDF0F2] text-[11px] font-semibold text-[#64748B] uppercase tracking-wider sticky top-0 z-10">
+                <tr className="bg-app-surface-muted border-b border-app-border text-[11px] font-semibold text-ink-muted uppercase tracking-wider sticky top-0 z-10">
                   <th className="px-5 py-3.5">Deliverable &amp; Project</th>
                   <th className="px-4 py-3.5">Platform</th>
                   <th className="px-4 py-3.5">Meta Post ID &amp; Live Link</th>
@@ -456,12 +458,12 @@ export function PublishingLogPage() {
                   <th className="px-5 py-3.5 text-right">Controls</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EDF0F2]">
+              <tbody className="divide-y divide-app-border">
                 {filteredLogs.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-16 text-center">
                       <EmptyState
-                        icon={<Send className="w-10 h-10 text-slate-300 mx-auto" />}
+                        icon={<Send className="w-10 h-10 text-ink-subtle mx-auto" />}
                         title="No Delivery Records Found"
                         description={
                           searchQuery
@@ -478,30 +480,30 @@ export function PublishingLogPage() {
                     return (
                       <tr
                         key={item._id}
-                        className={`hover:bg-slate-50/80 transition-colors ${
-                          item.status === 'FAILED' ? 'bg-rose-50/30' : ''
+                        className={`hover:bg-app-surface-muted transition-colors ${
+                          item.status === 'FAILED' ? 'bg-feedback-danger-soft/30' : ''
                         }`}
                       >
                         {/* 1. Deliverable & Project */}
                         <td className="px-5 py-4 max-w-sm">
                           <div className="space-y-1">
-                            <span className="text-[11px] uppercase tracking-wider font-semibold text-[#64748B] flex items-center gap-1.5">
-                              <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                            <span className="text-[11px] uppercase tracking-wider font-semibold text-ink-muted flex items-center gap-1.5">
+                              <Building2 className="w-3.5 h-3.5 text-ink-subtle" />
                               <span className="truncate">{item.projectId?.name || 'Project Entity'}</span>
                             </span>
-                            <h4 className="font-semibold text-[#1F2937] text-xs line-clamp-2 leading-relaxed">
+                            <h4 className="font-semibold text-ink text-xs line-clamp-2 leading-relaxed">
                               {item.caption}
                             </h4>
 
                             {/* Expandable Error Diagnostic Toggle */}
                             {item.errorMessage && (
-                              <div className="mt-2 pt-1.5 border-t border-rose-100">
+                              <div className="mt-2 pt-1.5 border-t border-app-border">
                                 <button
                                   type="button"
                                   onClick={() => toggleErrorExpand(item._id)}
-                                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-700 hover:text-rose-900 focus:outline-none cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-feedback-danger hover:text-feedback-danger focus:outline-none cursor-pointer"
                                 >
-                                  <AlertTriangle className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                                  <AlertTriangle className="w-3.5 h-3.5 text-feedback-danger shrink-0" />
                                   <span>{isExpanded ? 'Hide error details' : 'View dispatch error'}</span>
                                   {isExpanded ? (
                                     <ChevronUp className="w-3 h-3" />
@@ -510,8 +512,8 @@ export function PublishingLogPage() {
                                   )}
                                 </button>
                                 {isExpanded && (
-                                  <div className="mt-1.5 p-3 rounded-xl bg-rose-50 text-rose-900 border border-rose-200/70 text-[11px] font-mono break-all leading-relaxed shadow-inner">
-                                    <div className="font-bold text-[10px] text-rose-600 uppercase mb-1 flex items-center gap-1">
+                                  <div className="mt-1.5 p-3 rounded-xl bg-feedback-danger-soft text-feedback-danger border border-app-border/70 text-[11px] font-mono break-all leading-relaxed shadow-inner">
+                                    <div className="font-bold text-[10px] text-feedback-danger uppercase mb-1 flex items-center gap-1">
                                       <AlertTriangle className="w-3 h-3" />
                                       Meta Marketing API Error Diagnostic:
                                     </div>
@@ -562,18 +564,18 @@ export function PublishingLogPage() {
                               <button
                                 type="button"
                                 onClick={() => handleCopyId(item.metaPostId!)}
-                                className="group inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[#1F2937] font-mono text-[11px] border border-slate-200 transition-colors cursor-pointer"
+                                className="group inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-app-surface-muted hover:bg-slate-200 text-ink font-mono text-[11px] border border-app-border transition-colors cursor-pointer"
                                 title="Click to copy Meta Post ID"
                               >
                                 <span>{item.metaPostId}</span>
                                 {copiedId === item.metaPostId ? (
-                                  <Check className="w-3 h-3 text-[#10B981]" />
+                                  <Check className="w-3 h-3 text-feedback-success" />
                                 ) : (
-                                  <Copy className="w-3 h-3 text-slate-400 group-hover:text-slate-600" />
+                                  <Copy className="w-3 h-3 text-ink-subtle group-hover:text-ink-muted" />
                                 )}
                               </button>
                             ) : (
-                              <span className="text-slate-400 italic text-xs">Pending ID</span>
+                              <span className="text-ink-subtle italic text-xs">Pending ID</span>
                             )}
 
                             {item.postUrl && (
@@ -582,7 +584,7 @@ export function PublishingLogPage() {
                                   href={item.postUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#10B981] hover:underline transition-colors"
+                                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-feedback-success hover:underline transition-colors"
                                 >
                                   <span>View live post</span>
                                   <ExternalLink className="w-3 h-3" />
@@ -601,15 +603,15 @@ export function PublishingLogPage() {
                         <td className="px-4 py-4 whitespace-nowrap tabular-nums">
                           {item.publishedAt ? (
                             <div className="space-y-0.5">
-                              <span className="block font-semibold text-[#1F2937] text-xs">
+                              <span className="block font-semibold text-ink text-xs">
                                 {formatDisplayDate(item.publishedAt)}
                               </span>
-                              <span className="text-slate-400 text-[11px]">
+                              <span className="text-ink-subtle text-[11px]">
                                 {formatDisplayTime(item.publishedAt)}
                               </span>
                             </div>
                           ) : (
-                            <span className="text-slate-400">—</span>
+                            <span className="text-ink-subtle">—</span>
                           )}
                         </td>
 
@@ -622,13 +624,13 @@ export function PublishingLogPage() {
                               onClick={() => setRetryCandidate(item)}
                               isLoading={retryingId === item._id}
                               leftIcon={<RotateCw className="w-3.5 h-3.5" />}
-                              className="rounded-xl font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-xs cursor-pointer"
+                              className="rounded-xl font-semibold bg-feedback-danger hover:opacity-90 text-white shadow-xs cursor-pointer"
                               aria-label={`Retry dispatch for ${item.caption.slice(0, 30)}`}
                             >
                               Retry Dispatch
                             </Button>
                           ) : (
-                            <span className="text-[11px] text-slate-400 font-medium">
+                            <span className="text-[11px] text-ink-subtle font-medium">
                               Dispatched ({item.retryCount || 0} retries)
                             </span>
                           )}
@@ -646,9 +648,9 @@ export function PublishingLogPage() {
       {/* 6. MOBILE CARD LIST VIEW (Visible only on mobile <640px) */}
       <div className="block sm:hidden space-y-4">
         {!isLoading && !isError && filteredLogs.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-[#EDF0F2] p-8 text-center shadow-xs">
+          <div className="rounded-2xl bg-white border border-app-border p-8 text-center shadow-xs">
             <EmptyState
-              icon={<Send className="w-8 h-8 text-slate-300 mx-auto" />}
+              icon={<Send className="w-8 h-8 text-ink-subtle mx-auto" />}
               title="No Delivery Records Found"
               description="Approve a plan item with creative to trigger social publishing."
             />
@@ -662,18 +664,18 @@ export function PublishingLogPage() {
                 key={item._id}
                 className={`p-4 rounded-2xl border bg-white shadow-xs space-y-3.5 ${
                   item.status === 'FAILED'
-                    ? 'border-rose-200 bg-rose-50/20'
-                    : 'border-[#EDF0F2]'
+                    ? 'border-app-border bg-feedback-danger-soft/20'
+                    : 'border-app-border'
                 }`}
               >
                 {/* Header: Project & Status */}
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#64748B] flex items-center gap-1.5">
-                      <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="text-[11px] uppercase tracking-wider font-semibold text-ink-muted flex items-center gap-1.5">
+                      <Building2 className="w-3.5 h-3.5 text-ink-subtle" />
                       <span className="truncate">{item.projectId?.name || 'Project Entity'}</span>
                     </span>
-                    <h4 className="font-semibold text-[#1F2937] text-xs mt-1 line-clamp-2 leading-relaxed">
+                    <h4 className="font-semibold text-ink text-xs mt-1 line-clamp-2 leading-relaxed">
                       {item.caption}
                     </h4>
                   </div>
@@ -683,7 +685,7 @@ export function PublishingLogPage() {
                 </div>
 
                 {/* Platform & Timestamp Strip */}
-                <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+                <div className="flex items-center justify-between text-xs pt-2 border-t border-app-border">
                   <div>
                     {item.platform === 'FACEBOOK' ? (
                       <span className="inline-flex items-center gap-1 font-semibold text-[#1877F2]">
@@ -699,20 +701,20 @@ export function PublishingLogPage() {
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-slate-500 tabular-nums">
+                  <div className="text-[11px] text-ink-muted tabular-nums">
                     {item.publishedAt ? formatDisplayDate(item.publishedAt) : '—'}
                   </div>
                 </div>
 
                 {/* Error diagnostics */}
                 {item.errorMessage && (
-                  <div className="pt-2 border-t border-rose-100">
+                  <div className="pt-2 border-t border-app-border">
                     <button
                       type="button"
                       onClick={() => toggleErrorExpand(item._id)}
-                      className="flex items-center gap-1 text-[11px] font-semibold text-rose-700 hover:underline"
+                      className="flex items-center gap-1 text-[11px] font-semibold text-feedback-danger hover:underline"
                     >
-                      <AlertTriangle className="w-3.5 h-3.5 text-rose-500 shrink-0" />
+                      <AlertTriangle className="w-3.5 h-3.5 text-feedback-danger shrink-0" />
                       <span>{isExpanded ? 'Hide error details' : 'View dispatch error'}</span>
                       {isExpanded ? (
                         <ChevronUp className="w-3 h-3" />
@@ -721,7 +723,7 @@ export function PublishingLogPage() {
                       )}
                     </button>
                     {isExpanded && (
-                      <div className="mt-1.5 p-2.5 rounded-xl bg-rose-50 text-rose-900 border border-rose-200 text-[11px] font-mono break-all leading-relaxed">
+                      <div className="mt-1.5 p-2.5 rounded-xl bg-feedback-danger-soft text-feedback-danger border border-app-border text-[11px] font-mono break-all leading-relaxed">
                         {sanitizeErrorMessage(item.errorMessage)}
                       </div>
                     )}
@@ -729,19 +731,19 @@ export function PublishingLogPage() {
                 )}
 
                 {/* Footer: Post ID & Action Button */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-app-border flex items-center justify-between gap-2">
                   <div className="text-[11px] font-mono">
                     {item.metaPostId ? (
                       <button
                         type="button"
                         onClick={() => handleCopyId(item.metaPostId!)}
-                        className="inline-flex items-center gap-1 text-slate-700 hover:text-slate-900"
+                        className="inline-flex items-center gap-1 text-ink hover:text-ink"
                       >
                         <span>{item.metaPostId}</span>
-                        <Copy className="w-3 h-3 text-slate-400" />
+                        <Copy className="w-3 h-3 text-ink-subtle" />
                       </button>
                     ) : (
-                      <span className="text-slate-400 italic">Pending ID</span>
+                      <span className="text-ink-subtle italic">Pending ID</span>
                     )}
                   </div>
 
@@ -753,7 +755,7 @@ export function PublishingLogPage() {
                         onClick={() => setRetryCandidate(item)}
                         isLoading={retryingId === item._id}
                         leftIcon={<RotateCw className="w-3.5 h-3.5" />}
-                        className="rounded-xl font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-xs cursor-pointer"
+                        className="rounded-xl font-semibold bg-feedback-danger hover:opacity-90 text-white shadow-xs cursor-pointer"
                       >
                         Retry
                       </Button>
@@ -762,13 +764,13 @@ export function PublishingLogPage() {
                         href={item.postUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#10B981] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-feedback-success hover:underline"
                       >
                         <span>View live</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     ) : (
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-ink-subtle">
                         {item.retryCount || 0} retries
                       </span>
                     )}
@@ -787,20 +789,20 @@ export function PublishingLogPage() {
         onConfirm={handleConfirmRetry}
         title="Confirm Dispatch Re-Submission"
         description={
-          <div className="space-y-2 text-xs text-slate-600">
+          <div className="space-y-2 text-xs text-ink-muted">
             <p>
               Are you sure you want to resend this creative payload for{' '}
-              <strong className="text-slate-900 font-semibold">
+              <strong className="text-ink font-semibold">
                 &ldquo;{retryCandidate?.projectId?.name || 'Project Entity'}&rdquo;
               </strong>{' '}
               to the Meta Marketing API?
             </p>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 font-mono text-[11px] text-slate-800 break-words">
+            <div className="p-3 rounded-xl bg-app-surface-muted border border-app-border/80 font-mono text-[11px] text-ink break-words">
               <strong>Platform:</strong> {retryCandidate?.platform}
               <br />
               <strong>Caption:</strong> {retryCandidate?.caption.slice(0, 100)}...
             </div>
-            <p className="text-[11px] text-amber-700">
+            <p className="text-[11px] text-feedback-warning">
               This will initiate an external network dispatch to Meta.
             </p>
           </div>

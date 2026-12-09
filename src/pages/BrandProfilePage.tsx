@@ -36,7 +36,7 @@ const PALETTE_PRESETS = [
 
 export function BrandProfilePage() {
   const { toast } = useToast();
-  const { user } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
   const { data: brandProfile, isLoading, refetch, isFetching } = useBrandProfile();
   const updateMutation = useUpdateBrandProfile();
 
@@ -620,7 +620,7 @@ export function BrandProfilePage() {
                   <div className="flex items-center justify-between">
                     {/* Logo rendering with fallback */}
                     {logoUrl && !logoLoadError ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={logoUrl}
                         alt="Brand Logo"
                         className="h-9 max-w-[130px] object-contain"

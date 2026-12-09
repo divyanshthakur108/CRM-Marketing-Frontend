@@ -6,7 +6,9 @@ import { Input } from '../components/ui/Input';
 import { PageHeader } from '../components/ui/PageHeader';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { useToast } from '../components/ui/Toast';
+import { GuideButton } from '../tours/GuideButton';
 import { useAuthStore } from '../store/useAuthStore';
+import { useShallow } from 'zustand/react/shallow';
 import {
   Save,
   Download,
@@ -22,7 +24,7 @@ import {
 export function SettingsPage() {
   const { toast } = useToast();
   const navigate = useNavigate();
-  const { user, isAuthenticated, logout } = useAuthStore();
+  const { user, isAuthenticated, logout } = useAuthStore(useShallow((s) => ({ user: s.user, isAuthenticated: s.isAuthenticated, logout: s.logout })));
 
   const [orgName, setOrgName] = useState(user?.organizationName || '');
   const [contactEmail, setContactEmail] = useState(user?.email || '');
@@ -80,6 +82,7 @@ export function SettingsPage() {
         description="Manage authenticated account credentials, multi-tenant parameters, and integration listeners."
         actions={
           <div className="flex items-center space-x-2">
+            <GuideButton tourId="settings" />
             <Button
               type="button"
               variant="outline"
@@ -200,7 +203,7 @@ export function SettingsPage() {
                       type="text"
                       disabled
                       value={user?.organizationId || 'Not Registered'}
-                      className="w-full h-9 text-sm px-3 bg-zinc-50 border border-zinc-200 text-zinc-500 select-all rounded-control"
+                      className="w-full h-[38px] text-sm px-3 bg-app-surface-muted border border-app-border text-ink-muted select-all rounded-control"
                     />
                   </div>
 

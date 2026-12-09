@@ -32,6 +32,7 @@ import {
   Shield,
   Layers,
 } from 'lucide-react';
+import { clickable } from '../lib/a11y';
 
 interface TeamMemberItem {
   id: string;
@@ -130,7 +131,7 @@ const SESSION_INVITES_KEY = 'realcrm_session_invitations';
 
 export function TeamPage() {
   const { toast } = useToast();
-  const { user } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
 
   // Load session invitations from sessionStorage
   const [invitedMembers, setInvitedMembers] = useState<TeamMemberItem[]>(() => {
@@ -851,7 +852,7 @@ export function TeamPage() {
                 return (
                   <div
                     key={role}
-                    onClick={() => setInviteRole(role)}
+                    {...clickable(() => setInviteRole(role))}
                     className={`p-3 rounded-control border cursor-pointer transition-all ${
                       isSelected
                         ? 'border-brand-primary bg-brand-primary-soft/30 ring-1 ring-brand-primary'

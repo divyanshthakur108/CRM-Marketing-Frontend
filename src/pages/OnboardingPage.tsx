@@ -19,6 +19,7 @@ import {
 import axios from 'axios';
 import { api } from '../lib/api';
 import { useAuthStore } from '../store/useAuthStore';
+import { useShallow } from 'zustand/react/shallow';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { useToast } from '../components/ui/Toast';
@@ -85,7 +86,7 @@ interface OnboardingDraftData {
 }
 
 export function OnboardingPage() {
-  const { user, logout, updateUserOnboardingStatus } = useAuthStore();
+  const { user, logout, updateUserOnboardingStatus } = useAuthStore(useShallow((s) => ({ user: s.user, logout: s.logout, updateUserOnboardingStatus: s.updateUserOnboardingStatus })));
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -344,7 +345,7 @@ export function OnboardingPage() {
 
   if (isLoadingDraft) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAFAFA] text-[13px] text-[#525252]">
+      <div className="min-h-screen flex items-center justify-center bg-app-bg text-[13px] text-ink-muted">
         <div className="flex flex-col items-center space-y-3">
           <div className="w-6 h-6 border-2 border-[#0A0A0A] border-t-transparent rounded-full animate-spin" />
           <span>Restoring workspace onboarding state...</span>
@@ -354,18 +355,18 @@ export function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] flex flex-col text-[#0A0A0A] font-sans antialiased">
+    <div className="min-h-screen bg-app-bg flex flex-col text-ink font-sans antialiased">
       {/* Top Navigation Bar */}
-      <header className="bg-white border-b border-[#E5E5E5] py-3.5 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+      <header className="bg-white border-b border-app-border py-3.5 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center space-x-3">
           <div className="w-8 h-8 bg-[#0A0A0A] text-white rounded-[8px] flex items-center justify-center font-semibold text-[13px]">
             RC
           </div>
           <div>
-            <h1 className="text-[14px] font-semibold text-[#0A0A0A]">
+            <h1 className="text-[14px] font-semibold text-ink">
               {user?.organizationName || 'Agency workspace'}
             </h1>
-            <span className="text-[12px] text-[#737373]">
+            <span className="text-[12px] text-ink-subtle">
               Onboarding wizard &bull; Signed in as {user?.email}
             </span>
           </div>
@@ -376,7 +377,7 @@ export function OnboardingPage() {
             logout();
             navigate('/login');
           }}
-          className="text-[12px] text-[#525252] hover:text-[#0A0A0A] flex items-center space-x-1.5 transition-colors"
+          className="text-[12px] text-ink-muted hover:text-ink flex items-center space-x-1.5 transition-colors"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Sign out</span>
@@ -386,7 +387,7 @@ export function OnboardingPage() {
       {/* Main Container */}
       <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-8 flex flex-col justify-start">
         {/* Stepper Progress Bar */}
-        <div className="bg-white border border-[#E5E5E5] rounded-[10px] p-5 mb-6 shadow-card">
+        <div className="bg-white border border-app-border rounded-[10px] p-5 mb-6 shadow-card">
           <div className="grid grid-cols-5 gap-2 sm:gap-4 text-center">
             {stepsList.map((step) => {
               const Icon = step.icon;
@@ -398,10 +399,10 @@ export function OnboardingPage() {
                   key={step.number}
                   className={`flex flex-col items-center cursor-pointer transition-colors ${
                     isCurrent
-                      ? 'text-[#0A0A0A] font-semibold'
+                      ? 'text-ink font-semibold'
                       : isPast
-                      ? 'text-[#525252]'
-                      : 'text-[#737373]'
+                      ? 'text-ink-muted'
+                      : 'text-ink-subtle'
                   }`}
                   onClick={() => {
                     if (step.number < activeStep) {
@@ -414,11 +415,11 @@ export function OnboardingPage() {
                       isCurrent
                         ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
                         : isPast
-                        ? 'bg-[#F5F5F5] text-[#0A0A0A] border-[#E5E5E5]'
-                        : 'bg-white text-[#737373] border-[#E5E5E5]'
+                        ? 'bg-app-surface-muted text-ink border-app-border'
+                        : 'bg-white text-ink-subtle border-app-border'
                     }`}
                   >
-                    {isPast ? <CheckCircle2 className="w-4 h-4 text-[#15803D]" /> : <Icon className="w-4 h-4" />}
+                    {isPast ? <CheckCircle2 className="w-4 h-4 text-feedback-success" /> : <Icon className="w-4 h-4" />}
                   </div>
                   <span className="text-[12px] hidden sm:block">
                     {step.title}
@@ -432,7 +433,7 @@ export function OnboardingPage() {
           </div>
 
           {/* Progress Line */}
-          <div className="w-full bg-[#F5F5F5] h-1 mt-4 relative rounded-full overflow-hidden">
+          <div className="w-full bg-app-surface-muted h-1 mt-4 relative rounded-full overflow-hidden">
             <div
               className="bg-[#0A0A0A] h-1 transition-all duration-300 rounded-full"
               style={{ width: `${((activeStep - 1) / 4) * 100}%` }}
@@ -441,18 +442,18 @@ export function OnboardingPage() {
         </div>
 
         {/* Step Card Container */}
-        <div className="bg-white border border-[#E5E5E5] rounded-[10px] p-6 sm:p-8 shadow-card">
+        <div className="bg-white border border-app-border rounded-[10px] p-6 sm:p-8 shadow-card">
           {/* STEP 1: Company Details */}
           {activeStep === 1 && (
             <div className="space-y-6">
-              <div className="border-b border-[#E5E5E5] pb-3">
+              <div className="border-b border-app-border pb-3">
                 <div className="flex items-center space-x-2">
-                  <Building2 className="w-5 h-5 text-[#0A0A0A]" />
-                  <h2 className="text-[18px] font-semibold text-[#0A0A0A]">
+                  <Building2 className="w-5 h-5 text-ink" />
+                  <h2 className="text-[18px] font-semibold text-ink">
                     Step 1: Agency &amp; company details
                   </h2>
                 </div>
-                <p className="text-[14px] text-[#525252] mt-1">
+                <p className="text-[14px] text-ink-muted mt-1">
                   Enter your official business registration and primary contact details.
                 </p>
               </div>
@@ -542,7 +543,7 @@ export function OnboardingPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 flex justify-end border-t border-[#E5E5E5]">
+                <div className="pt-4 flex justify-end border-t border-app-border">
                   <Button
                     type="submit"
                     variant="primary"
@@ -560,14 +561,14 @@ export function OnboardingPage() {
           {/* STEP 2: Project & RERA */}
           {activeStep === 2 && (
             <div className="space-y-6">
-              <div className="border-b border-[#E5E5E5] pb-3">
+              <div className="border-b border-app-border pb-3">
                 <div className="flex items-center space-x-2">
-                  <Building className="w-5 h-5 text-[#0A0A0A]" />
-                  <h2 className="text-[18px] font-semibold text-[#0A0A0A]">
+                  <Building className="w-5 h-5 text-ink" />
+                  <h2 className="text-[18px] font-semibold text-ink">
                     Step 2: Category &amp; first project
                   </h2>
                 </div>
-                <p className="text-[14px] text-[#525252] mt-1">
+                <p className="text-[14px] text-ink-muted mt-1">
                   Specify your primary real estate portfolio category and your flagship project.
                 </p>
               </div>
@@ -575,12 +576,12 @@ export function OnboardingPage() {
               <form onSubmit={form2.handleSubmit(onStep2Submit)} className="space-y-4 text-left">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[12px] font-medium text-[#525252] mb-1">
+                    <label className="block text-[12px] font-medium text-ink-muted mb-1">
                       Developer category *
                     </label>
                     <select
                       {...form2.register('developerCategory')}
-                      className="w-full text-[14px] border border-[#E5E5E5] rounded-[8px] bg-white p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
+                      className="w-full text-[14px] border border-app-border rounded-[8px] bg-white p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
                     >
                       <option value="Luxury Residential">Luxury Residential</option>
                       <option value="Ultra-Luxury High-Rise">Ultra-Luxury High-Rise</option>
@@ -591,12 +592,12 @@ export function OnboardingPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#525252] mb-1">
+                    <label className="block text-[12px] font-medium text-ink-muted mb-1">
                       Project type *
                     </label>
                     <select
                       {...form2.register('projectType')}
-                      className="w-full text-[14px] border border-[#E5E5E5] rounded-[8px] bg-white p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
+                      className="w-full text-[14px] border border-app-border rounded-[8px] bg-white p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
                     >
                       <option value="High-Rise Luxury Apartments">High-Rise Luxury Apartments</option>
                       <option value="Penthouses & Sky Mansions">Penthouses &amp; Sky Mansions</option>
@@ -621,7 +622,7 @@ export function OnboardingPage() {
                       error={form2.formState.errors.reraRegistrationNumber?.message}
                       {...form2.register('reraRegistrationNumber')}
                     />
-                    <span className="text-[12px] text-[#737373] mt-1 block">
+                    <span className="text-[12px] text-ink-subtle mt-1 block">
                       Required for statutory advertising compliance.
                     </span>
                   </div>
@@ -645,7 +646,7 @@ export function OnboardingPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 flex items-center justify-between border-t border-[#E5E5E5]">
+                <div className="pt-4 flex items-center justify-between border-t border-app-border">
                   <Button
                     type="button"
                     variant="secondary"
@@ -672,14 +673,14 @@ export function OnboardingPage() {
           {/* STEP 3: Brand Guidelines */}
           {activeStep === 3 && (
             <div className="space-y-6">
-              <div className="border-b border-[#E5E5E5] pb-3">
+              <div className="border-b border-app-border pb-3">
                 <div className="flex items-center space-x-2">
-                  <Palette className="w-5 h-5 text-[#0A0A0A]" />
-                  <h2 className="text-[18px] font-semibold text-[#0A0A0A]">
+                  <Palette className="w-5 h-5 text-ink" />
+                  <h2 className="text-[18px] font-semibold text-ink">
                     Step 3: Brand guidelines &amp; visual identity
                   </h2>
                 </div>
-                <p className="text-[14px] text-[#525252] mt-1">
+                <p className="text-[14px] text-ink-muted mt-1">
                   Configure brand aesthetics used by AI generators and marketing templates.
                 </p>
               </div>
@@ -705,7 +706,7 @@ export function OnboardingPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#525252] mb-1">
+                    <label className="block text-[12px] font-medium text-ink-muted mb-1">
                       Primary brand color (hex) *
                     </label>
                     <div className="flex items-center space-x-2">
@@ -713,7 +714,7 @@ export function OnboardingPage() {
                         type="color"
                         value={form3.watch('primaryColor') || '#000000'}
                         onChange={(e) => form3.setValue('primaryColor', e.target.value)}
-                        className="w-10 h-10 border border-[#E5E5E5] rounded-[8px] cursor-pointer p-0.5 bg-white"
+                        className="w-10 h-10 border border-app-border rounded-[8px] cursor-pointer p-0.5 bg-white"
                       />
                       <Input
                         placeholder="#000000"
@@ -724,7 +725,7 @@ export function OnboardingPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#525252] mb-1">
+                    <label className="block text-[12px] font-medium text-ink-muted mb-1">
                       Secondary accent color (hex) *
                     </label>
                     <div className="flex items-center space-x-2">
@@ -732,7 +733,7 @@ export function OnboardingPage() {
                         type="color"
                         value={form3.watch('secondaryColor') || '#ffffff'}
                         onChange={(e) => form3.setValue('secondaryColor', e.target.value)}
-                        className="w-10 h-10 border border-[#E5E5E5] rounded-[8px] cursor-pointer p-0.5 bg-white"
+                        className="w-10 h-10 border border-app-border rounded-[8px] cursor-pointer p-0.5 bg-white"
                       />
                       <Input
                         placeholder="#ffffff"
@@ -752,19 +753,19 @@ export function OnboardingPage() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-[12px] font-medium text-[#525252] mb-1">
+                    <label className="block text-[12px] font-medium text-ink-muted mb-1">
                       Statutory compliance disclaimer (optional)
                     </label>
                     <textarea
                       rows={3}
-                      className="w-full text-[14px] border border-[#E5E5E5] rounded-[8px] p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
+                      className="w-full text-[14px] border border-app-border rounded-[8px] p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
                       placeholder="All layouts, plans and specifications are tentative and subject to change."
                       {...form3.register('disclaimerFormat')}
                     />
                   </div>
                 </div>
 
-                <div className="pt-4 flex items-center justify-between border-t border-[#E5E5E5]">
+                <div className="pt-4 flex items-center justify-between border-t border-app-border">
                   <Button
                     type="button"
                     variant="secondary"
@@ -791,14 +792,14 @@ export function OnboardingPage() {
           {/* STEP 4: Marketing Goals & Budget */}
           {activeStep === 4 && (
             <div className="space-y-6">
-              <div className="border-b border-[#E5E5E5] pb-3">
+              <div className="border-b border-app-border pb-3">
                 <div className="flex items-center space-x-2">
-                  <Target className="w-5 h-5 text-[#0A0A0A]" />
-                  <h2 className="text-[18px] font-semibold text-[#0A0A0A]">
+                  <Target className="w-5 h-5 text-ink" />
+                  <h2 className="text-[18px] font-semibold text-ink">
                     Step 4: Marketing goals &amp; monthly budget
                   </h2>
                 </div>
-                <p className="text-[14px] text-[#525252] mt-1">
+                <p className="text-[14px] text-ink-muted mt-1">
                   Define your lead generation focus, ideal buyer profile, and initial advertising allocation.
                 </p>
               </div>
@@ -806,12 +807,12 @@ export function OnboardingPage() {
               <form onSubmit={form4.handleSubmit(onStep4Submit)} className="space-y-4 text-left">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[12px] font-medium text-[#525252] mb-1">
+                    <label className="block text-[12px] font-medium text-ink-muted mb-1">
                       Primary marketing objective *
                     </label>
                     <select
                       {...form4.register('primaryGoal')}
-                      className="w-full text-[14px] border border-[#E5E5E5] rounded-[8px] bg-white p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
+                      className="w-full text-[14px] border border-app-border rounded-[8px] bg-white p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
                     >
                       <option value="High-Intent Buyer Leads">High-Intent Buyer Leads</option>
                       <option value="Private Site Visit Bookings">Private Site Visit Bookings</option>
@@ -820,12 +821,12 @@ export function OnboardingPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[12px] font-medium text-[#525252] mb-1">
+                    <label className="block text-[12px] font-medium text-ink-muted mb-1">
                       Target audience segment *
                     </label>
                     <select
                       {...form4.register('targetAudienceType')}
-                      className="w-full text-[14px] border border-[#E5E5E5] rounded-[8px] bg-white p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
+                      className="w-full text-[14px] border border-app-border rounded-[8px] bg-white p-2.5 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A] focus:ring-offset-2"
                     >
                       <option value="HNIs & Ultra-HNIs (Net worth ₹10Cr+)">HNIs &amp; Ultra-HNIs (Net worth ₹10Cr+)</option>
                       <option value="CXOs, Tech Founders & Corporate Leaders">CXOs, Tech Founders &amp; Corporate Leaders</option>
@@ -842,7 +843,7 @@ export function OnboardingPage() {
                       error={form4.formState.errors.monthlyBudget?.message}
                       {...form4.register('monthlyBudget')}
                     />
-                    <span className="text-[12px] text-[#737373] mt-1 block">
+                    <span className="text-[12px] text-ink-subtle mt-1 block">
                       Minimum ₹1,000 required for rule-based campaign allocation.
                     </span>
                   </div>
@@ -858,20 +859,20 @@ export function OnboardingPage() {
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-[12px] font-medium text-[#525252] mb-2">
+                    <label className="block text-[12px] font-medium text-ink-muted mb-2">
                       Preferred distribution channels
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {['Meta Instagram', 'Meta Facebook', 'WhatsApp Business', 'Google Ads'].map((ch) => (
                         <label
                           key={ch}
-                          className="flex items-center space-x-2 text-[13px] p-2.5 border border-[#E5E5E5] rounded-[8px] bg-white hover:bg-[#F5F5F5] cursor-pointer transition-colors"
+                          className="flex items-center space-x-2 text-[13px] p-2.5 border border-app-border rounded-[8px] bg-white hover:bg-app-surface-muted cursor-pointer transition-colors"
                         >
                           <input
                             type="checkbox"
                             value={ch}
                             defaultChecked
-                            className="rounded-[4px] border-[#E5E5E5] text-[#0A0A0A] focus:ring-[#0A0A0A]"
+                            className="rounded-[4px] border-app-border text-ink focus:ring-[#0A0A0A]"
                           />
                           <span>{ch}</span>
                         </label>
@@ -880,7 +881,7 @@ export function OnboardingPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 flex items-center justify-between border-t border-[#E5E5E5]">
+                <div className="pt-4 flex items-center justify-between border-t border-app-border">
                   <Button
                     type="button"
                     variant="secondary"
@@ -907,14 +908,14 @@ export function OnboardingPage() {
           {/* STEP 5: Final Review & Submission */}
           {activeStep === 5 && (
             <div className="space-y-6">
-              <div className="border-b border-[#E5E5E5] pb-3">
+              <div className="border-b border-app-border pb-3">
                 <div className="flex items-center space-x-2">
-                  <Sparkles className="w-5 h-5 text-[#0A0A0A]" />
-                  <h2 className="text-[18px] font-semibold text-[#0A0A0A]">
+                  <Sparkles className="w-5 h-5 text-ink" />
+                  <h2 className="text-[18px] font-semibold text-ink">
                     Final step: Review &amp; launch workspace
                   </h2>
                 </div>
-                <p className="text-[14px] text-[#525252] mt-1">
+                <p className="text-[14px] text-ink-muted mt-1">
                   Verify your onboarding parameters. Upon submission, your agency workspace will unlock with all features active.
                 </p>
               </div>
@@ -929,31 +930,31 @@ export function OnboardingPage() {
               {/* Review Cards Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
                 {/* 1. Company Profile Review */}
-                <div className="border border-[#E5E5E5] rounded-[8px] p-4 bg-[#FAFAFA] relative">
+                <div className="border border-app-border rounded-[8px] p-4 bg-app-bg relative">
                   <button
                     onClick={() => setActiveStep(1)}
-                    className="absolute top-3.5 right-3.5 text-[#525252] hover:text-[#0A0A0A] flex items-center text-[12px] transition-colors"
+                    className="absolute top-3.5 right-3.5 text-ink-muted hover:text-ink flex items-center text-[12px] transition-colors"
                   >
                     <Edit2 className="w-3.5 h-3.5 mr-1" /> Edit
                   </button>
-                  <h3 className="text-[13px] font-semibold text-[#0A0A0A] mb-2 flex items-center">
+                  <h3 className="text-[13px] font-semibold text-ink mb-2 flex items-center">
                     <Building2 className="w-4 h-4 mr-1.5" /> 1. Company profile
                   </h3>
-                  <div className="space-y-1.5 text-[13px] text-[#525252]">
+                  <div className="space-y-1.5 text-[13px] text-ink-muted">
                     <div>
-                      <span className="text-[#737373]">Agency: </span>
-                      <strong className="text-[#0A0A0A]">{draftData.step1.companyName || form1.getValues('companyName') || 'N/A'}</strong>
+                      <span className="text-ink-subtle">Agency: </span>
+                      <strong className="text-ink">{draftData.step1.companyName || form1.getValues('companyName') || 'N/A'}</strong>
                     </div>
                     <div>
-                      <span className="text-[#737373]">Phone: </span>
+                      <span className="text-ink-subtle">Phone: </span>
                       {draftData.step1.contactPhone || form1.getValues('contactPhone') || 'N/A'}
                     </div>
                     <div>
-                      <span className="text-[#737373]">Address: </span>
+                      <span className="text-ink-subtle">Address: </span>
                       {draftData.step1.officeAddress || form1.getValues('officeAddress') || 'N/A'}
                     </div>
                     <div>
-                      <span className="text-[#737373]">Location: </span>
+                      <span className="text-ink-subtle">Location: </span>
                       {(draftData.step1.city || form1.getValues('city')) || 'N/A'},{' '}
                       {(draftData.step1.state || form1.getValues('state')) || 'N/A'}
                     </div>
@@ -961,58 +962,58 @@ export function OnboardingPage() {
                 </div>
 
                 {/* 2. Project Review */}
-                <div className="border border-[#E5E5E5] rounded-[8px] p-4 bg-[#FAFAFA] relative">
+                <div className="border border-app-border rounded-[8px] p-4 bg-app-bg relative">
                   <button
                     onClick={() => setActiveStep(2)}
-                    className="absolute top-3.5 right-3.5 text-[#525252] hover:text-[#0A0A0A] flex items-center text-[12px] transition-colors"
+                    className="absolute top-3.5 right-3.5 text-ink-muted hover:text-ink flex items-center text-[12px] transition-colors"
                   >
                     <Edit2 className="w-3.5 h-3.5 mr-1" /> Edit
                   </button>
-                  <h3 className="text-[13px] font-semibold text-[#0A0A0A] mb-2 flex items-center">
+                  <h3 className="text-[13px] font-semibold text-ink mb-2 flex items-center">
                     <Building className="w-4 h-4 mr-1.5" /> 2. Flagship project
                   </h3>
-                  <div className="space-y-1.5 text-[13px] text-[#525252]">
+                  <div className="space-y-1.5 text-[13px] text-ink-muted">
                     <div>
-                      <span className="text-[#737373]">Project: </span>
-                      <strong className="text-[#0A0A0A]">{draftData.step2.firstProjectName || form2.getValues('firstProjectName') || 'N/A'}</strong>
+                      <span className="text-ink-subtle">Project: </span>
+                      <strong className="text-ink">{draftData.step2.firstProjectName || form2.getValues('firstProjectName') || 'N/A'}</strong>
                     </div>
                     <div>
-                      <span className="text-[#737373]">Category: </span>
+                      <span className="text-ink-subtle">Category: </span>
                       {draftData.step2.developerCategory || form2.getValues('developerCategory') || 'N/A'}
                     </div>
                     <div>
-                      <span className="text-[#737373]">RERA ID: </span>
-                      <strong className="text-[#0A0A0A]">
+                      <span className="text-ink-subtle">RERA ID: </span>
+                      <strong className="text-ink">
                         {draftData.step2.reraRegistrationNumber || form2.getValues('reraRegistrationNumber') || 'N/A'}
                       </strong>
                     </div>
                     <div>
-                      <span className="text-[#737373]">City: </span>
+                      <span className="text-ink-subtle">City: </span>
                       {draftData.step2.city || form2.getValues('city') || 'N/A'}
                     </div>
                   </div>
                 </div>
 
                 {/* 3. Brand Identity Review */}
-                <div className="border border-[#E5E5E5] rounded-[8px] p-4 bg-[#FAFAFA] relative">
+                <div className="border border-app-border rounded-[8px] p-4 bg-app-bg relative">
                   <button
                     onClick={() => setActiveStep(3)}
-                    className="absolute top-3.5 right-3.5 text-[#525252] hover:text-[#0A0A0A] flex items-center text-[12px] transition-colors"
+                    className="absolute top-3.5 right-3.5 text-ink-muted hover:text-ink flex items-center text-[12px] transition-colors"
                   >
                     <Edit2 className="w-3.5 h-3.5 mr-1" /> Edit
                   </button>
-                  <h3 className="text-[13px] font-semibold text-[#0A0A0A] mb-2 flex items-center">
+                  <h3 className="text-[13px] font-semibold text-ink mb-2 flex items-center">
                     <Palette className="w-4 h-4 mr-1.5" /> 3. Brand identity
                   </h3>
-                  <div className="space-y-1.5 text-[13px] text-[#525252]">
+                  <div className="space-y-1.5 text-[13px] text-ink-muted">
                     <div>
-                      <span className="text-[#737373]">Brand name: </span>
-                      <strong className="text-[#0A0A0A]">{draftData.step3.brandName || form3.getValues('brandName') || 'N/A'}</strong>
+                      <span className="text-ink-subtle">Brand name: </span>
+                      <strong className="text-ink">{draftData.step3.brandName || form3.getValues('brandName') || 'N/A'}</strong>
                     </div>
                     <div className="flex items-center space-x-2 pt-1">
-                      <span className="text-[#737373]">Palette: </span>
+                      <span className="text-ink-subtle">Palette: </span>
                       <div
-                        className="w-4 h-4 rounded-[4px] border border-[#E5E5E5]"
+                        className="w-4 h-4 rounded-[4px] border border-app-border"
                         style={{ backgroundColor: draftData.step3.primaryColor || form3.getValues('primaryColor') || '#000000' }}
                         title="Primary Color"
                       />
@@ -1020,7 +1021,7 @@ export function OnboardingPage() {
                         {draftData.step3.primaryColor || form3.getValues('primaryColor') || '#000000'}
                       </span>
                       <div
-                        className="w-4 h-4 rounded-[4px] border border-[#E5E5E5] ml-2"
+                        className="w-4 h-4 rounded-[4px] border border-app-border ml-2"
                         style={{ backgroundColor: draftData.step3.secondaryColor || form3.getValues('secondaryColor') || '#ffffff' }}
                         title="Secondary Color"
                       />
@@ -1032,31 +1033,31 @@ export function OnboardingPage() {
                 </div>
 
                 {/* 4. Budget & Goals Review */}
-                <div className="border border-[#E5E5E5] rounded-[8px] p-4 bg-[#FAFAFA] relative">
+                <div className="border border-app-border rounded-[8px] p-4 bg-app-bg relative">
                   <button
                     onClick={() => setActiveStep(4)}
-                    className="absolute top-3.5 right-3.5 text-[#525252] hover:text-[#0A0A0A] flex items-center text-[12px] transition-colors"
+                    className="absolute top-3.5 right-3.5 text-ink-muted hover:text-ink flex items-center text-[12px] transition-colors"
                   >
                     <Edit2 className="w-3.5 h-3.5 mr-1" /> Edit
                   </button>
-                  <h3 className="text-[13px] font-semibold text-[#0A0A0A] mb-2 flex items-center">
+                  <h3 className="text-[13px] font-semibold text-ink mb-2 flex items-center">
                     <Target className="w-4 h-4 mr-1.5" /> 4. Budget &amp; goals
                   </h3>
-                  <div className="space-y-1.5 text-[13px] text-[#525252]">
+                  <div className="space-y-1.5 text-[13px] text-ink-muted">
                     <div>
-                      <span className="text-[#737373]">Monthly budget: </span>
-                      <strong className="text-[#0A0A0A] tabular-nums">
+                      <span className="text-ink-subtle">Monthly budget: </span>
+                      <strong className="text-ink tabular-nums">
                         {formatCurrency(Number(draftData.step4.monthlyBudget || form4.getValues('monthlyBudget') || 250000))}
                       </strong>
                     </div>
                     <div>
-                      <span className="text-[#737373]">Target CPL: </span>
+                      <span className="text-ink-subtle">Target CPL: </span>
                       <span className="tabular-nums">
                         {formatCurrency(Number(draftData.step4.targetCpl || form4.getValues('targetCpl') || 1500))}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#737373]">Audience: </span>
+                      <span className="text-ink-subtle">Audience: </span>
                       {draftData.step4.targetAudienceType || form4.getValues('targetAudienceType') || 'HNIs & Ultra-HNIs'}
                     </div>
                   </div>
@@ -1064,7 +1065,7 @@ export function OnboardingPage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 flex items-center justify-between border-t border-[#E5E5E5]">
+              <div className="pt-4 flex items-center justify-between border-t border-app-border">
                 <Button
                   type="button"
                   variant="secondary"

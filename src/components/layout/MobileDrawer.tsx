@@ -12,6 +12,8 @@ import Chip from '@mui/material/Chip';
 import { X, Settings, Users, Shield, Clapperboard, LogOut } from 'lucide-react';
 
 import { useAuthStore } from '../../store/useAuthStore';
+import { useShallow } from 'zustand/react/shallow';
+import { useTours } from '../../tours/tourContext';
 import { getVisibleNavGroups } from './navConfig';
 import { realCrmColors } from '../../theme';
 
@@ -31,9 +33,11 @@ export function MobileDrawer({
   onLogout,
 }: MobileDrawerProps) {
   const location = useLocation();
-  const { user, isAuthenticated } = useAuthStore();
+  const { user, isAuthenticated } = useAuthStore(useShallow((s) => ({ user: s.user, isAuthenticated: s.isAuthenticated })));
   const visibleGroups = getVisibleNavGroups(user);
   const isPlatformAdmin = Boolean(user?.isPlatformAdmin || user?.role === 'platform_admin');
+  // while a guide walks through this menu, its tooltip sits outside the drawer; the drawer must not pull focus back
+  const { activeTourId } = useTours();
 
   return (
     <Drawer
@@ -43,6 +47,7 @@ export function MobileDrawer({
       variant="temporary"
       ModalProps={{
         keepMounted: true, // Better mobile opening performance
+        disableEnforceFocus: Boolean(activeTourId),
       }}
       sx={{
         display: { xs: 'block', lg: 'none' },
@@ -137,7 +142,7 @@ export function MobileDrawer({
         }}
       >
         {visibleGroups.map((group) => (
-          <Box key={group.label} sx={{ mb: 2 }}>
+          <Box key={group.label} data-tour-group={group.label} sx={{ mb: 2 }}>
             <Typography
               variant="overline"
               component="h3"

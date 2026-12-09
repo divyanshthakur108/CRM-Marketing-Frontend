@@ -10,6 +10,7 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, type = 'text', label, error, helperText, id, ...props }, ref) => {
     const inputId = id || props.name;
+    const describedBy = error ? `${inputId}-error` : helperText ? `${inputId}-help` : undefined;
 
     return (
       <div className="w-full space-y-1.5 text-left">
@@ -25,6 +26,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           id={inputId}
           type={type}
           ref={ref}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
           className={cn(
             'flex h-[38px] w-full bg-app-surface px-3 py-2 text-body-default text-ink rounded-control border border-app-border-control placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary disabled:cursor-not-allowed disabled:bg-app-surface-muted disabled:opacity-60 transition-all duration-150 shadow-xs',
             error && 'border-feedback-danger focus:ring-feedback-danger bg-feedback-danger-soft/20',
@@ -33,7 +36,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {error && (
-          <p className="text-caption-text font-medium text-feedback-danger mt-1 flex items-center gap-1.5">
+          <p id={`${inputId}-error`} role="alert" className="text-caption-text font-medium text-feedback-danger mt-1 flex items-center gap-1.5">
             <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
@@ -43,7 +46,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           </p>
         )}
         {!error && helperText && (
-          <p className="text-caption-text text-ink-muted mt-1">{helperText}</p>
+          <p id={`${inputId}-help`} className="text-caption-text text-ink-muted mt-1">{helperText}</p>
         )}
       </div>
     );

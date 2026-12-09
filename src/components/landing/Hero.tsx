@@ -2,9 +2,10 @@ import { ArrowRight, Sparkles, CheckCircle2, Play, Users, MessageSquare, Video, 
 
 interface HeroProps {
   onGetDemo?: () => void;
+  onWatchTour?: () => void;
 }
 
-export function Hero({ onGetDemo }: HeroProps) {
+export function Hero({ onGetDemo, onWatchTour }: HeroProps) {
   return (
     <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-white">
       <div aria-hidden="true" className="absolute inset-0 bg-grid-soft opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)] pointer-events-none" />
@@ -26,7 +27,7 @@ export function Hero({ onGetDemo }: HeroProps) {
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.05em] text-[#171717] leading-[1.04]">
+          <h1 className="text-[2.5rem] sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] text-[#171717] leading-[1.08] text-balance">
             The all-in-one AI CRM built for{' '}
             <span className="text-gradient-brand">
               high-growth property teams.
@@ -50,10 +51,14 @@ export function Hero({ onGetDemo }: HeroProps) {
             </button>
             <a
               href="#intro"
+              onClick={(e) => {
+                e.preventDefault();
+                onWatchTour?.();
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-[15px] font-medium text-neutral-800 bg-white hover:bg-neutral-50 border border-neutral-200 transition-all"
             >
               <Play className="w-4 h-4 fill-neutral-800 text-neutral-800" />
-              Watch 2-min tour
+              Watch product tour
             </a>
           </div>
 
@@ -69,7 +74,7 @@ export function Hero({ onGetDemo }: HeroProps) {
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              Meta &amp; WhatsApp Cloud verified
+              Meta &amp; WhatsApp integrations
             </span>
           </div>
         </div>
@@ -87,11 +92,10 @@ export function Hero({ onGetDemo }: HeroProps) {
                 <div className="w-3 h-3 rounded-full bg-neutral-300" />
                 <div className="w-3 h-3 rounded-full bg-neutral-300" />
                 <div className="w-3 h-3 rounded-full bg-neutral-300" />
-                <span className="ml-3 text-[11px] font-medium text-neutral-500">app.realcrm.io/dashboard</span>
+                <span className="ml-3 hidden sm:inline text-[11px] font-medium text-neutral-500">Dashboard preview</span>
               </div>
-              <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                Live Sync Active
+              <div className="flex items-center gap-2 text-[11px] font-semibold text-neutral-700 bg-white px-2 py-0.5 rounded-full border border-neutral-300">
+                Sample data · illustrative only
               </div>
             </div>
 
@@ -100,48 +104,48 @@ export function Hero({ onGetDemo }: HeroProps) {
               {/* Stat Cards Strip */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
                 <div className="p-4 bg-white rounded-xl border border-neutral-200 hover-lift">
-                  <div className="flex items-center justify-between text-neutral-500 text-[12px] font-medium">
+                  <div className="flex items-center justify-between gap-2 text-neutral-500 text-[12px] font-medium">
                     <span>Active Leads</span>
-                    <Users className="w-4 h-4 text-neutral-400" />
+                    <Users className="w-4 h-4 text-neutral-400 shrink-0" />
                   </div>
                   <div className="text-xl sm:text-2xl font-bold text-[#0A0A0A] mt-1 tabular-nums">2,480</div>
-                  <span className="text-[11px] text-emerald-600 font-medium">+18% this month</span>
+                  <span className="text-[11px] text-emerald-600 font-medium">Across all channels</span>
                 </div>
 
                 <div className="p-4 bg-white rounded-xl border border-neutral-200 hover-lift">
-                  <div className="flex items-center justify-between text-neutral-500 text-[12px] font-medium">
+                  <div className="flex items-center justify-between gap-2 text-neutral-500 text-[12px] font-medium">
                     <span>Site Visits Booked</span>
-                    <TrendingUp className="w-4 h-4 text-neutral-400" />
+                    <TrendingUp className="w-4 h-4 text-neutral-400 shrink-0" />
                   </div>
                   <div className="text-xl sm:text-2xl font-bold text-[#0A0A0A] mt-1 tabular-nums">142</div>
-                  <span className="text-[11px] text-emerald-600 font-medium">94% response rate</span>
+                  <span className="text-[11px] text-emerald-600 font-medium">Booked via WhatsApp</span>
                 </div>
 
                 <div className="p-4 bg-white rounded-xl border border-neutral-200 hover-lift">
-                  <div className="flex items-center justify-between text-neutral-500 text-[12px] font-medium">
+                  <div className="flex items-center justify-between gap-2 text-neutral-500 text-[12px] font-medium">
                     <span>AI Reels Produced</span>
-                    <Video className="w-4 h-4 text-neutral-400" />
+                    <Video className="w-4 h-4 text-neutral-400 shrink-0" />
                   </div>
                   <div className="text-xl sm:text-2xl font-bold text-[#0A0A0A] mt-1 tabular-nums">38</div>
-                  <span className="text-[11px] text-emerald-600 font-medium">Auto-synced to Meta</span>
+                  <span className="text-[11px] text-emerald-600 font-medium">Ready to publish</span>
                 </div>
 
                 <div className="p-4 bg-white rounded-xl border border-neutral-200 hover-lift">
-                  <div className="flex items-center justify-between text-neutral-500 text-[12px] font-medium">
+                  <div className="flex items-center justify-between gap-2 text-neutral-500 text-[12px] font-medium">
                     <span>Pipeline Value</span>
-                    <Sparkles className="w-4 h-4 text-neutral-400" />
+                    <Sparkles className="w-4 h-4 text-neutral-400 shrink-0" />
                   </div>
                   <div className="text-xl sm:text-2xl font-bold text-[#0A0A0A] mt-1 tabular-nums">₹46.2 Cr</div>
-                  <span className="text-[11px] text-neutral-500 font-medium">16 luxury units in token</span>
+                  <span className="text-[11px] text-neutral-500 font-medium">Deals in negotiation</span>
                 </div>
               </div>
 
               {/* Mock Two-Column Core Feature UI */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 {/* Left: Video Lab & AI Reel Studio Preview */}
-                <div className="lg:col-span-7 bg-white rounded-2xl p-5 border border-neutral-200 shadow-2xs space-y-4">
-                  <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
-                    <div className="flex items-center gap-2.5">
+                <div className="lg:col-span-7 bg-white rounded-2xl p-5 border border-neutral-200 shadow-xs space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-8 h-8 rounded-lg bg-neutral-900 text-white flex items-center justify-center">
                         <Video className="w-4 h-4" />
                       </div>
@@ -150,24 +154,24 @@ export function Hero({ onGetDemo }: HeroProps) {
                         <p className="text-[11px] text-neutral-500">Automated A-roll speech captions, animated hook &amp; B-roll cuts</p>
                       </div>
                     </div>
-                    <span className="text-[11px] font-semibold bg-neutral-900 text-white px-2.5 py-1 rounded-full">
+                    <span className="text-[11px] font-semibold bg-neutral-900 text-white px-2.5 py-1 rounded-full whitespace-nowrap">
                       Ready to Render
                     </span>
                   </div>
 
                   {/* Mock Video Lab Timeline Bar */}
                   <div className="p-3 bg-neutral-900 rounded-xl text-white space-y-2">
-                    <div className="flex items-center justify-between text-[11px] text-neutral-400">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 text-[11px] text-neutral-400">
                       <span>Preview Reel: Luxury 4BHK Penthouse</span>
-                      <span className="text-emerald-400 font-mono">00:32 / 00:32 • 1080x1920</span>
+                      <span className="text-emerald-400 font-mono">00:32 • 1080x1920</span>
                     </div>
-                    <div className="h-6 bg-neutral-800 rounded-lg flex items-center p-1 gap-1">
-                      <div className="h-full w-1/4 bg-amber-500/80 rounded text-[9px] flex items-center justify-center font-bold text-black">HOOK</div>
-                      <div className="h-full w-1/3 bg-blue-500/80 rounded text-[9px] flex items-center justify-center font-bold">LIVING ROOM</div>
-                      <div className="h-full w-1/4 bg-emerald-500/80 rounded text-[9px] flex items-center justify-center font-bold">TERRACE</div>
-                      <div className="h-full flex-1 bg-purple-500/80 rounded text-[9px] flex items-center justify-center font-bold">CALL TO ACTION</div>
+                    <div className="h-7 bg-neutral-800 rounded-lg flex items-center p-1 gap-1 overflow-hidden">
+                      <div className="h-full w-1/4 bg-amber-500/80 rounded text-[9px] flex items-center justify-center font-bold text-black overflow-hidden">HOOK</div>
+                      <div className="h-full w-1/3 bg-blue-500/80 rounded text-[9px] flex items-center justify-center font-bold overflow-hidden whitespace-nowrap">LIVING<span className="hidden sm:inline">&nbsp;ROOM</span></div>
+                      <div className="h-full w-1/4 bg-emerald-500/80 rounded text-[9px] flex items-center justify-center font-bold overflow-hidden">TERRACE</div>
+                      <div className="h-full flex-1 min-w-0 bg-purple-500/80 rounded text-[9px] flex items-center justify-center font-bold overflow-hidden whitespace-nowrap">CTA</div>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-neutral-300">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-neutral-300">
                       <span>✓ VidStab Active</span>
                       <span>✓ Color Balanced</span>
                       <span>✓ EBU -14 LUFS Loudness</span>
@@ -176,7 +180,7 @@ export function Hero({ onGetDemo }: HeroProps) {
                 </div>
 
                 {/* Right: WhatsApp Lead Journey Preview */}
-                <div className="lg:col-span-5 bg-white rounded-2xl p-5 border border-neutral-200 shadow-2xs space-y-3">
+                <div className="lg:col-span-5 bg-white rounded-2xl p-5 border border-neutral-200 shadow-xs space-y-3">
                   <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">

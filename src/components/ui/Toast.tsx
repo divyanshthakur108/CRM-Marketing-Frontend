@@ -58,10 +58,10 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((t) => (
           <div
             key={t.id}
-            role="status"
-            aria-live="polite"
+            role={t.type === 'error' ? 'alert' : 'status'}
+            aria-live={t.type === 'error' ? 'assertive' : 'polite'}
             className={cn(
-              'pointer-events-auto flex items-start justify-between bg-app-surface border p-4 rounded-card shadow-modal transition-all animate-in slide-in-from-bottom-5 text-ink',
+              'pointer-events-auto flex items-start justify-between bg-app-surface border p-4 rounded-card shadow-modal transition-all rc-toast text-ink',
               borders[t.type || 'info']
             )}
           >

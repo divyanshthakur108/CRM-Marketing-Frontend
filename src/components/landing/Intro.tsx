@@ -1,9 +1,26 @@
-import { useState } from 'react';
-import { Play, Sparkles, Clapperboard, MessageSquare, CalendarCheck, Shield } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Play, Pause, Sparkles, Clapperboard, MessageSquare, CalendarCheck } from 'lucide-react';
 
 export function Intro() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
+
+  // Hero's "Watch product tour" button dispatches this event.
+  useEffect(() => {
+    const start = () => {
+      setActiveStep(0);
+      setIsPlaying(true);
+    };
+    window.addEventListener('landing:start-tour', start);
+    return () => window.removeEventListener('landing:start-tour', start);
+  }, []);
+
+  // Auto-advance through the four steps while the walkthrough is playing.
+  useEffect(() => {
+    if (!isPlaying) return;
+    const id = window.setInterval(() => setActiveStep((s) => (s + 1) % 4), 4000);
+    return () => window.clearInterval(id);
+  }, [isPlaying]);
 
   const steps = [
     {
@@ -37,7 +54,7 @@ export function Intro() {
             Autonomous Real Estate Pipeline
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0A0A0A] tracking-tight">
-            Stop losing 60% of property leads to slow follow-ups.
+            Stop losing property leads to slow follow-ups.
           </h2>
           <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal">
             Real estate buyers expect instant replies and video walkthroughs. RealCRM unifies AI content creation, automated WhatsApp qualification, and broker accountability in one seamless platform.
@@ -53,19 +70,18 @@ export function Intro() {
               <div className="w-3 h-3 rounded-full bg-yellow-500" />
               <div className="w-3 h-3 rounded-full bg-green-500" />
               <span className="text-[12px] font-mono text-neutral-400 ml-2">
-                RealCRM-Product-Walkthrough.mp4 (4K 60fps)
+                Product walkthrough
               </span>
             </div>
-            <div className="flex items-center gap-2 text-[12px] font-medium text-neutral-400">
-              <Shield className="w-3.5 h-3.5 text-emerald-400" />
-              SOC2 &amp; RERA Ready
+            <div className="hidden sm:flex items-center gap-2 text-[12px] font-medium text-neutral-400">
+              4 steps · about 2 min
             </div>
           </div>
 
           {/* Video Player Display Screen */}
-          <div className="relative aspect-video w-full bg-neutral-950 flex flex-col items-center justify-center p-6 text-center overflow-hidden group">
+          <div className="relative min-h-[320px] sm:aspect-video w-full bg-neutral-950 flex flex-col items-center justify-center p-6 pb-14 text-center overflow-hidden group">
             {/* Ambient Background Glow in Player */}
-            <div className="absolute inset-0 bg-radial from-neutral-800/40 via-transparent to-neutral-950 -z-10" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(64,64,64,0.4),transparent_70%)] pointer-events-none" />
 
             {!isPlaying ? (
               <div className="space-y-6 z-10 max-w-xl">
@@ -79,38 +95,37 @@ export function Intro() {
                 </button>
                 <div className="space-y-2">
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                    Watch RealCRM in action (2 min)
+                    Take the product tour
                   </h3>
                   <p className="text-sm text-neutral-400">
-                    See how a top developer generated 400+ qualified site visits and ₹18 Cr in bookings using RealCRM automated workflows.
+                    A step-by-step look at how an enquiry moves from capture to site visit. Illustrative walkthrough, not a recorded customer result.
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-neutral-800 flex items-center justify-center animate-pulse">
-                  <Play className="w-6 h-6 text-white" />
-                </div>
-                <p className="text-sm text-neutral-300">
-                  Interactive live demo player initialized.
-                </p>
+              <div className="w-full flex flex-col items-center justify-center space-y-4 z-10 max-w-xl" aria-live="polite">
+                <span className="text-[11px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-neutral-800 text-neutral-300">
+                  Step {activeStep + 1} of {steps.length}
+                </span>
+                <h3 className="text-xl sm:text-3xl font-bold tracking-tight text-white">{steps[activeStep].title}</h3>
+                <p className="text-sm sm:text-base text-neutral-300">{steps[activeStep].desc}</p>
                 <button
                   type="button"
                   onClick={() => setIsPlaying(false)}
-                  className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-neutral-200"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-neutral-200"
                 >
-                  Close Preview
+                  <Pause className="w-3.5 h-3.5" />
+                  Pause tour
                 </button>
               </div>
             )}
 
             {/* Bottom Scrubber Overlay */}
-            <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between text-[11px] text-neutral-400 font-mono">
-              <span>01:14 / 02:30</span>
-              <div className="flex-1 mx-4 h-1 bg-neutral-800 rounded-full overflow-hidden">
-                <div className="h-full w-1/2 bg-white rounded-full" />
+            <div className="absolute bottom-4 left-6 right-6 flex items-center gap-3 text-[11px] text-neutral-400 font-mono">
+              <span>{activeStep + 1}/{steps.length}</span>
+              <div className="flex-1 h-1 bg-neutral-800 rounded-full overflow-hidden">
+                <div className="h-full bg-white rounded-full transition-all duration-500" style={{ width: `${((activeStep + 1) / steps.length) * 100}%` }} />
               </div>
-              <span>1080p HD</span>
             </div>
           </div>
 
@@ -119,10 +134,12 @@ export function Intro() {
             {steps.map((s, idx) => {
               const Icon = s.icon;
               return (
-                <div
+                <button
+                  type="button"
                   key={s.title}
                   onClick={() => setActiveStep(idx)}
-                  className={`p-5 transition-colors cursor-pointer select-none text-left ${
+                  aria-pressed={activeStep === idx}
+                  className={`p-5 transition-colors cursor-pointer select-none text-left w-full ${
                     activeStep === idx ? 'bg-neutral-800/60' : 'hover:bg-neutral-900/50'
                   }`}
                 >
@@ -133,8 +150,8 @@ export function Intro() {
                     <Icon className="w-4 h-4 text-neutral-400" />
                   </div>
                   <h4 className="text-[13px] font-bold text-white mb-1">{s.title}</h4>
-                  <p className="text-[11px] text-neutral-400 leading-snug">{s.desc}</p>
-                </div>
+                  <p className="text-xs text-neutral-400 leading-snug">{s.desc}</p>
+                </button>
               );
             })}
           </div>

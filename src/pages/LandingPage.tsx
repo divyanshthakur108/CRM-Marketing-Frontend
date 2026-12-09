@@ -81,7 +81,13 @@ export function LandingPage() {
 
       <main>
         {/* 3. Hero */}
-        <Hero onGetDemo={handleOpenDemo} />
+        <Hero
+          onGetDemo={handleOpenDemo}
+          onWatchTour={() => {
+            document.querySelector('#intro')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            window.dispatchEvent(new CustomEvent('landing:start-tour'));
+          }}
+        />
 
         {/* 4. LogoMarquee */}
         <Reveal><LogoMarquee /></Reveal>

@@ -17,11 +17,11 @@ export function NeedsAttentionWidget({
 }: NeedsAttentionWidgetProps) {
   if (isLoading) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
-        <div className="h-6 w-44 bg-slate-100 rounded-md animate-pulse" />
+      <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
+        <div className="h-6 w-44 bg-app-surface-muted rounded-md animate-pulse" />
         <div className="space-y-3">
-          <div className="h-16 w-full bg-slate-50 rounded-xl animate-pulse" />
-          <div className="h-16 w-full bg-slate-50 rounded-xl animate-pulse" />
+          <div className="h-16 w-full bg-app-surface-muted rounded-xl animate-pulse" />
+          <div className="h-16 w-full bg-app-surface-muted rounded-xl animate-pulse" />
         </div>
       </div>
     );
@@ -29,17 +29,17 @@ export function NeedsAttentionWidget({
 
   if (isError) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
-        <div className="pb-4 border-b border-[#EDF0F2]">
+      <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="pb-4 border-b border-app-border">
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-[#1F2937]">Needs Immediate Attention</h2>
+            <h2 className="text-base font-bold text-ink">Needs Immediate Attention</h2>
           </div>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Operational bottlenecks requiring human action.
           </p>
         </div>
-        <div className="p-6 rounded-xl bg-slate-50 border border-[#EDF0F2] text-center my-4">
-          <p className="text-xs text-[#64748B]">
+        <div className="p-6 rounded-xl bg-app-surface-muted border border-app-border text-center my-4">
+          <p className="text-xs text-ink-muted">
             Approvals data restricted or currently unavailable for this role.
           </p>
         </div>
@@ -76,15 +76,15 @@ export function NeedsAttentionWidget({
   ];
 
   return (
-    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+    <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
+      <div className="flex items-center justify-between pb-4 border-b border-app-border">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-[#1F2937]">Needs Immediate Attention</h2>
+            <h2 className="text-base font-bold text-ink">Needs Immediate Attention</h2>
             <AlertTriangle className="w-4 h-4 text-amber-500" />
           </div>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Bottlenecks requiring direct action
           </p>
         </div>
@@ -117,7 +117,7 @@ export function NeedsAttentionWidget({
               return (
                 <div
                   key={item.id}
-                  className="p-3 rounded-xl border border-[#EDF0F2] hover:border-slate-300 hover:bg-slate-50/70 transition-all flex items-center justify-between gap-3 group"
+                  className="p-3 rounded-xl border border-app-border hover:border-slate-300 hover:bg-app-surface-muted transition-all flex items-center justify-between gap-3 group"
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <div
@@ -130,10 +130,10 @@ export function NeedsAttentionWidget({
                       <Icon className="w-4 h-4 stroke-[2.2]" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#1F2937] truncate">
+                      <p className="text-xs font-bold text-ink truncate">
                         {item.title}
                       </p>
-                      <p className="text-xs text-[#64748B] line-clamp-1 mt-0.5">
+                      <p className="text-xs text-ink-muted line-clamp-1 mt-0.5">
                         {item.description}
                       </p>
                     </div>
@@ -141,7 +141,7 @@ export function NeedsAttentionWidget({
 
                   <Link
                     to={item.route}
-                    className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#1F2937] bg-slate-100 hover:bg-[#10B981] hover:text-white transition-all shadow-2xs"
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-ink bg-app-surface-muted hover:bg-[#10B981] hover:text-white transition-all shadow-xs"
                   >
                     <span>{item.actionText}</span>
                     <ArrowRight className="w-3 h-3" />

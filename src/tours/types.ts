@@ -25,6 +25,8 @@ export interface TourStep {
   description: string;
   /** Short hint on what to do next. Shown under the text. */
   nextHint?: string;
+  /** Extra tip shown only on phones and tablets (below 1024 px). */
+  mobileHint?: string;
   side?: Side;
   align?: Align;
   /** Only users whose role may do this action see the step. */
@@ -34,7 +36,31 @@ export interface TourStep {
   desktopOnly?: boolean;
   /** Extra check for a step (for example a feature flag). */
   when?: (ctx: TourContext) => boolean;
+  /**
+   * Text worked out when the step is about to show, for facts that only the page knows
+   * (for example how many properties are loaded). Returning nothing keeps `description`.
+   */
+  describe?: () => string | undefined;
+  /**
+   * The step needs an existing project. Use route `FIRST_PROJECT_ROUTE` to open the first one (read-only).
+   * With no projects the step is left out and `noteIfSkipped` is shown on the next step instead.
+   */
+  needsProject?: boolean;
+  noteIfSkipped?: string;
+  /** Small label above the title instead of the tour name (for example "SALES · 2 of 3"). */
+  eyebrow?: string;
+  /** Small labelled chips under the text, written as "Name · short note". */
+  chips?: string[];
+  /** Runs before the step looks for its element (for example open the phone menu). */
+  prepare?: () => void | Promise<void>;
+  /** Runs once the element is found, before it is highlighted (for example scroll it into view). */
+  reveal?: (el: HTMLElement) => void | Promise<void>;
+  /** A second, optional button inside the step. Pressing it ends this tour and starts another one. */
+  secondaryAction?: { label: string; tourId: string };
 }
+
+/** Placeholder route: the details page of the first project in the catalog. */
+export const FIRST_PROJECT_ROUTE = '/projects/:first';
 
 export interface TourDefinition {
   id: string;
@@ -49,6 +75,10 @@ export interface TourDefinition {
   /** Page the tour starts on. */
   startRoute: string;
   steps: TourStep[];
+  /** Steps worked out when the tour starts (for example from the real menu). Replaces `steps` when set. */
+  buildSteps?: (ctx: TourContext) => TourStep[];
+  /** Runs when the tour ends for any reason (for example close the phone menu it opened). */
+  onClose?: () => void;
   /** Hide the tour from the menu for some users. */
   when?: (ctx: TourContext) => boolean;
 }

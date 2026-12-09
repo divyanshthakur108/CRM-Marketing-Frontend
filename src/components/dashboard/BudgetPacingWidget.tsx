@@ -18,25 +18,25 @@ export function BudgetPacingWidget({
 }: BudgetPacingWidgetProps) {
   if (isLoading) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
-        <div className="h-6 w-36 bg-slate-100 rounded-md animate-pulse" />
-        <div className="h-8 w-full bg-slate-50 rounded-xl animate-pulse" />
-        <div className="h-24 w-full bg-slate-50 rounded-xl animate-pulse" />
+      <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] space-y-4">
+        <div className="h-6 w-36 bg-app-surface-muted rounded-md animate-pulse" />
+        <div className="h-8 w-full bg-app-surface-muted rounded-xl animate-pulse" />
+        <div className="h-24 w-full bg-app-surface-muted rounded-xl animate-pulse" />
       </div>
     );
   }
 
   if (isError) {
     return (
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
-        <div className="pb-4 border-b border-[#EDF0F2]">
-          <h2 className="text-base font-bold text-[#1F2937]">Budget Pacing</h2>
-          <p className="text-xs text-[#64748B] mt-0.5">
+      <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+        <div className="pb-4 border-b border-app-border">
+          <h2 className="text-base font-bold text-ink">Budget Pacing</h2>
+          <p className="text-xs text-ink-muted mt-0.5">
             Budget telemetry restricted or unavailable.
           </p>
         </div>
-        <div className="p-6 rounded-xl bg-slate-50 border border-[#EDF0F2] text-center my-4">
-          <p className="text-xs text-[#64748B]">
+        <div className="p-6 rounded-xl bg-app-surface-muted border border-app-border text-center my-4">
+          <p className="text-xs text-ink-muted">
             Budget telemetry restricted or currently unavailable for this role.
           </p>
         </div>
@@ -51,7 +51,7 @@ export function BudgetPacingWidget({
   const getStatusBadge = () => {
     if (totalCap === 0) {
       return (
-        <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+        <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-app-surface-muted text-slate-700">
           Not Configured
         </span>
       );
@@ -78,21 +78,21 @@ export function BudgetPacingWidget({
   };
 
   return (
-    <div className="rounded-2xl bg-white border border-[#EDF0F2] p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+    <div className="rounded-2xl bg-white border border-app-border p-6 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#EDF0F2]">
+      <div className="flex items-center justify-between pb-4 border-b border-app-border">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-[#1F2937]">Monthly Budget Pacing</h2>
+            <h2 className="text-base font-bold text-ink">Monthly Budget Pacing</h2>
             <Wallet className="w-4 h-4 text-[#171717]" />
           </div>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Ad spend deployment against overall cap
           </p>
         </div>
         <Link
           to="/budget"
-          className="text-xs font-semibold text-[#10B981] hover:text-[#059669] inline-flex items-center gap-1 transition-colors"
+          className="text-xs font-semibold text-feedback-success hover:text-feedback-success inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"
         >
           <span>Budget Manager</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -103,16 +103,16 @@ export function BudgetPacingWidget({
       <div className="pt-4 space-y-4">
         {totalCap === 0 ? (
           <div className="text-center py-6">
-            <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#64748B] flex items-center justify-center mx-auto mb-2 border border-[#EDF0F2]">
+            <div className="w-10 h-10 rounded-xl bg-app-surface-muted text-ink-muted flex items-center justify-center mx-auto mb-2 border border-app-border">
               <Layers className="w-5 h-5" />
             </div>
-            <h4 className="text-sm font-semibold text-[#1F2937]">No Active Monthly Budget</h4>
-            <p className="text-xs text-[#64748B] mt-1 max-w-xs mx-auto">
+            <h4 className="text-sm font-semibold text-ink">No Active Monthly Budget</h4>
+            <p className="text-xs text-ink-muted mt-1 max-w-xs mx-auto">
               Configure your monthly paid advertising budget and project allocations.
             </p>
             <Link
               to="/budget"
-              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#171717] text-white hover:bg-zinc-700 shadow-xs transition-colors"
+              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-primary text-white hover:bg-zinc-700 shadow-xs transition-colors"
             >
               <span>Set Monthly Cap</span>
             </Link>
@@ -122,10 +122,10 @@ export function BudgetPacingWidget({
             <div>
               <div className="flex items-baseline justify-between">
                 <div>
-                  <span className="text-2xl font-bold tracking-tight text-[#1F2937] tabular-nums">
+                  <span className="text-2xl font-bold tracking-tight text-ink tabular-nums">
                     {formatCurrency(totalSpent)}
                   </span>
-                  <span className="text-xs text-[#64748B] ml-2">
+                  <span className="text-xs text-ink-muted ml-2">
                     of {formatCurrency(totalCap)} monthly cap
                   </span>
                 </div>
@@ -138,7 +138,7 @@ export function BudgetPacingWidget({
                 aria-valuenow={pacingPercentage}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-3"
+                className="w-full h-2.5 bg-app-surface-muted rounded-full overflow-hidden mt-3"
               >
                 <div
                   className="h-full bg-gradient-to-r from-[#10B981] to-[#059669] rounded-full transition-all duration-300"
@@ -146,15 +146,15 @@ export function BudgetPacingWidget({
                 />
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[#64748B] mt-2 tabular-nums">
-                <span className="font-medium text-[#1F2937]">{pacingPercentage}% Deployed</span>
+              <div className="flex items-center justify-between text-xs text-ink-muted mt-2 tabular-nums">
+                <span className="font-medium text-ink">{pacingPercentage}% Deployed</span>
                 <span>{formatCurrency(remainingBudget)} Available</span>
               </div>
             </div>
 
             {/* Project Allocations Breakdown */}
-            <div className="pt-3 border-t border-[#EDF0F2] space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+            <div className="pt-3 border-t border-app-border space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                 Project Allocations
               </p>
 
@@ -165,14 +165,14 @@ export function BudgetPacingWidget({
                     return (
                       <div key={alloc.projectId} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-[#1F2937] font-medium truncate max-w-[180px]">
+                          <span className="text-ink font-medium truncate max-w-[180px]">
                             {alloc.projectName}
                           </span>
-                          <span className="font-bold text-[#1F2937] tabular-nums">
+                          <span className="font-bold text-ink tabular-nums">
                             {formatCurrency(alloc.allocatedAmount)}
                           </span>
                         </div>
-                        <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div className="w-full h-1.5 bg-app-surface-muted rounded-full overflow-hidden">
                           <div
                             className="h-full bg-[#10B981]/70 rounded-full"
                             style={{ width: `${pct}%` }}
@@ -183,7 +183,7 @@ export function BudgetPacingWidget({
                   })}
                 </div>
               ) : (
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-ink-muted">
                   No project-specific allocations configured.
                 </p>
               )}

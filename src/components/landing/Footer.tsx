@@ -23,7 +23,7 @@ export function Footer() {
   const companyLinks = [
     { name: 'About RealCRM', href: '#intro' },
     { name: 'Customer Stories', href: '#customers' },
-    { name: 'Platform Security & SOC2', href: '#faq' },
+    { name: 'Security & Data Protection', href: '#faq' },
     { name: 'Partner Program', href: '#contact' },
     { name: 'Careers (We are hiring!)', href: '#contact' },
   ];
@@ -39,9 +39,9 @@ export function Footer() {
   return (
     <footer aria-label="Site Footer" className="bg-white border-t border-neutral-200/90 text-neutral-600 text-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12 pb-16 border-b border-neutral-200/80">
+        <div className="grid grid-cols-2 md:grid-cols-6 lg:grid-cols-[minmax(0,1fr)_repeat(4,max-content)] gap-8 lg:gap-10 pb-16 border-b border-neutral-200/80">
           {/* Brand Info Column */}
-          <div className="col-span-2 space-y-4">
+          <div className="col-span-2 lg:col-span-1 space-y-4">
             <Link to="/" className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-xl bg-[#0A0A0A] text-white flex items-center justify-center font-bold text-sm tracking-wider">
                 RC
@@ -52,17 +52,14 @@ export function Footer() {
               The autonomous AI sales engine built for high-growth real estate developers, agencies, and top-producing brokers.
             </p>
             <div className="pt-2 flex items-center gap-3 text-neutral-400">
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                ● Systems Operational
-              </span>
-              <span className="text-xs text-neutral-400">Meta Cloud Verified</span>
+
             </div>
           </div>
 
           {/* 4 Navigation Link Columns */}
           <div>
             <h4 className="font-bold text-xs uppercase tracking-wider text-[#0A0A0A] mb-4">Product</h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-sm lg:whitespace-nowrap">
               {productLinks.map((item) => (
                 <li key={item.name}>
                   <a href={item.href} className="text-neutral-600 hover:text-[#0A0A0A] transition-colors">
@@ -75,7 +72,7 @@ export function Footer() {
 
           <div>
             <h4 className="font-bold text-xs uppercase tracking-wider text-[#0A0A0A] mb-4">Solutions</h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-sm lg:whitespace-nowrap">
               {solutionLinks.map((item) => (
                 <li key={item.name}>
                   <a href={item.href} className="text-neutral-600 hover:text-[#0A0A0A] transition-colors">
@@ -88,7 +85,7 @@ export function Footer() {
 
           <div>
             <h4 className="font-bold text-xs uppercase tracking-wider text-[#0A0A0A] mb-4">Company</h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-sm lg:whitespace-nowrap">
               {companyLinks.map((item) => (
                 <li key={item.name}>
                   <a href={item.href} className="text-neutral-600 hover:text-[#0A0A0A] transition-colors">
@@ -101,7 +98,7 @@ export function Footer() {
 
           <div className="col-span-2 md:col-span-1">
             <h4 className="font-bold text-xs uppercase tracking-wider text-[#0A0A0A] mb-4">Resources</h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
+            <ul className="space-y-2.5 text-xs sm:text-sm lg:whitespace-nowrap">
               {resourceLinks.map((item) => (
                 <li key={item.name}>
                   <a href={item.href} className="text-neutral-600 hover:text-[#0A0A0A] transition-colors">

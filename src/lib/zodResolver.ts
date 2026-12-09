@@ -8,7 +8,7 @@ import type { z } from 'zod';
  * Addresses the breaking change where Zod v4 replaced `err.errors` with `err.issues`,
  * which causes @hookform/resolvers/zod to throw unhandled ZodErrors instead of mapping field validation errors.
  */
-export function zodResolver<T extends z.ZodType<FieldValues, any, any>>(
+export function zodResolver<T extends z.ZodType<FieldValues, FieldValues>>(
   schema: T
 ): Resolver<z.infer<T>> {
   return async (values, _context, options) => {

@@ -82,6 +82,7 @@ export function Stats() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A0A0A] tracking-tight">
             Performance targets built into RealCRM.
           </h2>
+          <p className="text-sm text-neutral-500">Design targets for the product, not measured customer results.</p>
         </div>
 
         {/* Dynamic Stats Grid based on landingStatsConfig */}
@@ -97,9 +98,9 @@ export function Stats() {
             return (
               <div
                 key={item.id}
-                className="p-8 rounded-3xl bg-neutral-50/70 border border-neutral-200/80 hover:border-neutral-300 transition-all text-center flex flex-col items-center justify-between shadow-2xs hover:shadow-md"
+                className="p-8 rounded-3xl bg-neutral-50/70 border border-neutral-200/80 hover:border-neutral-300 transition-all text-center flex flex-col items-center justify-between shadow-xs hover:shadow-md"
               >
-                <div className="w-12 h-12 rounded-2xl bg-white border border-neutral-200 flex items-center justify-center text-[#0A0A0A] mb-6 shadow-2xs">
+                <div className="w-12 h-12 rounded-2xl bg-white border border-neutral-200 flex items-center justify-center text-[#0A0A0A] mb-6 shadow-xs">
                   <Icon className="w-6 h-6" />
                 </div>
 

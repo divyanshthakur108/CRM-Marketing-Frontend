@@ -864,7 +864,7 @@ export function ProjectMediaSection({ projectId, units = [], readOnly = false }:
                       </span>
                     </div>
                   ) : (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={asset.thumbnailUrl || asset.fileUrl || asset.url}
                       alt={asset.fileName}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -1131,7 +1131,7 @@ export function ProjectMediaSection({ projectId, units = [], readOnly = false }:
                   </a>
                 </div>
               ) : (
-                <img
+                <img loading="lazy" decoding="async"
                   src={viewingAsset.fileUrl || viewingAsset.url}
                   alt={viewingAsset.fileName}
                   className="max-h-[70vh] max-w-full object-contain rounded-[6px]"

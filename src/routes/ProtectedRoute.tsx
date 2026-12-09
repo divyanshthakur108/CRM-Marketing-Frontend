@@ -1,9 +1,10 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
+import { useShallow } from 'zustand/react/shallow';
 
 export const ProtectedRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
-  const { isAuthenticated, isLoading, user } = useAuthStore();
+  const { isAuthenticated, isLoading, user } = useAuthStore(useShallow((s) => ({ isAuthenticated: s.isAuthenticated, isLoading: s.isLoading, user: s.user })));
   const location = useLocation();
 
   if (isLoading) {

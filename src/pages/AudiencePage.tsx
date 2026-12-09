@@ -32,6 +32,7 @@ import {
   RotateCcw,
   Compass,
 } from 'lucide-react';
+import { clickable } from '../lib/a11y';
 
 // Common real estate location suggestions for quick adding
 const SUGGESTED_LOCATIONS = [
@@ -595,7 +596,7 @@ export function AudiencePage() {
                   return (
                     <div
                       key={brief.id}
-                      onClick={() => setSelectedBriefId(brief.id!)}
+                      {...clickable(() => setSelectedBriefId(brief.id!))}
                       className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer relative ${
                         isSelected
                           ? 'border-emerald-500 bg-emerald-50/40 ring-1 ring-emerald-500 shadow-sm'

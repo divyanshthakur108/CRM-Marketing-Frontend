@@ -228,7 +228,7 @@ export const navGroups: NavGroupConfig[] = [
 /**
  * Filter groups based on user role permissions (e.g. platform admin visibility)
  */
-export function getVisibleNavGroups(user: AuthUser | null): NavGroupConfig[] {
+export function getVisibleNavGroups(user: Pick<AuthUser, 'role' | 'isPlatformAdmin'> | null): NavGroupConfig[] {
   const isPlatformAdmin = Boolean(user?.isPlatformAdmin || user?.role === 'platform_admin');
 
   return navGroups

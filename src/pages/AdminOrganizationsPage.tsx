@@ -243,27 +243,27 @@ export function AdminOrganizationsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card>
           <CardContent className="p-5 space-y-1">
-            <span className="text-[12px] font-medium text-[#737373] block">
+            <span className="text-[12px] font-medium text-ink-subtle block">
               Total client workspaces
             </span>
-            <span className="text-[24px] font-semibold text-[#0A0A0A] tabular-nums block">
+            <span className="text-[24px] font-semibold text-ink tabular-nums block">
               {totalCount}
             </span>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5 space-y-1">
-            <span className="text-[12px] font-medium text-[#737373] block">
+            <span className="text-[12px] font-medium text-ink-subtle block">
               Completed onboarding
             </span>
-            <span className="text-[24px] font-semibold text-[#15803D] tabular-nums block">
+            <span className="text-[24px] font-semibold text-feedback-success tabular-nums block">
               {organizations.filter((o) => o.onboarding?.status === 'completed').length}
             </span>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-5 space-y-1">
-            <span className="text-[12px] font-medium text-[#737373] block">
+            <span className="text-[12px] font-medium text-ink-subtle block">
               Pending / in progress
             </span>
             <span className="text-[24px] font-semibold text-[#B45309] tabular-nums block">
@@ -274,9 +274,9 @@ export function AdminOrganizationsPage() {
       </div>
 
       {/* Search & Filters Bar */}
-      <div className="border border-[#E5E5E5] bg-white rounded-[10px] p-3 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between shadow-card">
+      <div className="border border-app-border bg-white rounded-[10px] p-3 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between shadow-card">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#737373] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
@@ -285,19 +285,19 @@ export function AdminOrganizationsPage() {
               setPage(1);
             }}
             placeholder="Search by organization name or email..."
-            className="w-full pl-9 pr-3 py-2 text-[13px] border border-[#E5E5E5] rounded-[8px] bg-white placeholder:text-[#737373] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+            className="w-full pl-9 pr-3 py-2 text-[13px] border border-app-border rounded-[8px] bg-white placeholder:text-ink-subtle focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
           />
         </div>
 
         <div className="flex items-center space-x-2">
-          <Filter className="w-3.5 h-3.5 text-[#737373] hidden sm:inline" />
+          <Filter className="w-3.5 h-3.5 text-ink-subtle hidden sm:inline" />
           <select
             value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="text-[13px] border border-[#E5E5E5] rounded-[8px] bg-white py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+            className="text-[13px] border border-app-border rounded-[8px] bg-white py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
           >
             <option value="">All statuses</option>
             <option value="ACTIVE">Active</option>
@@ -310,7 +310,7 @@ export function AdminOrganizationsPage() {
               setOnboardingFilter(e.target.value);
               setPage(1);
             }}
-            className="text-[13px] border border-[#E5E5E5] rounded-[8px] bg-white py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
+            className="text-[13px] border border-app-border rounded-[8px] bg-white py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
           >
             <option value="">All onboarding</option>
             <option value="completed">Completed</option>
@@ -344,10 +344,10 @@ export function AdminOrganizationsPage() {
       )}
 
       {/* Directory Table */}
-      <div className="border border-[#E5E5E5] rounded-[10px] overflow-hidden bg-white shadow-card">
+      <div className="border border-app-border rounded-[10px] overflow-hidden bg-white shadow-card">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[14px]">
-            <thead className="bg-[#FAFAFA] text-[#737373] text-[12px] font-medium border-b border-[#E5E5E5]">
+            <thead className="bg-app-bg text-ink-subtle text-[12px] font-medium border-b border-app-border">
               <tr>
                 <th className="py-3.5 px-4">Organization</th>
                 <th className="py-3.5 px-4">Client contact</th>
@@ -361,32 +361,32 @@ export function AdminOrganizationsPage() {
                 Array.from({ length: 4 }).map((_, idx) => (
                   <tr key={idx} className="animate-pulse h-12">
                     <td className="py-4 px-4">
-                      <div className="h-4 bg-[#F5F5F5] rounded w-36 mb-1"></div>
-                      <div className="h-3 bg-[#F5F5F5] rounded w-24"></div>
+                      <div className="h-4 bg-app-surface-muted rounded w-36 mb-1"></div>
+                      <div className="h-3 bg-app-surface-muted rounded w-24"></div>
                     </td>
                     <td className="py-4 px-4">
-                      <div className="h-4 bg-[#F5F5F5] rounded w-32 mb-1"></div>
-                      <div className="h-3 bg-[#F5F5F5] rounded w-44"></div>
+                      <div className="h-4 bg-app-surface-muted rounded w-32 mb-1"></div>
+                      <div className="h-3 bg-app-surface-muted rounded w-44"></div>
                     </td>
                     <td className="py-4 px-4">
-                      <div className="h-5 bg-[#F5F5F5] rounded w-20"></div>
+                      <div className="h-5 bg-app-surface-muted rounded w-20"></div>
                     </td>
                     <td className="py-4 px-4">
-                      <div className="h-5 bg-[#F5F5F5] rounded w-16"></div>
+                      <div className="h-5 bg-app-surface-muted rounded w-16"></div>
                     </td>
                     <td className="py-4 px-4 text-right">
-                      <div className="h-6 bg-[#F5F5F5] rounded w-24 ml-auto"></div>
+                      <div className="h-6 bg-app-surface-muted rounded w-24 ml-auto"></div>
                     </td>
                   </tr>
                 ))
               ) : organizations.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-[#737373]">
-                    <Building2 className="w-8 h-8 mx-auto text-[#737373] mb-2" />
-                    <p className="font-semibold text-[15px] text-[#0A0A0A]">
+                  <td colSpan={5} className="py-12 text-center text-ink-subtle">
+                    <Building2 className="w-8 h-8 mx-auto text-ink-subtle mb-2" />
+                    <p className="font-semibold text-[15px] text-ink">
                       No organizations found
                     </p>
-                    <p className="text-[13px] text-[#525252] mt-1 max-w-sm mx-auto">
+                    <p className="text-[13px] text-ink-muted mt-1 max-w-sm mx-auto">
                       {searchQuery || statusFilter || onboardingFilter
                         ? 'No organizations match your current search and filter criteria.'
                         : 'Get started by creating your first agency organization using the button above.'}
@@ -401,11 +401,11 @@ export function AdminOrganizationsPage() {
                   const isClientActive = org.client?.status === 'active';
 
                   return (
-                    <tr key={org.id} className="hover:bg-[#F5F5F5] transition-colors h-14">
+                    <tr key={org.id} className="hover:bg-app-surface-muted transition-colors h-14">
                       {/* Org Info */}
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-[#0A0A0A]">{org.name}</div>
-                        <div className="text-[12px] text-[#737373]">
+                        <div className="font-semibold text-ink">{org.name}</div>
+                        <div className="text-[12px] text-ink-subtle">
                           <span className="font-mono">/{org.slug}</span> &bull;{' '}
                           {org.createdAt ? formatDisplayDate(org.createdAt) : 'Active'}
                         </div>
@@ -413,11 +413,11 @@ export function AdminOrganizationsPage() {
 
                       {/* Client Info */}
                       <td className="py-3 px-4">
-                        <div className="font-medium text-[#0A0A0A] flex items-center space-x-1.5">
-                          <User className="w-3.5 h-3.5 text-[#737373]" />
+                        <div className="font-medium text-ink flex items-center space-x-1.5">
+                          <User className="w-3.5 h-3.5 text-ink-subtle" />
                           <span>{org.client?.fullName || org.client?.name || 'Unassigned'}</span>
                         </div>
-                        <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#525252] mt-0.5">
+                        <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-ink-muted mt-0.5">
                           <span>{org.client?.email || 'N/A'}</span>
                           {isInvited && (
                             <StatusBadge status="PENDING" label="Invite pending" />
@@ -449,8 +449,8 @@ export function AdminOrganizationsPage() {
                         <div className="flex items-center justify-end space-x-2">
                           {/* Resend Invite Button */}
                           {isClientActive ? (
-                            <span className="text-[12px] text-[#15803D] flex items-center">
-                              <CheckCircle2 className="w-3.5 h-3.5 mr-1 text-[#15803D]" />
+                            <span className="text-[12px] text-feedback-success flex items-center">
+                              <CheckCircle2 className="w-3.5 h-3.5 mr-1 text-feedback-success" />
                               Activated
                             </span>
                           ) : (
@@ -481,7 +481,7 @@ export function AdminOrganizationsPage() {
                               </>
                             ) : (
                               <>
-                                <ShieldCheck className="w-3.5 h-3.5 mr-1 text-[#15803D]" />
+                                <ShieldCheck className="w-3.5 h-3.5 mr-1 text-feedback-success" />
                                 Enable
                               </>
                             )}
@@ -498,8 +498,8 @@ export function AdminOrganizationsPage() {
 
         {/* Pagination Footer */}
         {totalPages > 1 && (
-          <div className="p-3.5 border-t border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-between text-[13px]">
-            <span className="text-[#737373]">
+          <div className="p-3.5 border-t border-app-border bg-app-bg flex items-center justify-between text-[13px]">
+            <span className="text-ink-subtle">
               Page {page} of {totalPages} ({totalCount} total)
             </span>
             <div className="space-x-1">
@@ -529,12 +529,12 @@ export function AdminOrganizationsPage() {
         <ModalContent className="max-w-md">
           <ModalHeader>
             <div className="flex items-center space-x-2">
-              <Building2 className="w-5 h-5 text-[#0A0A0A]" />
-              <ModalTitle className="text-[18px] font-semibold text-[#0A0A0A]">
+              <Building2 className="w-5 h-5 text-ink" />
+              <ModalTitle className="text-[18px] font-semibold text-ink">
                 Register client organization
               </ModalTitle>
             </div>
-            <ModalDescription className="text-[13px] text-[#525252]">
+            <ModalDescription className="text-[13px] text-ink-muted">
               Create a new tenant workspace and generate a 48-hour client invitation link.
             </ModalDescription>
           </ModalHeader>
@@ -573,12 +573,12 @@ export function AdminOrganizationsPage() {
                 error={formErrors.clientEmail?.message}
                 {...register('clientEmail')}
               />
-              <span className="text-[12px] text-[#737373] mt-1 block">
+              <span className="text-[12px] text-ink-subtle mt-1 block">
                 An invitation with single-use activation token will be sent to this address.
               </span>
             </div>
 
-            <div className="pt-4 flex items-center justify-end space-x-2 border-t border-[#E5E5E5]">
+            <div className="pt-4 flex items-center justify-end space-x-2 border-t border-app-border">
               <Button
                 type="button"
                 variant="secondary"

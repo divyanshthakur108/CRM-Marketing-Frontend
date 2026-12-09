@@ -1,3 +1,4 @@
+import { GuideButton } from '../tours/GuideButton';
 import { useState, useMemo } from 'react';
 import { useAuthStore } from '../store/useAuthStore';
 import { useProjects } from '../hooks/useProjects';
@@ -27,7 +28,7 @@ import { formatCurrency } from '../lib/formatters';
 import { Users, CalendarCheck, Wallet, CheckSquare, RefreshCw } from 'lucide-react';
 
 export function DashboardPage() {
-  const { user } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
   const [selectedRange, setSelectedRange] = useState<'7D' | '30D' | '90D'>('30D');
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -145,22 +146,25 @@ export function DashboardPage() {
     <div className="space-y-6 pb-12">
       {/* Top Utility Bar: Refresh & Live Timestamp */}
       <div className="flex items-center justify-between">
-        <div className="text-xs text-[#64748B]">
+        <div className="text-xs text-ink-muted">
           <span>Dashboard Overview</span>
-          <span className="mx-2 text-slate-300">•</span>
+          <span className="mx-2 text-ink-subtle">•</span>
           <span>{new Intl.DateTimeFormat('en-IN', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }).format(new Date())}</span>
         </div>
 
-        <button
-          type="button"
-          onClick={handleRefreshAll}
-          disabled={isRefreshing}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#EDF0F2] bg-white text-xs font-semibold text-[#1F2937] hover:bg-slate-50 shadow-xs active:scale-[0.98] transition-all disabled:opacity-60 cursor-pointer"
-          title="Refresh real-time telemetry from all connected sources"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 text-[#10B981] ${isRefreshing ? 'animate-spin' : ''}`} />
-          <span>{isRefreshing ? 'Syncing...' : 'Refresh All'}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <GuideButton tourId="dashboard" />
+          <button
+            type="button"
+            onClick={handleRefreshAll}
+            disabled={isRefreshing}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-app-border bg-white text-xs font-semibold text-ink hover:bg-app-surface-muted shadow-xs active:scale-[0.98] transition-all disabled:opacity-60 cursor-pointer"
+            title="Refresh real-time telemetry from all connected sources"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 text-feedback-success ${isRefreshing ? 'animate-spin' : ''}`} />
+            <span>{isRefreshing ? 'Syncing...' : 'Refresh All'}</span>
+          </button>
+        </div>
       </div>
 
       {/* SECTION 1: Premium Welcome Banner */}
@@ -270,9 +274,9 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* SECTION 5: Today's Agenda (6 cols) + Budget Pacing (6 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-6">
+      {/* SECTION 5: Today's Agenda (8 cols) + Budget Pacing (4 cols), same split as the rows above and below */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-8">
           <AgendaWidget
             appointments={appointmentsData?.appointments}
             planItems={planItems}
@@ -280,7 +284,7 @@ export function DashboardPage() {
           />
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-4">
           <BudgetPacingWidget
             budgetData={budgetData}
             totalSpent={monthlySpent}

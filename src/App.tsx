@@ -10,6 +10,8 @@ import { ProtectedRoute } from './routes/ProtectedRoute';
 import { AdminRoute } from './routes/AdminRoute';
 import { OnboardingRoute } from './routes/OnboardingRoute';
 import { useAuthStore } from './store/useAuthStore';
+import { useShallow } from 'zustand/react/shallow';
+import { TourProvider } from './tours/TourProvider';
 
 // Lazy-loaded Page Modules
 const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
@@ -128,7 +130,7 @@ const queryClient = new QueryClient({
 });
 
 function RootRedirect() {
-  const { user, isAuthenticated, isLoading } = useAuthStore();
+  const { user, isAuthenticated, isLoading } = useAuthStore(useShallow((s) => ({ user: s.user, isAuthenticated: s.isAuthenticated, isLoading: s.isLoading })));
   if (isLoading) return <PageFallback />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   if (user?.isPlatformAdmin || user?.role === 'platform_admin') {
@@ -141,7 +143,7 @@ function RootRedirect() {
 }
 
 export default function App() {
-  const { checkAuth } = useAuthStore();
+  const checkAuth = useAuthStore((s) => s.checkAuth);
 
   useEffect(() => {
     // Transparently restores active session on application boot
@@ -153,6 +155,7 @@ export default function App() {
       <ThemeProvider theme={realCrmTheme}>
         <ToastProvider>
           <BrowserRouter>
+            <TourProvider>
             <Suspense fallback={<PageFallback />}>
               <Routes>
                 {/* Public SaaS Landing Page */}
@@ -243,6 +246,7 @@ export default function App() {
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
+            </TourProvider>
           </BrowserRouter>
         </ToastProvider>
       </ThemeProvider>

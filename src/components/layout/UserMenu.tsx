@@ -12,6 +12,7 @@ import ButtonBase from '@mui/material/ButtonBase';
 import { Settings, Users, Shield, Clapperboard, LogOut, ChevronDown } from 'lucide-react';
 
 import { useAuthStore } from '../../store/useAuthStore';
+import { useShallow } from 'zustand/react/shallow';
 import { realCrmColors } from '../../theme';
 
 export interface UserMenuProps {
@@ -20,7 +21,7 @@ export interface UserMenuProps {
 }
 
 export function UserMenu({ compact = false, onLogout }: UserMenuProps) {
-  const { user, isAuthenticated } = useAuthStore();
+  const { user, isAuthenticated } = useAuthStore(useShallow((s) => ({ user: s.user, isAuthenticated: s.isAuthenticated })));
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 

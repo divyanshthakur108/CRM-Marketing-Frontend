@@ -175,29 +175,29 @@ export function MetaConnectionsPage() {
       {/* 1. Header & Breadcrumbs */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-[#64748B] mb-1 font-medium">
+          <div className="flex items-center gap-2 text-xs text-ink-muted mb-1 font-medium">
             <span>Dashboard</span>
             <span>/</span>
             <span>Marketing</span>
             <span>/</span>
-            <span className="text-[#10B981] font-semibold">Meta Connections</span>
+            <span className="text-feedback-success font-semibold">Meta Connections</span>
           </div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
+            <h1 className="text-2xl font-bold tracking-tight text-ink">
               Meta Business Integrations
             </h1>
             <span
               className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
                 isConnected
-                  ? 'bg-[#E8F7F1] text-[#10B981] border-[#10B981]/20'
-                  : 'bg-amber-50 text-amber-700 border-amber-200'
+                  ? 'bg-feedback-success-soft text-feedback-success border-feedback-success'
+                  : 'bg-feedback-warning-soft text-feedback-warning border-app-border'
               }`}
             >
               <Radio className="w-3.5 h-3.5" />
               {isConnected ? `${connectedChannelsCount}/3 Channels Active` : 'Ready to Connect'}
             </span>
           </div>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-ink-muted mt-1">
             Connect your Facebook Page, Instagram Professional account, and Meta Ads Manager for automated marketing.
           </p>
         </div>
@@ -210,8 +210,8 @@ export function MetaConnectionsPage() {
             size="sm"
             onClick={handleTestWebhook}
             isLoading={isTestingWebhook}
-            leftIcon={<Zap className="w-3.5 h-3.5 text-amber-500" />}
-            className="rounded-xl font-semibold border-[#EDF0F2] hover:bg-slate-50 cursor-pointer shadow-xs"
+            leftIcon={<Zap className="w-3.5 h-3.5 text-feedback-warning" />}
+            className="rounded-xl font-semibold border-app-border hover:bg-app-surface-muted cursor-pointer shadow-xs"
             title="Test real-time lead webhook handshake with Meta Graph API"
           >
             Test Webhook
@@ -225,8 +225,8 @@ export function MetaConnectionsPage() {
               onClick={() => setShowDisconnectConfirm(true)}
               isLoading={isPending}
               disabled={!canManage}
-              leftIcon={<Unlink className="w-3.5 h-3.5 text-rose-600" />}
-              className="rounded-xl font-semibold border-rose-200 text-rose-700 hover:bg-rose-50 cursor-pointer shadow-xs"
+              leftIcon={<Unlink className="w-3.5 h-3.5 text-feedback-danger" />}
+              className="rounded-xl font-semibold border-app-border text-feedback-danger hover:bg-feedback-danger-soft cursor-pointer shadow-xs"
             >
               Disconnect Suite
             </Button>
@@ -238,7 +238,7 @@ export function MetaConnectionsPage() {
               isLoading={isPending}
               disabled={!canManage}
               leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-              className="rounded-full font-semibold bg-[#171717] hover:bg-zinc-700 text-white shadow-xs cursor-pointer"
+              className="rounded-full font-semibold bg-brand-primary hover:bg-brand-primary-hover text-white shadow-xs cursor-pointer"
             >
               Connect Meta Suite
             </Button>
@@ -248,7 +248,7 @@ export function MetaConnectionsPage() {
             type="button"
             onClick={() => refetch()}
             disabled={isLoading}
-            className="p-2 rounded-xl border border-[#EDF0F2] bg-white text-[#64748B] hover:text-[#1F2937] hover:bg-slate-50 shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+            className="p-2 rounded-xl border border-app-border bg-white text-ink-muted hover:text-ink hover:bg-app-surface-muted shadow-xs transition-all active:scale-[0.98] cursor-pointer"
             title="Refresh connection status"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
@@ -258,13 +258,13 @@ export function MetaConnectionsPage() {
 
       {/* 2. RBAC Permissions Advisory Banner */}
       {!canManage && (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 shadow-xs flex items-center gap-3 text-xs">
-          <div className="h-9 w-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+        <div className="rounded-2xl border border-app-border bg-feedback-warning-soft/80 p-4 shadow-xs flex items-center gap-3 text-xs">
+          <div className="h-9 w-9 rounded-xl bg-feedback-warning-soft text-feedback-warning flex items-center justify-center shrink-0">
             <Lock className="w-4 h-4 stroke-[2.2]" />
           </div>
           <div>
-            <p className="font-bold text-amber-900 text-sm">Review-Only Access</p>
-            <p className="text-amber-800/90 text-xs mt-0.5">
+            <p className="font-bold text-feedback-warning text-sm">Review-Only Access</p>
+            <p className="text-feedback-warning/90 text-xs mt-0.5">
               Logged in as <strong className="capitalize">{userRole}</strong>. Connecting or disconnecting Meta business accounts requires <strong>marketing_manager</strong> or <strong>admin</strong> privileges.
             </p>
           </div>
@@ -273,16 +273,16 @@ export function MetaConnectionsPage() {
 
       {/* 3. Error Banner */}
       {isError && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50/80 p-4 shadow-xs flex items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2.5 text-rose-800">
-            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+        <div className="rounded-2xl border border-app-border bg-feedback-danger-soft/80 p-4 shadow-xs flex items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2.5 text-feedback-danger">
+            <AlertCircle className="w-5 h-5 text-feedback-danger shrink-0" />
             <span>Could not communicate with the Meta integration manager service.</span>
           </div>
           <Button
             size="sm"
             variant="outline"
             onClick={() => refetch()}
-            className="rounded-xl border-rose-300 text-rose-800 hover:bg-rose-100/60"
+            className="rounded-xl border-app-border text-feedback-danger hover:bg-feedback-danger-soft/60"
           >
             Retry
           </Button>
@@ -290,33 +290,33 @@ export function MetaConnectionsPage() {
       )}
 
       {/* 4. Security & Architecture Overview Strip */}
-      <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start md:items-center gap-3.5">
-          <div className="h-11 w-11 rounded-xl bg-[#E8F7F1] text-[#10B981] flex items-center justify-center shrink-0">
+          <div className="h-11 w-11 rounded-xl bg-feedback-success-soft text-feedback-success flex items-center justify-center shrink-0">
             <ShieldCheck className="w-6 h-6 stroke-[2.2]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-[#1F2937]">
+              <h3 className="text-sm font-bold text-ink">
                 OAuth Token Security &amp; Adapter Mode
               </h3>
               {status?.adapterMode && (
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-app-surface-muted text-ink border border-app-border">
                   {status.adapterMode}
                 </span>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#64748B] mt-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted mt-1">
               <span>
                 Token Preview:{' '}
-                <span className="font-mono font-semibold text-slate-800">
+                <span className="font-mono font-semibold text-ink">
                   {status?.facebookPage?.tokenPreview || 'Not configured'}
                 </span>
               </span>
               <span>&bull;</span>
               <span>
                 System User:{' '}
-                <strong className={status?.systemUserActive ? 'text-[#10B981]' : 'text-slate-600'}>
+                <strong className={status?.systemUserActive ? 'text-feedback-success' : 'text-ink-muted'}>
                   {status?.systemUserActive ? 'Active' : 'Standard'}
                 </strong>
               </span>
@@ -341,17 +341,17 @@ export function MetaConnectionsPage() {
       {/* 5. 3 Enterprise Integration Cards Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {/* Card 1: Facebook Page */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between space-y-5">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between space-y-5">
           {/* Header */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3.5 border-b border-app-border">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-[#1877F2]/10 text-[#1877F2] flex items-center justify-center shrink-0">
                   <Share2 className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#1F2937]">Facebook Page</h3>
-                  <p className="text-[11px] text-[#64748B]">Organic Broadcasts &amp; Feed Posts</p>
+                  <h3 className="text-sm font-bold text-ink">Facebook Page</h3>
+                  <p className="text-[11px] text-ink-muted">Organic Broadcasts &amp; Feed Posts</p>
                 </div>
               </div>
               <StatusBadge
@@ -362,39 +362,39 @@ export function MetaConnectionsPage() {
 
             {/* Account Details */}
             <div className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100 space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] block">
+              <div className="p-3 rounded-xl bg-app-surface-muted border border-app-border space-y-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
                   Official Page Name
                 </span>
-                <span className="text-xs font-semibold text-[#1F2937] block truncate">
+                <span className="text-xs font-semibold text-ink block truncate">
                   {status?.facebookPage?.connected ? status.facebookPage.pageName : 'Not connected'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                <span className="text-[#64748B]">Page ID:</span>
+              <div className="flex items-center justify-between p-3 rounded-xl bg-app-surface-muted border border-app-border">
+                <span className="text-ink-muted">Page ID:</span>
                 {status?.facebookPage?.connected && status.facebookPage.pageId ? (
                   <button
                     type="button"
                     onClick={() => handleCopy(status.facebookPage.pageId, 'Page ID')}
-                    className="group inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-800 hover:text-slate-950 font-semibold cursor-pointer"
+                    className="group inline-flex items-center gap-1.5 font-mono text-[11px] text-ink hover:text-slate-950 font-semibold cursor-pointer"
                     title="Click to copy Page ID"
                   >
                     <span>{status.facebookPage.pageId}</span>
                     {copiedKey === 'Page ID' ? (
-                      <Check className="w-3.5 h-3.5 text-[#10B981]" />
+                      <Check className="w-3.5 h-3.5 text-feedback-success" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600" />
+                      <Copy className="w-3.5 h-3.5 text-ink-subtle group-hover:text-ink-muted" />
                     )}
                   </button>
                 ) : (
-                  <span className="text-slate-400 italic">—</span>
+                  <span className="text-ink-subtle italic">—</span>
                 )}
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                <span className="text-[#64748B]">Publishing Permission:</span>
-                <span className="font-mono text-[11px] font-semibold text-slate-800">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-app-surface-muted border border-app-border">
+                <span className="text-ink-muted">Publishing Permission:</span>
+                <span className="font-mono text-[11px] font-semibold text-ink">
                   pages_manage_posts
                 </span>
               </div>
@@ -402,7 +402,7 @@ export function MetaConnectionsPage() {
           </div>
 
           {/* Action Footer */}
-          <div className="pt-3 border-t border-slate-100">
+          <div className="pt-3 border-t border-app-border">
             {status?.facebookPage?.connected ? (
               <Button
                 type="button"
@@ -410,7 +410,7 @@ export function MetaConnectionsPage() {
                 size="sm"
                 onClick={() => setShowDisconnectConfirm(true)}
                 disabled={!canManage || isPending}
-                className="w-full rounded-xl font-semibold text-rose-700 hover:bg-rose-50 border-rose-200 cursor-pointer"
+                className="w-full rounded-xl font-semibold text-feedback-danger hover:bg-feedback-danger-soft border-app-border cursor-pointer"
                 leftIcon={<Unlink className="w-3.5 h-3.5" />}
                 title="Disconnects unified Meta Business Suite credentials"
               >
@@ -432,17 +432,17 @@ export function MetaConnectionsPage() {
         </div>
 
         {/* Card 2: Instagram Professional */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between space-y-5">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between space-y-5">
           {/* Header */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3.5 border-b border-app-border">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-[#E4405F]/10 text-[#E4405F] flex items-center justify-center shrink-0">
                   <InstagramIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#1F2937]">Instagram Professional</h3>
-                  <p className="text-[11px] text-[#64748B]">Reels, Posts &amp; Stories Sync</p>
+                  <h3 className="text-sm font-bold text-ink">Instagram Professional</h3>
+                  <p className="text-[11px] text-ink-muted">Reels, Posts &amp; Stories Sync</p>
                 </div>
               </div>
               <StatusBadge
@@ -453,41 +453,41 @@ export function MetaConnectionsPage() {
 
             {/* Account Details */}
             <div className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100 space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] block">
+              <div className="p-3 rounded-xl bg-app-surface-muted border border-app-border space-y-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
                   Instagram Handle
                 </span>
-                <span className="text-xs font-semibold text-[#1F2937] block truncate">
+                <span className="text-xs font-semibold text-ink block truncate">
                   {status?.instagramAccount?.connected
                     ? `@${status.instagramAccount.handle.replace(/^@/, '')}`
                     : 'Not connected'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                <span className="text-[#64748B]">Account ID:</span>
+              <div className="flex items-center justify-between p-3 rounded-xl bg-app-surface-muted border border-app-border">
+                <span className="text-ink-muted">Account ID:</span>
                 {status?.instagramAccount?.connected && status.instagramAccount.accountId ? (
                   <button
                     type="button"
                     onClick={() => handleCopy(status.instagramAccount.accountId, 'Instagram ID')}
-                    className="group inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-800 hover:text-slate-950 font-semibold cursor-pointer"
+                    className="group inline-flex items-center gap-1.5 font-mono text-[11px] text-ink hover:text-slate-950 font-semibold cursor-pointer"
                     title="Click to copy Instagram Account ID"
                   >
                     <span>{status.instagramAccount.accountId}</span>
                     {copiedKey === 'Instagram ID' ? (
-                      <Check className="w-3.5 h-3.5 text-[#10B981]" />
+                      <Check className="w-3.5 h-3.5 text-feedback-success" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600" />
+                      <Copy className="w-3.5 h-3.5 text-ink-subtle group-hover:text-ink-muted" />
                     )}
                   </button>
                 ) : (
-                  <span className="text-slate-400 italic">—</span>
+                  <span className="text-ink-subtle italic">—</span>
                 )}
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                <span className="text-[#64748B]">Media Sync Capabilities:</span>
-                <span className="font-semibold text-slate-800">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-app-surface-muted border border-app-border">
+                <span className="text-ink-muted">Media Sync Capabilities:</span>
+                <span className="font-semibold text-ink">
                   {status?.instagramAccount?.connected ? 'Reels & Image Posts' : 'Inactive'}
                 </span>
               </div>
@@ -495,7 +495,7 @@ export function MetaConnectionsPage() {
           </div>
 
           {/* Action Footer */}
-          <div className="pt-3 border-t border-slate-100">
+          <div className="pt-3 border-t border-app-border">
             {status?.instagramAccount?.connected ? (
               <Button
                 type="button"
@@ -503,7 +503,7 @@ export function MetaConnectionsPage() {
                 size="sm"
                 onClick={() => setShowDisconnectConfirm(true)}
                 disabled={!canManage || isPending}
-                className="w-full rounded-xl font-semibold text-rose-700 hover:bg-rose-50 border-rose-200 cursor-pointer"
+                className="w-full rounded-xl font-semibold text-feedback-danger hover:bg-feedback-danger-soft border-app-border cursor-pointer"
                 leftIcon={<Unlink className="w-3.5 h-3.5" />}
                 title="Disconnects unified Meta Business Suite credentials"
               >
@@ -525,17 +525,17 @@ export function MetaConnectionsPage() {
         </div>
 
         {/* Card 3: Meta Ads Manager */}
-        <div className="rounded-2xl bg-white border border-[#EDF0F2] p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between space-y-5">
+        <div className="rounded-2xl bg-white border border-app-border p-5 shadow-[0_1px_2px_rgba(23,23,23,0.04)] flex flex-col justify-between space-y-5">
           {/* Header */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3.5 border-b border-app-border">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-xl bg-[#0081FB]/10 text-[#0081FB] flex items-center justify-center shrink-0">
                   <MetaAdsIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#1F2937]">Meta Ads Manager</h3>
-                  <p className="text-[11px] text-[#64748B]">Paid Campaign &amp; AdSet Automation</p>
+                  <h3 className="text-sm font-bold text-ink">Meta Ads Manager</h3>
+                  <p className="text-[11px] text-ink-muted">Paid Campaign &amp; AdSet Automation</p>
                 </div>
               </div>
               <StatusBadge
@@ -546,39 +546,39 @@ export function MetaConnectionsPage() {
 
             {/* Account Details */}
             <div className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100 space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] block">
+              <div className="p-3 rounded-xl bg-app-surface-muted border border-app-border space-y-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
                   Ad Account Entity
                 </span>
-                <span className="text-xs font-semibold text-[#1F2937] block truncate">
+                <span className="text-xs font-semibold text-ink block truncate">
                   {status?.adAccount?.connected ? status.adAccount.name : 'Not connected'}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                <span className="text-[#64748B]">Ad Account ID:</span>
+              <div className="flex items-center justify-between p-3 rounded-xl bg-app-surface-muted border border-app-border">
+                <span className="text-ink-muted">Ad Account ID:</span>
                 {status?.adAccount?.connected && status.adAccount.accountId ? (
                   <button
                     type="button"
                     onClick={() => handleCopy(`act_${status.adAccount.accountId}`, 'Ad Account ID')}
-                    className="group inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-800 hover:text-slate-950 font-semibold cursor-pointer"
+                    className="group inline-flex items-center gap-1.5 font-mono text-[11px] text-ink hover:text-slate-950 font-semibold cursor-pointer"
                     title="Click to copy Ad Account ID"
                   >
                     <span>act_{status.adAccount.accountId}</span>
                     {copiedKey === 'Ad Account ID' ? (
-                      <Check className="w-3.5 h-3.5 text-[#10B981]" />
+                      <Check className="w-3.5 h-3.5 text-feedback-success" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600" />
+                      <Copy className="w-3.5 h-3.5 text-ink-subtle group-hover:text-ink-muted" />
                     )}
                   </button>
                 ) : (
-                  <span className="text-slate-400 italic">—</span>
+                  <span className="text-ink-subtle italic">—</span>
                 )}
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50/80 border border-slate-100">
-                <span className="text-[#64748B]">Billing Currency:</span>
-                <span className="font-semibold text-slate-800">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-app-surface-muted border border-app-border">
+                <span className="text-ink-muted">Billing Currency:</span>
+                <span className="font-semibold text-ink">
                   {status?.adAccount?.currency || 'INR'}
                 </span>
               </div>
@@ -586,7 +586,7 @@ export function MetaConnectionsPage() {
           </div>
 
           {/* Action Footer */}
-          <div className="pt-3 border-t border-slate-100">
+          <div className="pt-3 border-t border-app-border">
             {status?.adAccount?.connected ? (
               <Button
                 type="button"
@@ -594,7 +594,7 @@ export function MetaConnectionsPage() {
                 size="sm"
                 onClick={() => setShowDisconnectConfirm(true)}
                 disabled={!canManage || isPending}
-                className="w-full rounded-xl font-semibold text-rose-700 hover:bg-rose-50 border-rose-200 cursor-pointer"
+                className="w-full rounded-xl font-semibold text-feedback-danger hover:bg-feedback-danger-soft border-app-border cursor-pointer"
                 leftIcon={<Unlink className="w-3.5 h-3.5" />}
                 title="Disconnects unified Meta Business Suite credentials"
               >
@@ -625,25 +625,25 @@ export function MetaConnectionsPage() {
         variant="danger"
         title="Disconnect Unified Meta Suite"
         description={
-          <div className="space-y-2 text-xs text-slate-600">
+          <div className="space-y-2 text-xs text-ink-muted">
             <p>
               Are you sure you want to disconnect Meta Business Suite from RealCRM?
             </p>
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200/80 space-y-1 text-rose-900 text-[11px]">
-              <p className="font-semibold flex items-center gap-1.5 text-rose-700">
+            <div className="p-3 rounded-xl bg-feedback-danger-soft border border-app-border/80 space-y-1 text-feedback-danger text-[11px]">
+              <p className="font-semibold flex items-center gap-1.5 text-feedback-danger">
                 <AlertCircle className="w-3.5 h-3.5" />
                 Unified OAuth Scope Impact:
               </p>
-              <p className="text-rose-800 leading-relaxed">
+              <p className="text-feedback-danger leading-relaxed">
                 Meta integrates Facebook Pages, Instagram Professional accounts, and Ads Manager through unified business credentials. Disconnecting revokes all shared access tokens and stops:
               </p>
-              <ul className="list-disc pl-4 space-y-0.5 text-rose-800">
+              <ul className="list-disc pl-4 space-y-0.5 text-feedback-danger">
                 <li>Automated organic social broadcasts across feeds and reels.</li>
                 <li>Live Meta Ads Manager campaign deployments and pause/resume controls.</li>
                 <li>Real-time lead capture webhook delivery.</li>
               </ul>
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-ink-muted">
               You can reconnect anytime using the official Meta OAuth flow.
             </p>
           </div>

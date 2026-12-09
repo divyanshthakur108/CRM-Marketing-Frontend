@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
@@ -8,14 +8,15 @@ import { Topbar } from '../components/layout/Topbar';
 import { MobileDrawer } from '../components/layout/MobileDrawer';
 import { MobileTabBar } from '../components/layout/MobileTabBar';
 import { ShieldAlert } from 'lucide-react';
-import { TourProvider } from '../tours/TourProvider';
+import { useToast } from '../components/ui/Toast';
 
 const SIDEBAR_STORAGE_KEY = 'realcrm_sidebar_collapsed';
 
 export function AppShell() {
   const navigate = useNavigate();
   const pageKey = useLocation().pathname.split('/')[1] || 'home';
-  const { logout } = useAuthStore();
+  const logout = useAuthStore((s) => s.logout);
+  const { toast } = useToast();
 
   // Desktop sidebar collapsed state (persisted to localStorage)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
@@ -66,7 +67,7 @@ export function AppShell() {
     queryKey: ['notifications'],
     queryFn: async () => {
       try {
-        const res = await api.get<{ success: boolean; data: Array<{ id: string; read?: boolean }> }>('/notifications');
+        const res = await api.get<{ success: boolean; data: Array<{ id: string; title?: string; message?: string; read?: boolean }> }>('/notifications');
         return res.data.data || [];
       } catch {
         return [];
@@ -74,6 +75,26 @@ export function AppShell() {
     },
     refetchInterval: 15000,
   });
+
+  // A toast for each notification that arrives while the app is open. The first load only records what is
+  // already there, so signing in never replays old alerts. Read ones and a re-fetch of the same list stay quiet.
+  const seenIds = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    if (!notificationsData) return;
+    if (seenIds.current === null) {
+      seenIds.current = new Set(notificationsData.map((n) => n.id));
+      return;
+    }
+    const seen = seenIds.current;
+    const fresh = notificationsData.filter((n) => !seen.has(n.id));
+    fresh.forEach((n) => seen.add(n.id));
+    const unreadFresh = fresh.filter((n) => !n.read);
+    if (unreadFresh.length > 3) {
+      toast({ title: 'New notifications', message: `${unreadFresh.length} new alerts arrived.`, type: 'info' });
+      return;
+    }
+    unreadFresh.forEach((n) => toast({ title: n.title || 'New notification', message: n.message || '', type: 'info' }));
+  }, [notificationsData, toast]);
 
   const unreadCount = useMemo(() => {
     if (!notificationsData) return 0;
@@ -97,8 +118,9 @@ export function AppShell() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // TourProvider lives in App.tsx (above both route groups) so a running tour survives
+  // navigation between /admin/* and the workspace routes, which each render their own AppShell.
   return (
-    <TourProvider>
     <div className="min-h-screen w-full bg-app-bg text-ink flex flex-col relative selection:bg-brand-primary-soft selection:text-brand-primary font-sans antialiased">
       {/* Accessibility: Skip to main content landmark */}
       <a
@@ -178,6 +200,5 @@ export function AppShell() {
         isMoreOpen={isMobileDrawerOpen}
       />
     </div>
-    </TourProvider>
   );
 }

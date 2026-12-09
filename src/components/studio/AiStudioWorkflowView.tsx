@@ -47,6 +47,7 @@ import {
   ChevronLeft,
   AlertCircle,
 } from 'lucide-react';
+import { clickable } from '../../lib/a11y';
 
 interface AiStudioWorkflowViewProps {
   projects: Array<{ _id?: string; id?: string; name: string }>;
@@ -670,22 +671,22 @@ export function AiStudioWorkflowView({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2 text-xs">
             <Building2 className="w-4 h-4 text-brand-primary" />
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-ink">
               {projects.find((p) => (p._id || p.id) === projectId)?.name || 'Selected Property'}
             </span>
             <span className="text-slate-400">&bull;</span>
-            <span className="text-slate-500">
+            <span className="text-ink-muted">
               Step {activeStep} of 6: {workflowSteps[activeStep - 1]?.title}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
             {batches.length > 1 && (
               <div className="flex items-center gap-1.5">
-                <span className="text-slate-500 font-medium">Batch Version:</span>
+                <span className="text-ink-muted font-medium">Batch Version:</span>
                 <select
                   value={currentBatch?._id || ''}
                   onChange={(e) => setSelectedBatchId(e.target.value)}
-                  className="bg-slate-50 border border-slate-200 rounded px-2 py-0.5 font-medium text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                  className="bg-app-surface-muted border border-app-border rounded px-2 py-0.5 font-medium text-ink text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary"
                 >
                   {[...batches]
                     .sort((a, b) => b.version - a.version)
@@ -704,7 +705,7 @@ export function AiStudioWorkflowView({
                 <select
                   value={projectId}
                   onChange={(e) => handleProjectChange(e.target.value)}
-                  className="bg-slate-50 border border-slate-200 rounded px-2 py-0.5 font-medium text-slate-800 text-xs focus:outline-none"
+                  className="bg-app-surface-muted border border-app-border rounded px-2 py-0.5 font-medium text-ink text-xs focus:outline-none"
                 >
                   {projects.map((p) => {
                     const id = p._id || p.id || '';
@@ -720,7 +721,7 @@ export function AiStudioWorkflowView({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <div data-tour="studio-steps" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           {workflowSteps.map((step) => {
             const isActive = activeStep === step.stepNum;
             return (
@@ -732,8 +733,8 @@ export function AiStudioWorkflowView({
                   isActive
                     ? 'border-brand-primary bg-brand-primary-soft/30 ring-2 ring-brand-primary shadow-xs'
                     : step.isComplete
-                    ? 'border-slate-300 bg-slate-50/80 hover:bg-slate-100 hover:border-slate-400'
-                    : 'border-app-border bg-white hover:bg-slate-50'
+                    ? 'border-app-border-control bg-app-surface-muted hover:bg-app-surface-muted hover:border-slate-400'
+                    : 'border-app-border bg-white hover:bg-app-surface-muted'
                 }`}
               >
                 <div className="flex items-center justify-between w-full">
@@ -743,7 +744,7 @@ export function AiStudioWorkflowView({
                         ? 'bg-emerald-600 text-white'
                         : isActive
                         ? 'bg-brand-primary text-white'
-                        : 'bg-slate-200 text-slate-700'
+                        : 'bg-slate-200 text-ink'
                     }`}
                   >
                     {step.isComplete ? <Check className="w-3 h-3 stroke-[3]" /> : step.stepNum}
@@ -754,7 +755,7 @@ export function AiStudioWorkflowView({
                       isActive
                         ? 'bg-brand-primary text-white font-bold'
                         : step.isComplete
-                        ? 'bg-emerald-50 text-emerald-800'
+                        ? 'bg-feedback-success-soft text-feedback-success'
                         : 'text-slate-400'
                     }`}
                   >
@@ -765,12 +766,12 @@ export function AiStudioWorkflowView({
                 <div className="truncate w-full mt-1">
                   <div
                     className={`text-xs font-semibold truncate leading-tight ${
-                      isActive ? 'text-brand-primary font-bold' : 'text-slate-900'
+                      isActive ? 'text-brand-primary font-bold' : 'text-ink'
                     }`}
                   >
                     {step.shortTitle}
                   </div>
-                  <div className="text-[10px] text-slate-500 truncate mt-0.5">
+                  <div className="text-[10px] text-ink-muted truncate mt-0.5">
                     {step.statusText}
                   </div>
                 </div>
@@ -791,14 +792,14 @@ export function AiStudioWorkflowView({
                   <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">
                     1
                   </span>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-ink">
                     Upload Property Photos
                   </h3>
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-app-surface-muted text-ink">
                     {clientPhotos.length} {clientPhotos.length === 1 ? 'photo' : 'photos'} uploaded
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   Upload authentic interior and exterior photos of the property. Original photos are preserved and never overwritten.
                 </p>
               </div>
@@ -831,9 +832,9 @@ export function AiStudioWorkflowView({
 
                 <Link
                   to={projectId ? `/assets?projectId=${projectId}` : '/assets'}
-                  className="h-8.5 px-3 rounded-control border border-app-border hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 transition-colors"
+                  className="h-8.5 px-3 rounded-control border border-app-border hover:bg-app-surface-muted text-xs font-medium text-ink flex items-center gap-1.5 transition-colors"
                 >
-                  <FolderOpen className="w-3.5 h-3.5 text-slate-500" />
+                  <FolderOpen className="w-3.5 h-3.5 text-ink-muted" />
                   <span>Media Library</span>
                 </Link>
               </div>
@@ -848,15 +849,15 @@ export function AiStudioWorkflowView({
                 </div>
               ) : clientPhotos.length === 0 ? (
                 <div
-                  onClick={() => fileInputRef.current?.click()}
-                  className="p-10 text-center border-2 border-dashed border-slate-300 hover:border-brand-primary rounded-xl bg-slate-50/60 hover:bg-slate-50 transition-all cursor-pointer space-y-3"
+                  {...clickable(() => fileInputRef.current?.click())}
+                  className="p-10 text-center border-2 border-dashed border-app-border-control hover:border-brand-primary rounded-xl bg-app-surface-muted hover:bg-app-surface-muted transition-all cursor-pointer space-y-3"
                 >
-                  <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-500 mx-auto flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-app-surface-muted text-ink-muted mx-auto flex items-center justify-center">
                     <Camera className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-slate-900">Upload Property Photos to Get Started</h4>
-                    <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                    <h4 className="text-sm font-semibold text-ink">Upload Property Photos to Get Started</h4>
+                    <p className="text-xs text-ink-muted max-w-md mx-auto mt-1">
                       Drag and drop high-resolution JPG or PNG photos here, or click to browse files.
                     </p>
                   </div>
@@ -870,9 +871,9 @@ export function AiStudioWorkflowView({
                     {clientPhotos.map((photo, i) => (
                       <div
                         key={photo._id || photo.id || i}
-                        className="group relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-slate-100 hover:border-slate-400 transition-all shadow-2xs"
+                        className="group relative aspect-square rounded-lg overflow-hidden border border-app-border bg-app-surface-muted hover:border-slate-400 transition-all shadow-xs"
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={photo.url}
                           alt={photo.filename || `Photo ${i + 1}`}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
@@ -888,8 +889,8 @@ export function AiStudioWorkflowView({
             </div>
 
             {/* Step 1 Footer Navigation */}
-            <div className="p-4 bg-slate-50 border-t border-app-border flex items-center justify-between">
-              <span className="text-xs text-slate-500">
+            <div className="p-4 bg-app-surface-muted border-t border-app-border flex items-center justify-between">
+              <span className="text-xs text-ink-muted">
                 {clientPhotos.length > 0
                   ? `${clientPhotos.length} property photos ready for AI analysis.`
                   : 'Upload photos to proceed to analysis.'}
@@ -923,20 +924,20 @@ export function AiStudioWorkflowView({
                   <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">
                     2
                   </span>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-ink">
                     Analyze Property
                   </h3>
                   <span
                     className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                       currentVision
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                        : 'bg-amber-50 text-amber-800 border border-amber-200'
+                        ? 'bg-feedback-success-soft text-feedback-success border border-app-border'
+                        : 'bg-feedback-warning-soft text-feedback-warning border border-app-border'
                     }`}
                   >
                     {currentVision ? 'Analysis Complete' : 'Pending Analysis'}
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   AI extracts architectural style, lighting profile, room layouts, and unique selling points to craft authentic marketing images.
                 </p>
               </div>
@@ -963,36 +964,36 @@ export function AiStudioWorkflowView({
               {currentVision ? (
                 <div className="space-y-4">
                   {/* Vision Summary */}
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <span className="text-xs font-bold text-slate-900 block mb-1">Property Analysis Summary:</span>
-                    <p className="text-xs text-slate-700 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-app-surface-muted border border-app-border">
+                    <span className="text-xs font-bold text-ink block mb-1">Property Analysis Summary:</span>
+                    <p className="text-xs text-ink leading-relaxed">
                       {currentVision.analysisSummary}
                     </p>
                   </div>
 
                   {/* Architecture & Lighting Cards */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-1.5">
-                      <div className="text-[10px] uppercase font-bold text-slate-500 tracking-wider flex items-center gap-1.5">
-                        <Building2 className="w-3.5 h-3.5 text-slate-700" />
+                    <div className="p-4 rounded-xl bg-app-surface-muted border border-app-border space-y-1.5">
+                      <div className="text-[10px] uppercase font-bold text-ink-muted tracking-wider flex items-center gap-1.5">
+                        <Building2 className="w-3.5 h-3.5 text-ink" />
                         <span>Property Type & Architecture</span>
                       </div>
-                      <div className="text-sm font-bold text-slate-900">{currentVision.propertyType}</div>
-                      <div className="text-slate-600">Architectural Style: <strong className="text-slate-800">{currentVision.architecturalStyle}</strong></div>
+                      <div className="text-sm font-bold text-ink">{currentVision.propertyType}</div>
+                      <div className="text-ink-muted">Architectural Style: <strong className="text-ink">{currentVision.architecturalStyle}</strong></div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200 space-y-1.5">
-                      <div className="text-[10px] uppercase font-bold text-slate-500 tracking-wider flex items-center gap-1.5">
-                        <Palette className="w-3.5 h-3.5 text-slate-700" />
+                    <div className="p-4 rounded-xl bg-app-surface-muted border border-app-border space-y-1.5">
+                      <div className="text-[10px] uppercase font-bold text-ink-muted tracking-wider flex items-center gap-1.5">
+                        <Palette className="w-3.5 h-3.5 text-ink" />
                         <span>Lighting Profile & Color Palette</span>
                       </div>
-                      <div className="text-sm font-bold text-slate-900">{currentVision.lightingProfile}</div>
+                      <div className="text-sm font-bold text-ink">{currentVision.lightingProfile}</div>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[11px] text-slate-500">Palette:</span>
+                        <span className="text-[11px] text-ink-muted">Palette:</span>
                         {currentVision.dominantColors.map((color: string, idx: number) => (
                           <div
                             key={idx}
-                            className="w-4 h-4 rounded-full border border-slate-300 shadow-2xs"
+                            className="w-4 h-4 rounded-full border border-app-border-control shadow-xs"
                             style={{ backgroundColor: color }}
                             title={color}
                           />
@@ -1003,12 +1004,12 @@ export function AiStudioWorkflowView({
 
                   {/* Detected Spaces & Unique Features */}
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-slate-700 block">Detected Spaces & Highlights:</span>
+                    <span className="text-xs font-bold text-ink block">Detected Spaces & Highlights:</span>
                     <div className="flex flex-wrap gap-2">
                       {currentVision.detectedSpaces.map((space: string, i: number) => (
                         <span
                           key={`s-${i}`}
-                          className="px-2.5 py-1 rounded-full text-xs bg-slate-100 text-slate-800 border border-slate-200 font-medium"
+                          className="px-2.5 py-1 rounded-full text-xs bg-app-surface-muted text-ink border border-app-border font-medium"
                         >
                           {space}
                         </span>
@@ -1016,7 +1017,7 @@ export function AiStudioWorkflowView({
                       {currentVision.uniqueFeatures.map((feat: string, i: number) => (
                         <span
                           key={`f-${i}`}
-                          className="px-2.5 py-1 rounded-full text-xs bg-amber-50 text-amber-900 border border-amber-300 font-semibold"
+                          className="px-2.5 py-1 rounded-full text-xs bg-feedback-warning-soft text-feedback-warning border border-app-border font-semibold"
                         >
                           ✦ {feat}
                         </span>
@@ -1025,11 +1026,11 @@ export function AiStudioWorkflowView({
                   </div>
                 </div>
               ) : (
-                <div className="p-10 text-center rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="p-10 text-center rounded-xl bg-app-surface-muted border border-app-border space-y-3">
                   <Sparkles className="w-10 h-10 text-amber-500 mx-auto" />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">Property Vision Analysis Ready to Run</h4>
-                    <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                    <h4 className="text-sm font-bold text-ink">Property Vision Analysis Ready to Run</h4>
+                    <p className="text-xs text-ink-muted max-w-md mx-auto mt-1">
                       Click below to analyze the uploaded photos and detect spaces, lighting, and architectural highlights.
                     </p>
                   </div>
@@ -1048,7 +1049,7 @@ export function AiStudioWorkflowView({
             </div>
 
             {/* Step 2 Footer Navigation */}
-            <div className="p-4 bg-slate-50 border-t border-app-border flex items-center justify-between">
+            <div className="p-4 bg-app-surface-muted border-t border-app-border flex items-center justify-between">
               <Button
                 type="button"
                 variant="outline"
@@ -1082,21 +1083,21 @@ export function AiStudioWorkflowView({
                   <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">
                     3
                   </span>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-ink">
                     Generate Marketing Images
                   </h3>
                   {imagesList.length > 0 && (
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-feedback-success-soft text-feedback-success border border-app-border">
                       {imagesList.length} images generated (v{currentBatch?.version || 1})
                     </span>
                   )}
                   {currentBatch?.status === 'FAILED' && (
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-800 border border-red-200">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-feedback-danger-soft text-feedback-danger border border-app-border">
                       v{currentBatch.version} Error
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   Synthesize a fresh collection of professional marketing perspectives tailored to this property&apos;s architectural characteristics.
                 </p>
               </div>
@@ -1118,15 +1119,15 @@ export function AiStudioWorkflowView({
             <div className="p-5 space-y-5">
               {/* Batch Limit / Error Alert */}
               {currentBatch?.status === 'FAILED' && (
-                <div className="p-4 rounded-xl bg-amber-50/90 border border-amber-300 text-xs text-amber-950 flex items-start gap-3">
+                <div className="p-4 rounded-xl bg-feedback-warning-soft/90 border border-app-border text-xs text-amber-950 flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                   <div className="space-y-1 flex-1">
                     <p className="font-bold text-amber-950">Notice for Version {currentBatch.version}</p>
-                    <p className="text-amber-800">
+                    <p className="text-feedback-warning">
                       {currentBatch.errorMessage || 'AI image generation was interrupted or exceeded Gemini daily API limits.'}
                     </p>
-                    <div className="pt-1 text-slate-700 flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-amber-900">Recommended:</span>
+                    <div className="pt-1 text-ink flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-feedback-warning">Recommended:</span>
                       <span>Switch Processing Mode to <strong>&quot;Enhanced Crops&quot;</strong> (Instant, uses your property photos, 100% free)</span>
                       {batches.some((b) => b.status === 'READY' && b.images && b.images.length > 0) && (
                         <span>
@@ -1137,7 +1138,7 @@ export function AiStudioWorkflowView({
                               const readyBatch = [...batches].find((b) => b.status === 'READY' && b.images && b.images.length > 0);
                               if (readyBatch) setSelectedBatchId(readyBatch._id);
                             }}
-                            className="underline font-bold text-brand-primary hover:text-emerald-700 cursor-pointer"
+                            className="underline font-bold text-brand-primary hover:text-feedback-success cursor-pointer"
                           >
                             switch to earlier ready batch
                           </button>
@@ -1149,14 +1150,14 @@ export function AiStudioWorkflowView({
               )}
 
               {/* Controls Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-app-surface-muted border border-app-border text-xs">
                 {/* Shots Count */}
                 <div className="space-y-1.5">
-                  <label className="font-semibold text-slate-700 block">Number of Shots:</label>
+                  <label className="font-semibold text-ink block">Number of Shots:</label>
                   <select
                     value={targetImageCount}
                     onChange={(e) => setTargetImageCount(Number(e.target.value))}
-                    className="w-full h-9 px-3 bg-white border border-slate-300 rounded-control font-medium text-slate-900 focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                    className="w-full h-9 px-3 bg-white border border-app-border-control rounded-control font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary"
                   >
                     <option value={10}>10 Images</option>
                     <option value={12}>12 Images</option>
@@ -1166,11 +1167,11 @@ export function AiStudioWorkflowView({
 
                 {/* Style Preset */}
                 <div className="space-y-1.5">
-                  <label className="font-semibold text-slate-700 block">Visual Style Preset:</label>
+                  <label className="font-semibold text-ink block">Visual Style Preset:</label>
                   <select
                     value={selectedStylePreset}
                     onChange={(e) => setSelectedStylePreset(e.target.value as 'HERITAGE_LUXURY' | 'HIGH_GROWTH_ROI')}
-                    className="w-full h-9 px-3 bg-white border border-slate-300 rounded-control font-medium text-slate-900 focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                    className="w-full h-9 px-3 bg-white border border-app-border-control rounded-control font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary"
                   >
                     <option value="HERITAGE_LUXURY">Heritage Luxury (Warm, editorial lighting)</option>
                     <option value="HIGH_GROWTH_ROI">High-Growth ROI (Crisp, modern lighting)</option>
@@ -1179,11 +1180,11 @@ export function AiStudioWorkflowView({
 
                 {/* Generation Mode */}
                 <div className="space-y-1.5">
-                  <label className="font-semibold text-slate-700 block">Processing Mode:</label>
+                  <label className="font-semibold text-ink block">Processing Mode:</label>
                   <select
                     value={generationMode}
                     onChange={(e) => setGenerationMode(e.target.value as 'ENHANCED_CROPS' | 'AI_IMAGE')}
-                    className="w-full h-9 px-3 bg-white border border-slate-300 rounded-control font-medium text-slate-900 focus:outline-none focus:ring-1 focus:ring-brand-primary"
+                    className="w-full h-9 px-3 bg-white border border-app-border-control rounded-control font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand-primary"
                   >
                     <option value="ENHANCED_CROPS">Enhanced Crops (Free, Instant & Uses Property Photos)</option>
                     <option value="AI_IMAGE">AI Image Generation (Creative Gemini synthesis - Subject to Quota)</option>
@@ -1193,13 +1194,13 @@ export function AiStudioWorkflowView({
 
               {/* Progress Bar when Generating */}
               {isGeneratingImages && (
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
+                <div className="p-4 rounded-xl bg-feedback-warning-soft border border-app-border space-y-2">
                   <div className="flex items-center justify-between text-xs font-semibold text-amber-950">
                     <span className="flex items-center gap-2">
                       <RefreshCw className="w-4 h-4 animate-spin text-amber-600" />
                       <span>{generationStepText || 'Generating marketing perspectives...'}</span>
                     </span>
-                    <span className="text-[11px] text-amber-800">Processing...</span>
+                    <span className="text-[11px] text-feedback-warning">Processing...</span>
                   </div>
                   <div className="w-full bg-amber-200 h-2 rounded-full overflow-hidden">
                     <div className="bg-amber-600 h-full w-3/4 animate-pulse rounded-full" />
@@ -1211,10 +1212,10 @@ export function AiStudioWorkflowView({
               {imagesList.length > 0 ? (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900">
+                    <span className="text-xs font-bold text-ink">
                       Current Generated Collection (Version {currentBatch?.version || 1}):
                     </span>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-ink-muted">
                       {imagesList.length} shots ready for selection
                     </span>
                   </div>
@@ -1227,11 +1228,11 @@ export function AiStudioWorkflowView({
                           setLightboxImage(img);
                           setIsCompareMode(false);
                         }}
-                        className={`group relative aspect-[4/5] rounded-lg overflow-hidden border cursor-pointer transition-all shadow-2xs hover:shadow-sm ${
-                          img.isSelected ? 'border-brand-primary ring-2 ring-brand-primary' : 'border-slate-200'
+                        className={`group relative aspect-[4/5] rounded-lg overflow-hidden border cursor-pointer transition-all shadow-xs hover:shadow-sm ${
+                          img.isSelected ? 'border-brand-primary ring-2 ring-brand-primary' : 'border-app-border'
                         }`}
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={img.url}
                           alt={img.title || `Shot ${idx + 1}`}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -1244,11 +1245,11 @@ export function AiStudioWorkflowView({
                   </div>
                 </div>
               ) : (
-                <div className="p-10 text-center rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="p-10 text-center rounded-xl bg-app-surface-muted border border-app-border space-y-3">
                   <Camera className="w-10 h-10 text-slate-400 mx-auto" />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">No Marketing Images Generated Yet</h4>
-                    <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                    <h4 className="text-sm font-bold text-ink">No Marketing Images Generated Yet</h4>
+                    <p className="text-xs text-ink-muted max-w-md mx-auto mt-1">
                       Configure your desired shots count and style above, then click Generate to create the image collection.
                     </p>
                   </div>
@@ -1267,7 +1268,7 @@ export function AiStudioWorkflowView({
             </div>
 
             {/* Step 3 Footer Navigation */}
-            <div className="p-4 bg-slate-50 border-t border-app-border flex items-center justify-between">
+            <div className="p-4 bg-app-surface-muted border-t border-app-border flex items-center justify-between">
               <Button
                 type="button"
                 variant="outline"
@@ -1315,20 +1316,20 @@ export function AiStudioWorkflowView({
                   <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">
                     4
                   </span>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-ink">
                     Select Your Best Images
                   </h3>
                   <span
                     className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                       selectedCount >= 2
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                        : 'bg-amber-50 text-amber-800 border border-amber-200'
+                        ? 'bg-feedback-success-soft text-feedback-success border border-app-border'
+                        : 'bg-feedback-warning-soft text-feedback-warning border border-app-border'
                     }`}
                   >
                     {selectedCount} of {totalCount} selected (min. 2 required)
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   Choose the images you want to feature in your animated property reel. Click on any image to inspect or compare.
                 </p>
               </div>
@@ -1338,7 +1339,7 @@ export function AiStudioWorkflowView({
                   <select
                     value={currentBatch?._id || ''}
                     onChange={(e) => setSelectedBatchId(e.target.value)}
-                    className="h-8 px-2.5 bg-white border border-slate-300 rounded-control font-medium text-slate-800 text-xs focus:outline-none focus:ring-1 focus:ring-brand-primary cursor-pointer"
+                    className="h-8 px-2.5 bg-white border border-app-border-control rounded-control font-medium text-ink text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary cursor-pointer"
                   >
                     {[...batches]
                       .sort((a, b) => b.version - a.version)
@@ -1365,15 +1366,15 @@ export function AiStudioWorkflowView({
             <div className="p-5">
               {/* Batch Failure Warning Banner */}
               {currentBatch?.status === 'FAILED' && (
-                <div className="mb-4 p-4 rounded-xl bg-amber-50/90 border border-amber-300 text-xs text-amber-950 flex items-start gap-3">
+                <div className="mb-4 p-4 rounded-xl bg-feedback-warning-soft/90 border border-app-border text-xs text-amber-950 flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                   <div className="space-y-1 flex-1">
                     <p className="font-bold text-amber-950">Notice for Batch Version {currentBatch.version}</p>
-                    <p className="text-amber-800">
+                    <p className="text-feedback-warning">
                       {currentBatch.errorMessage || 'AI image generation was interrupted or exceeded Gemini daily API quota.'}
                     </p>
                     {batches.some((b) => b.status === 'READY' && b.images && b.images.length > 0) && (
-                      <div className="pt-1 text-slate-700">
+                      <div className="pt-1 text-ink">
                         <strong>Ready batch available:</strong>{' '}
                         <button
                           type="button"
@@ -1381,7 +1382,7 @@ export function AiStudioWorkflowView({
                             const readyBatch = [...batches].find((b) => b.status === 'READY' && b.images && b.images.length > 0);
                             if (readyBatch) setSelectedBatchId(readyBatch._id);
                           }}
-                          className="underline font-bold text-brand-primary hover:text-emerald-700 cursor-pointer"
+                          className="underline font-bold text-brand-primary hover:text-feedback-success cursor-pointer"
                         >
                           Switch to latest ready version ({[...batches].find((b) => b.status === 'READY' && b.images && b.images.length > 0)?.images?.length} images) &rarr;
                         </button>
@@ -1398,11 +1399,11 @@ export function AiStudioWorkflowView({
                   ))}
                 </div>
               ) : imagesList.length === 0 ? (
-                <div className="p-10 text-center rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="p-10 text-center rounded-xl bg-app-surface-muted border border-app-border space-y-3">
                   <Camera className="w-10 h-10 text-slate-400 mx-auto" />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">No Images Available in Version {currentBatch?.version || 1}</h4>
-                    <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                    <h4 className="text-sm font-bold text-ink">No Images Available in Version {currentBatch?.version || 1}</h4>
+                    <p className="text-xs text-ink-muted max-w-md mx-auto mt-1">
                       {currentBatch?.errorMessage || 'Please go back to Step 3 and generate marketing images first.'}
                     </p>
                   </div>
@@ -1434,10 +1435,10 @@ export function AiStudioWorkflowView({
                         setLightboxImage(img);
                         setIsCompareMode(false);
                       }}
-                      className={`group relative aspect-[4/5] rounded-xl overflow-hidden border cursor-pointer transition-all duration-150 shadow-2xs hover:shadow-md ${
+                      className={`group relative aspect-[4/5] rounded-xl overflow-hidden border cursor-pointer transition-all duration-150 shadow-xs hover:shadow-md ${
                         img.isSelected
                           ? 'border-brand-primary ring-2 ring-brand-primary bg-brand-primary-soft/10'
-                          : 'border-slate-200 hover:border-slate-400 bg-slate-50'
+                          : 'border-app-border hover:border-slate-400 bg-app-surface-muted'
                       }`}
                     >
                       <img
@@ -1457,7 +1458,7 @@ export function AiStudioWorkflowView({
                           className={`w-6 h-6 rounded-md flex items-center justify-center cursor-pointer transition-all ${
                             img.isSelected
                               ? 'bg-brand-primary text-white shadow-xs'
-                              : 'bg-white/90 hover:bg-white text-transparent border border-slate-300'
+                              : 'bg-white/90 hover:bg-white text-transparent border border-app-border-control'
                           }`}
                         >
                           <Check className={`w-3.5 h-3.5 stroke-[3] ${img.isSelected ? 'text-white' : 'text-transparent'}`} />
@@ -1492,7 +1493,7 @@ export function AiStudioWorkflowView({
                             type="button"
                             onClick={(e) => handleSaveToMedia(img.id, e)}
                             disabled={savingMediaImageId === img.id || Boolean(img.savedToMediaId)}
-                            className="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white hover:text-slate-900 text-[10px] font-medium"
+                            className="px-1.5 py-0.5 rounded bg-white/20 hover:bg-white hover:text-ink text-[10px] font-medium"
                             title="Save to project media library"
                           >
                             {img.savedToMediaId ? 'Saved' : 'Save'}
@@ -1504,7 +1505,7 @@ export function AiStudioWorkflowView({
                               setLightboxImage(img);
                               setIsCompareMode(true);
                             }}
-                            className="p-1 rounded bg-white/20 hover:bg-white hover:text-slate-900 text-[10px]"
+                            className="p-1 rounded bg-white/20 hover:bg-white hover:text-ink text-[10px]"
                             title="Compare with original"
                           >
                             <SplitSquareVertical className="w-3 h-3" />
@@ -1518,7 +1519,7 @@ export function AiStudioWorkflowView({
             </div>
 
             {/* Step 4 Footer Navigation */}
-            <div className="p-4 bg-slate-50 border-t border-app-border flex items-center justify-between">
+            <div className="p-4 bg-app-surface-muted border-t border-app-border flex items-center justify-between">
               <Button
                 type="button"
                 variant="outline"
@@ -1554,14 +1555,14 @@ export function AiStudioWorkflowView({
                   <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">
                     5
                   </span>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-ink">
                     Create Property Reel
                   </h3>
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-feedback-success-soft text-feedback-success border border-app-border">
                     {selectedCount} images ready for animation
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   Synthesize an animated 9:16 vertical video reel with camera pan/zoom motion, soundtrack, and property typography.
                 </p>
               </div>
@@ -1569,9 +1570,9 @@ export function AiStudioWorkflowView({
 
             <div className="p-5 space-y-5">
               {/* Selected Images Strip */}
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div className="p-4 rounded-xl bg-app-surface-muted border border-app-border space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-900">Images Selected for Animation ({selectedCount}):</span>
+                  <span className="font-semibold text-ink">Images Selected for Animation ({selectedCount}):</span>
                   <button
                     type="button"
                     onClick={() => setActiveStep(4)}
@@ -1582,11 +1583,11 @@ export function AiStudioWorkflowView({
                 </div>
                 <div className="flex items-center gap-2 overflow-x-auto py-1">
                   {selectedImages.map((img, i) => (
-                    <img
+                    <img loading="lazy" decoding="async"
                       key={img.id || i}
                       src={img.url}
                       alt={img.title}
-                      className="w-14 h-14 rounded-lg object-cover border border-slate-300 shrink-0"
+                      className="w-14 h-14 rounded-lg object-cover border border-app-border-control shrink-0"
                     />
                   ))}
                 </div>
@@ -1594,7 +1595,7 @@ export function AiStudioWorkflowView({
 
               {/* Reel Variation Styles */}
               <div className="space-y-2.5">
-                <label className="text-xs font-bold text-slate-700 block">
+                <label className="text-xs font-bold text-ink block">
                   Select Reel Animation Style:
                 </label>
 
@@ -1623,22 +1624,22 @@ export function AiStudioWorkflowView({
                     return (
                       <div
                         key={variation.id}
-                        onClick={() => setSelectedReelVariation(variation.id)}
+                        {...clickable(() => setSelectedReelVariation(variation.id))}
                         className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all ${
                           isSelected
                             ? 'border-brand-primary bg-brand-primary-soft/30 ring-2 ring-brand-primary shadow-xs'
-                            : 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
+                            : 'border-app-border hover:border-app-border-control bg-app-surface-muted'
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-bold mb-1">
-                          <span className={isSelected ? 'text-brand-primary' : 'text-slate-900'}>
+                          <span className={isSelected ? 'text-brand-primary' : 'text-ink'}>
                             {variation.title}
                           </span>
-                          <span className="text-[10px] px-1.5 py-0.2 rounded font-semibold bg-white border border-slate-200 text-slate-700">
+                          <span className="text-[10px] px-1.5 py-0.2 rounded font-semibold bg-white border border-app-border text-ink">
                             {variation.duration}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 leading-relaxed">
+                        <p className="text-[11px] text-ink-muted leading-relaxed">
                           {variation.desc}
                         </p>
                       </div>
@@ -1649,13 +1650,13 @@ export function AiStudioWorkflowView({
 
               {/* Reel Synthesis Progress Bar */}
               {isSynthesizingReel && (
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
+                <div className="p-4 rounded-xl bg-feedback-warning-soft border border-app-border space-y-2">
                   <div className="flex items-center justify-between text-xs font-semibold text-amber-950">
                     <span className="flex items-center gap-2">
                       <RefreshCw className="w-4 h-4 animate-spin text-amber-600" />
                       <span>{reelProgressText || 'Synthesizing 9:16 vertical reel...'}</span>
                     </span>
-                    <span className="text-[11px] text-amber-800">Processing video...</span>
+                    <span className="text-[11px] text-feedback-warning">Processing video...</span>
                   </div>
                   <div className="w-full bg-amber-200 h-2 rounded-full overflow-hidden">
                     <div className="bg-amber-600 h-full w-3/4 animate-pulse rounded-full" />
@@ -1665,7 +1666,7 @@ export function AiStudioWorkflowView({
             </div>
 
             {/* Step 5 Footer Navigation */}
-            <div className="p-4 bg-slate-50 border-t border-app-border flex items-center justify-between">
+            <div className="p-4 bg-app-surface-muted border-t border-app-border flex items-center justify-between">
               <Button
                 type="button"
                 variant="outline"
@@ -1718,35 +1719,35 @@ export function AiStudioWorkflowView({
                   <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">
                     6
                   </span>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-ink">
                     Preview & Download
                   </h3>
                   {activeReel && (
                     <span
                       className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                         activeReel.approvalStatus === 'APPROVED'
-                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                          ? 'bg-feedback-success-soft text-feedback-success border border-app-border'
                           : activeReel.approvalStatus === 'REJECTED'
-                          ? 'bg-rose-50 text-rose-800 border border-rose-200'
-                          : 'bg-amber-50 text-amber-800 border border-amber-200'
+                          ? 'bg-feedback-danger-soft text-feedback-danger border border-app-border'
+                          : 'bg-feedback-warning-soft text-feedback-warning border border-app-border'
                       }`}
                     >
                       Status: {activeReel.approvalStatus}
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   Preview your vertical property reel, approve it for marketing publication, and download the finished MP4 video.
                 </p>
               </div>
 
               {currentBatch?.reels && currentBatch.reels.length > 1 && (
                 <div className="flex items-center gap-1.5 text-xs">
-                  <span className="text-slate-500 font-medium">Reel Version:</span>
+                  <span className="text-ink-muted font-medium">Reel Version:</span>
                   <select
                     value={activeReel?.id}
                     onChange={(e) => setSelectedReelId(e.target.value)}
-                    className="h-8.5 px-2 bg-slate-50 border border-slate-300 rounded font-semibold text-slate-800 text-xs focus:outline-none"
+                    className="h-8.5 px-2 bg-app-surface-muted border border-app-border-control rounded font-semibold text-ink text-xs focus:outline-none"
                   >
                     {currentBatch.reels.map((r) => (
                       <option key={r.id} value={r.id}>
@@ -1785,7 +1786,7 @@ export function AiStudioWorkflowView({
                         onClick={togglePlay}
                         className="absolute inset-0 flex items-center justify-center bg-black/30 backdrop-blur-2xs cursor-pointer"
                       >
-                        <div className="w-14 h-14 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shadow-lg transition-transform hover:scale-110">
+                        <div className="w-14 h-14 rounded-full bg-white/90 text-ink flex items-center justify-center shadow-lg transition-transform hover:scale-110">
                           <Play className="w-6 h-6 fill-current ml-1" />
                         </div>
                       </div>
@@ -1817,7 +1818,8 @@ export function AiStudioWorkflowView({
                         <button
                           type="button"
                           onClick={togglePlay}
-                          className="p-1 hover:text-amber-400 transition-colors"
+                          aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                          className="p-1 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded transition-colors"
                         >
                           {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
                         </button>
@@ -1839,7 +1841,8 @@ export function AiStudioWorkflowView({
                         <button
                           type="button"
                           onClick={toggleMute}
-                          className="p-1 hover:text-amber-400 transition-colors"
+                          aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                          className="p-1 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded transition-colors"
                         >
                           {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                         </button>
@@ -1889,18 +1892,18 @@ export function AiStudioWorkflowView({
 
                   {/* Next Steps Action Bar when Approved */}
                   {activeReel.approvalStatus === 'APPROVED' && (
-                    <div className="mt-4 p-4 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs text-emerald-950 space-y-3">
+                    <div className="mt-4 p-4 rounded-xl bg-feedback-success-soft/90 border border-app-border text-xs text-emerald-950 space-y-3">
                       <div className="flex items-center gap-2.5">
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-5 h-5 text-feedback-success shrink-0" />
                         <div>
                           <p className="font-bold text-sm text-emerald-950">Reel Successfully Approved!</p>
-                          <p className="text-emerald-800 text-xs">
+                          <p className="text-feedback-success text-xs">
                             Yeh reel approve ho chuki hai aur aapke property marketing catalog mein register ho gayi hai.
                           </p>
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-emerald-200/80 flex flex-wrap items-center gap-2">
+                      <div className="pt-2 border-t border-app-border/80 flex flex-wrap items-center gap-2">
                         <Link to="/captions">
                           <Button
                             type="button"
@@ -1933,11 +1936,11 @@ export function AiStudioWorkflowView({
                   )}
                 </div>
               ) : (
-                <div className="p-10 text-center rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                <div className="p-10 text-center rounded-xl bg-app-surface-muted border border-app-border space-y-3">
                   <Film className="w-10 h-10 text-slate-400 mx-auto" />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">No Reel Synthesized Yet</h4>
-                    <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                    <h4 className="text-sm font-bold text-ink">No Reel Synthesized Yet</h4>
+                    <p className="text-xs text-ink-muted max-w-md mx-auto mt-1">
                       Please go back to Step 5 to create a property reel from your selected images.
                     </p>
                   </div>
@@ -1949,7 +1952,7 @@ export function AiStudioWorkflowView({
             </div>
 
             {/* Step 6 Footer Navigation */}
-            <div className="p-4 bg-slate-50 border-t border-app-border flex items-center justify-between">
+            <div className="p-4 bg-app-surface-muted border-t border-app-border flex items-center justify-between">
               <Button
                 type="button"
                 variant="outline"
@@ -2067,7 +2070,7 @@ export function AiStudioWorkflowView({
                 <div className="bg-slate-900/80 rounded-xl p-3 border border-slate-700 flex flex-col">
                   <span className="text-xs font-bold text-white mb-2">Original Photo Reference</span>
                   <div className="flex-1 flex items-center justify-center overflow-hidden min-h-[300px] bg-black/40 rounded-lg">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={sourceOriginalPhoto.url}
                       alt="Original"
                       className="max-h-[55vh] max-w-full object-contain rounded"
@@ -2078,7 +2081,7 @@ export function AiStudioWorkflowView({
                 <div className="bg-slate-900/80 rounded-xl p-3 border border-amber-500/40 flex flex-col">
                   <span className="text-xs font-bold text-amber-300 mb-2">Generated Perspective</span>
                   <div className="flex-1 flex items-center justify-center overflow-hidden min-h-[300px] bg-black/40 rounded-lg">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={lightboxImage.url}
                       alt={lightboxImage.title}
                       className="max-h-[55vh] max-w-full object-contain rounded"
@@ -2092,7 +2095,7 @@ export function AiStudioWorkflowView({
               className="relative flex-1 w-full max-w-4xl flex items-center justify-center overflow-hidden my-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={lightboxImage.url}
                 alt={lightboxImage.title}
                 style={{ transform: `scale(${lightboxZoom})` }}

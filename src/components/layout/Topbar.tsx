@@ -16,6 +16,7 @@ import Divider from '@mui/material/Divider';
 import { Menu as MenuIcon, Bell, Building2, Settings, Check, CircleHelp, PlayCircle } from 'lucide-react';
 
 import { useAuthStore } from '../../store/useAuthStore';
+import { useShallow } from 'zustand/react/shallow';
 import { getBreadcrumbFromPathname } from './navConfig';
 import { realCrmColors } from '../../theme';
 import { useTours } from '../../tours/tourContext';
@@ -32,7 +33,7 @@ export function Topbar({
   onOpenMobileDrawer,
 }: TopbarProps) {
   const location = useLocation();
-  const { user, organizations, switchOrganization } = useAuthStore();
+  const { user, organizations, switchOrganization } = useAuthStore(useShallow((s) => ({ user: s.user, organizations: s.organizations, switchOrganization: s.switchOrganization })));
   const breadcrumb = getBreadcrumbFromPathname(location.pathname, user);
 
   // Organization Switcher Menu State
@@ -57,18 +58,21 @@ export function Topbar({
   };
 
   // Help menu: replay product tours
-  const { tours, startTour, showWelcome, getRecord, activeTourId } = useTours();
+  const { tours, startTour, getRecord, activeTourId } = useTours();
+  const welcomeTour = tours.find((t) => t.id === 'welcome-tour');
   const [helpAnchor, setHelpAnchor] = useState<null | HTMLElement>(null);
   const helpEntries = useMemo(() => {
     type Entry = { kind: 'heading'; key: string; label: string } | { kind: 'tour'; key: string; tour: (typeof tours)[number] };
     const entries: Entry[] = [];
-    const here = tours.filter((t) => t.startRoute === location.pathname && t.id !== 'platform-overview');
+    // the welcome tour has its own "Restart welcome tour" item at the bottom
+    const listed = tours.filter((t) => t.id !== 'welcome-tour');
+    const here = listed.filter((t) => t.startRoute === location.pathname && t.id !== 'platform-overview');
     if (here.length) {
-      entries.push({ kind: 'heading', key: 'h-here', label: 'THIS PAGE' });
+      entries.push({ kind: 'heading', key: 'h-here', label: 'GUIDES FOR THIS PAGE' });
       here.forEach((tour) => entries.push({ kind: 'tour', key: `here-${tour.id}`, tour }));
     }
     const groups = new Map<string, typeof tours>();
-    tours
+    listed
       .filter((tour) => !here.includes(tour))
       .forEach((tour) => groups.set(tour.group, [...(groups.get(tour.group) ?? []), tour]));
     groups.forEach((list, group) => {
@@ -293,9 +297,16 @@ export function Topbar({
                           {getRecord(entry.tour.id) && (
                             <Typography
                               component="span"
-                              sx={{ ml: 1, fontSize: '0.6875rem', fontWeight: 600, color: getRecord(entry.tour.id)?.status === 'completed' ? '#059669' : realCrmColors.secondaryText }}
+                              sx={{ ml: 1, display: 'inline-flex', alignItems: 'center', gap: 0.25, fontSize: '0.6875rem', fontWeight: 600, color: getRecord(entry.tour.id)?.status === 'completed' ? '#059669' : realCrmColors.secondaryText }}
                             >
-                              {getRecord(entry.tour.id)?.status === 'completed' ? 'Completed · replay' : 'Skipped · replay'}
+                              {getRecord(entry.tour.id)?.status === 'completed' ? (
+                                <>
+                                  <Check size={12} aria-hidden="true" />
+                                  Viewed
+                                </>
+                              ) : (
+                                'Skipped'
+                              )}
                             </Typography>
                           )}
                         </Typography>
@@ -307,15 +318,18 @@ export function Topbar({
                   )
                 )}
                 <Divider sx={{ my: 0.5 }} />
-                <MenuItem
-                  onClick={() => {
-                    setHelpAnchor(null);
-                    showWelcome();
-                  }}
-                  sx={{ py: 1, fontSize: '0.8125rem', color: realCrmColors.secondaryText }}
-                >
-                  Show the welcome message again
-                </MenuItem>
+                {welcomeTour && (
+                  <MenuItem
+                    disabled={activeTourId === welcomeTour.id}
+                    onClick={() => {
+                      setHelpAnchor(null);
+                      startTour(welcomeTour.id);
+                    }}
+                    sx={{ py: 1, fontSize: '0.8125rem', color: realCrmColors.secondaryText }}
+                  >
+                    Restart welcome tour
+                  </MenuItem>
+                )}
               </Menu>
             </>
           )}
