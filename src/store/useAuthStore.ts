@@ -32,7 +32,7 @@ interface AuthState {
   updateUserOnboardingStatus: (status: string) => void;
 
   login: (email: string, password: string, organizationId?: string) => Promise<AuthUser>;
-  googleLogin: (email?: string, name?: string) => Promise<AuthUser>;
+  googleLogin: (idToken: string) => Promise<AuthUser>;
   signup: (payload: {
     name: string;
     email: string;
@@ -95,12 +95,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
-  googleLogin: async (email?: string, name?: string) => {
+  googleLogin: async (idToken: string) => {
     set({ isLoading: true });
     try {
       const response = await axios.post(
         '/api/v1/auth/google',
-        { email, name },
+        { idToken },
         { withCredentials: true }
       );
 
